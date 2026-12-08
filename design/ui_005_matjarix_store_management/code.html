@@ -1,0 +1,1248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Management — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-skeleton {
+      animation: pulse-subtle 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell from UI-004) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <!-- Sidebar Header -->
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Workspace Identity -->
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <!-- Sidebar Navigation Links -->
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <!-- Dashboard -->
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <!-- Active Group: Store Management -> Stores -->
+        <div class="nav-group">
+          <button type="button" class="nav-group-toggle w-full flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm cursor-pointer" aria-expanded="true">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+            <span class="sidebar-label font-label text-label-md flex-1 text-left truncate" data-design-text-token="label-md">Store Management</span>
+            <span class="sidebar-label material-symbols-outlined text-title-md nav-chevron" aria-hidden="true">expand_less</span>
+          </button>
+          <div class="nav-group-items sidebar-label pl-8 pt-xs flex flex-col gap-xs">
+            <a href="#stores-section" aria-current="page" class="font-label text-label-md text-accent py-xs" data-design-text-token="label-md">Stores</a>
+            <a href="#store-settings" class="font-body text-body-sm text-muted-text hover:text-on-dark-navy py-xs" data-design-text-token="body-sm">Store Settings</a>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <a href="#products" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <!-- Inventory -->
+        <a href="#inventory" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <!-- Orders -->
+        <a href="#orders" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <!-- Customers -->
+        <a href="#customers" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <!-- Payments -->
+        <a href="#payments" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <!-- Shipping -->
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <!-- Marketing -->
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <!-- AI Assistant -->
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <!-- Analytics -->
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <!-- Notifications -->
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <!-- Settings -->
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search products, orders, customers" placeholder="Search products, orders, customers..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- Workspace Selector -->
+          <select id="workspace-selector" aria-label="Select workspace" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="velnix">Velnix Retail Group</option>
+            <option value="wholesale">Velnix Wholesale</option>
+          </select>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            </button>
+            <div id="notifications-menu" class="hidden absolute right-0 mt-2 w-80 bg-surface border border-border rounded-md shadow-lg p-md z-50">
+              <div class="flex items-center justify-between border-b border-border pb-sm mb-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Notifications</span>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">2 unread</span>
+              </div>
+              <ul class="flex flex-col gap-sm">
+                <li class="text-body-sm text-on-surface border-b border-border pb-xs">
+                  <p class="font-label text-label-md" data-design-text-token="label-md">EU Direct setup pending</p>
+                  <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Complete tax region &amp; shipping zone configuration.</p>
+                </li>
+                <li class="text-body-sm text-on-surface">
+                  <p class="font-label text-label-md" data-design-text-token="label-md">Northside Flagship domain verified</p>
+                  <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">TLS certificate renewed automatically.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Help -->
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <!-- User Profile Dropdown -->
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-lg">
+
+        <!-- Toast Notification -->
+        <div id="store-toast" role="status" aria-live="polite" class="hidden rounded-md p-md border border-primary bg-accent text-on-accent items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span id="store-toast-text" class="font-label text-label-md" data-design-text-token="label-md"></span>
+          </div>
+          <button id="dismiss-toast-btn" type="button" aria-label="Dismiss notification" class="text-on-accent hover:opacity-75 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 5. Main Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Store Management</h1>
+            <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+              Manage your online stores, monitor their status, and configure your commerce operations from one place.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <!-- State Switcher (Live / Loading / Empty) -->
+            <div class="inline-flex rounded border border-border bg-surface p-0.5" role="group" aria-label="Store management state preview">
+              <button type="button" data-view-state="live" class="state-toggle-btn px-sm py-xs rounded-sm bg-dark-navy text-on-dark-navy font-label text-label-sm cursor-pointer">
+                <span data-design-text-token="label-sm">Live</span>
+              </button>
+              <button type="button" data-view-state="loading" class="state-toggle-btn px-sm py-xs rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm cursor-pointer">
+                <span data-design-text-token="label-sm">Loading</span>
+              </button>
+              <button type="button" data-view-state="empty" class="state-toggle-btn px-sm py-xs rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm cursor-pointer">
+                <span data-design-text-token="label-sm">Empty</span>
+              </button>
+            </div>
+
+            <button id="open-add-store-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add New Store</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- LOADING STATE SKELETON -->
+        <section id="stores-skeleton-state" class="hidden flex-col gap-lg" aria-label="Loading stores">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="h-4 w-24 rounded bg-surface-subtle animate-skeleton"></div>
+              <div class="h-8 w-16 rounded bg-surface-subtle animate-skeleton"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="h-4 w-24 rounded bg-surface-subtle animate-skeleton"></div>
+              <div class="h-8 w-16 rounded bg-surface-subtle animate-skeleton"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="h-4 w-24 rounded bg-surface-subtle animate-skeleton"></div>
+              <div class="h-8 w-16 rounded bg-surface-subtle animate-skeleton"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="h-4 w-28 rounded bg-surface-subtle animate-skeleton"></div>
+              <div class="h-8 w-16 rounded bg-surface-subtle animate-skeleton"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+            <div class="bg-surface border border-border rounded-md p-lg h-56 animate-skeleton"></div>
+            <div class="bg-surface border border-border rounded-md p-lg h-56 animate-skeleton"></div>
+            <div class="bg-surface border border-border rounded-md p-lg h-56 animate-skeleton"></div>
+          </div>
+        </section>
+
+        <!-- NO STORES YET EMPTY STATE -->
+        <section id="stores-empty-state" class="hidden bg-surface border border-border rounded-md p-2xl flex-col items-center justify-center text-center gap-md">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">storefront</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-sm text-dark-navy" data-design-text-token="headline-sm">No Stores Yet</h2>
+            <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">
+              Create your first store to start managing your e-commerce business with MATJARIX.
+            </p>
+          </div>
+          <button id="empty-create-store-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">Create Your First Store</span>
+          </button>
+        </section>
+
+        <!-- LIVE STORE MANAGEMENT CONTENT -->
+        <div id="stores-live-content" class="flex flex-col gap-lg">
+
+          <!-- 6. Store Overview Cards -->
+          <section aria-label="Store Overview Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Total Stores</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-accent text-on-accent">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+                </span>
+              </div>
+              <div id="kpi-total-stores" class="font-headline text-headline-md text-dark-navy tabular-nums" data-design-text-token="headline-md">4</div>
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">All registered stores</span>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Active Stores</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-success-container text-on-success-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                </span>
+              </div>
+              <div id="kpi-active-stores" class="font-headline text-headline-md text-dark-navy tabular-nums" data-design-text-token="headline-md">2</div>
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span>Live and accepting orders</span>
+              </span>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Inactive Stores</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-subtle text-secondary-text">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">pause_circle</span>
+                </span>
+              </div>
+              <div id="kpi-inactive-stores" class="font-headline text-headline-md text-dark-navy tabular-nums" data-design-text-token="headline-md">1</div>
+              <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Paused storefronts</span>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-secondary-text" data-design-text-token="label-md">Attention Required</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-warning-container text-on-warning-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+                </span>
+              </div>
+              <div id="kpi-attention-stores" class="font-headline text-headline-md text-dark-navy tabular-nums" data-design-text-token="headline-md">1</div>
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-warning" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span>Setup or action needed</span>
+              </span>
+            </article>
+          </section>
+
+          <!-- 7. Store Listing Section -->
+          <section id="stores-section" aria-labelledby="your-stores-heading" class="flex flex-col gap-md">
+            <!-- Section Header + View Mode Toggle -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+              <h2 id="your-stores-heading" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Your Stores</h2>
+
+              <div class="inline-flex rounded border border-border bg-surface p-0.5 self-start sm:self-auto" role="group" aria-label="Store display mode">
+                <button id="view-grid-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+                  <span data-design-text-token="label-sm">Grid</span>
+                </button>
+                <button id="view-list-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_list</span>
+                  <span data-design-text-token="label-sm">List</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col lg:flex-row lg:items-center justify-between gap-sm">
+              <div class="relative flex-1 min-w-0">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="store-search-input" type="search" aria-label="Search stores by name or domain" placeholder="Search stores by name or domain..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="filter-status" aria-label="Filter by store status" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Pending Setup">Pending Setup</option>
+                  <option value="Suspended">Suspended</option>
+                </select>
+
+                <select id="filter-type" aria-label="Filter by store type" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                  <option value="all">All Types</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Fashion &amp; Apparel">Fashion &amp; Apparel</option>
+                  <option value="Home &amp; Lifestyle">Home &amp; Lifestyle</option>
+                  <option value="Beauty &amp; Personal Care">Beauty &amp; Personal Care</option>
+                  <option value="Retail">Retail</option>
+                </select>
+
+                <select id="sort-stores" aria-label="Sort stores" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                  <option value="activity">Sort: Latest Activity</option>
+                  <option value="name">Sort: Name (A–Z)</option>
+                  <option value="created">Sort: Creation Date</option>
+                </select>
+
+                <button id="clear-filters-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                  <span data-design-text-token="label-sm">Clear Filters</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search Empty State -->
+            <div id="stores-search-empty" class="hidden bg-surface border border-border rounded-md p-xl flex-col items-center justify-center text-center gap-sm">
+              <span class="material-symbols-outlined text-headline-sm text-secondary-text" aria-hidden="true">search_off</span>
+              <p class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">No stores match your search.</p>
+              <button id="clear-search-btn" type="button" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Clear Search</span>
+              </button>
+            </div>
+
+            <!-- A. Store Grid View -->
+            <div id="store-grid-view" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md"></div>
+
+            <!-- B. Store List View -->
+            <div id="store-list-view" class="hidden bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+              <div class="w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-subtle border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Store</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Domain</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Store Type</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Status</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase text-right" data-design-text-token="label-sm">Products</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase text-right" data-design-text-token="label-sm">Orders</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Created</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Last Activity</th>
+                      <th scope="col" class="px-sm py-sm whitespace-nowrap font-label text-label-sm text-on-surface uppercase text-right" data-design-text-token="label-sm">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="store-list-tbody" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 8. Add New Store Multi-Step Modal -->
+  <div id="add-store-modal" role="dialog" aria-modal="true" aria-labelledby="add-store-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-dark-navy/60 p-md">
+    <div class="bg-surface border border-border rounded-lg shadow-xl w-full max-w-lg max-h-[921px] overflow-y-auto flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm">
+        <div>
+          <h2 id="add-store-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Add New Store</h2>
+          <p id="add-store-step-label" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Step 1 of 3 · Basic Store Information</p>
+        </div>
+        <button id="close-add-store-btn" type="button" aria-label="Close add store modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="px-lg pt-md grid grid-cols-3 gap-xs">
+        <div id="step-bar-1" class="h-1.5 rounded-full bg-primary"></div>
+        <div id="step-bar-2" class="h-1.5 rounded-full bg-border"></div>
+        <div id="step-bar-3" class="h-1.5 rounded-full bg-border"></div>
+      </div>
+
+      <form id="add-store-form" novalidate class="p-lg flex flex-col gap-md">
+        <!-- Step 1: Basic Store Information -->
+        <div id="add-step-1" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="new-store-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Store Name</label>
+            <input id="new-store-name" type="text" required placeholder="e.g. Horizon Lifestyle Store" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+            <p id="err-store-name" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Store name is required.</p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="new-store-domain" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Preferred Subdomain</label>
+            <div class="flex items-stretch">
+              <input id="new-store-domain" type="text" required placeholder="horizon" class="flex-1 min-w-0 px-md py-sm rounded-l border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+              <span class="px-sm py-sm rounded-r border border-l-0 border-border bg-background font-mono text-mono-sm text-secondary-text flex items-center" data-design-text-token="mono-sm">.matjarix.store</span>
+            </div>
+            <p id="err-store-domain" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Preferred subdomain is required.</p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="new-store-type" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Business Type</label>
+            <select id="new-store-type" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+              <option value="Retail">Retail</option>
+              <option value="Fashion &amp; Apparel">Fashion &amp; Apparel</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Beauty &amp; Personal Care">Beauty &amp; Personal Care</option>
+              <option value="Home &amp; Lifestyle">Home &amp; Lifestyle</option>
+              <option value="Wholesale">Wholesale</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="new-store-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Store Description</label>
+            <textarea id="new-store-desc" rows="2" placeholder="Short description of what this store sells" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <!-- Step 2: Store Configuration -->
+        <div id="add-step-2" class="hidden flex-col gap-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="new-store-country" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Country</label>
+              <select id="new-store-country" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="United States">United States</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="Saudi Arabia">Saudi Arabia</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Germany">Germany</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="new-store-currency" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Currency</label>
+              <select id="new-store-currency" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="USD ($)">USD ($)</option>
+                <option value="AED (د.إ)">AED (د.إ)</option>
+                <option value="SAR (﷼)">SAR (﷼)</option>
+                <option value="EUR (€)">EUR (€)</option>
+                <option value="GBP (£)">GBP (£)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="new-store-timezone" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Time Zone</label>
+              <select id="new-store-timezone" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="UTC-05:00 Eastern">UTC-05:00 Eastern</option>
+                <option value="UTC+04:00 Gulf">UTC+04:00 Gulf</option>
+                <option value="UTC+00:00 London">UTC+00:00 London</option>
+                <option value="UTC+01:00 Central Europe">UTC+01:00 Central Europe</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="new-store-lang" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Default Language</label>
+              <select id="new-store-lang" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="English">English</option>
+                <option value="Arabic">Arabic</option>
+                <option value="French">French</option>
+                <option value="German">German</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="new-store-address" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Business Address</label>
+            <input id="new-store-address" type="text" placeholder="Street, city, postal code" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Create -->
+        <div id="add-step-3" class="hidden flex-col gap-md">
+          <div class="bg-background border border-border rounded-md p-md flex flex-col gap-sm">
+            <div class="flex justify-between gap-sm">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Store Name</span>
+              <span id="review-name" class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">—</span>
+            </div>
+            <div class="flex justify-between gap-sm">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Domain</span>
+              <span id="review-domain" class="font-mono text-mono-sm text-dark-navy" data-design-text-token="mono-sm">—</span>
+            </div>
+            <div class="flex justify-between gap-sm">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Business Type</span>
+              <span id="review-type" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">—</span>
+            </div>
+            <div class="flex justify-between gap-sm">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Region &amp; Currency</span>
+              <span id="review-region" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">—</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+            Payment gateways and shipping providers can be connected after store creation in Store Settings.
+          </p>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-md border-t border-border flex items-center justify-between gap-sm">
+          <button id="add-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+          <div class="flex items-center gap-sm">
+            <button id="add-back-btn" type="button" class="hidden px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Back</span>
+            </button>
+            <button id="add-next-btn" type="button" class="px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Continue</span>
+            </button>
+            <button id="add-create-btn" type="submit" class="hidden px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Create Store</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. Store Detail Preview Drawer -->
+  <div id="store-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-store-name" class="fixed inset-0 z-50 hidden justify-end bg-dark-navy/60">
+    <div class="bg-surface border-l border-border w-full max-w-md min-h-[1024px] overflow-y-auto p-lg flex flex-col justify-between gap-lg shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-start justify-between gap-sm border-b border-border pb-md">
+          <div class="flex items-center gap-sm min-w-0">
+            <span id="detail-store-icon-box" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-navy text-on-dark-navy font-headline text-title-md shrink-0">NF</span>
+            <div class="min-w-0">
+              <h2 id="detail-store-name" class="font-title text-title-lg text-dark-navy truncate" data-design-text-token="title-lg">Store Name</h2>
+              <p id="detail-store-domain" class="font-mono text-mono-sm text-secondary-text truncate" data-design-text-token="mono-sm">domain.matjarix.store</p>
+            </div>
+          </div>
+          <button id="close-detail-btn" type="button" aria-label="Close store details" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="bg-background border border-border rounded-md p-sm">
+            <p class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Products</p>
+            <p id="detail-products" class="font-headline text-title-lg text-dark-navy tabular-nums" data-design-text-token="title-lg">0</p>
+          </div>
+          <div class="bg-background border border-border rounded-md p-sm">
+            <p class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Orders</p>
+            <p id="detail-orders" class="font-headline text-title-lg text-dark-navy tabular-nums" data-design-text-token="title-lg">0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs border-b border-border pb-md">
+          <div class="flex justify-between text-body-sm">
+            <span class="text-secondary-text" data-design-text-token="body-sm">Category</span>
+            <span id="detail-type" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">—</span>
+          </div>
+          <div class="flex justify-between text-body-sm">
+            <span class="text-secondary-text" data-design-text-token="body-sm">Created</span>
+            <span id="detail-created" class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">—</span>
+          </div>
+          <div class="flex justify-between text-body-sm">
+            <span class="text-secondary-text" data-design-text-token="body-sm">Status</span>
+            <span id="detail-status" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">—</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <p class="font-label text-label-sm text-secondary-text uppercase" data-design-text-token="label-sm">Store Shortcuts</p>
+          <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center justify-between px-md py-sm rounded border border-border hover:border-primary hover:bg-accent-subtle font-label text-label-md text-on-surface">
+            <span data-design-text-token="label-md">View Dashboard</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#products" class="flex items-center justify-between px-md py-sm rounded border border-border hover:border-primary hover:bg-accent-subtle font-label text-label-md text-on-surface">
+            <span data-design-text-token="label-md">Manage Products</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#orders" class="flex items-center justify-between px-md py-sm rounded border border-border hover:border-primary hover:bg-accent-subtle font-label text-label-md text-on-surface">
+            <span data-design-text-token="label-md">Manage Orders</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#inventory" class="flex items-center justify-between px-md py-sm rounded border border-border hover:border-primary hover:bg-accent-subtle font-label text-label-md text-on-surface">
+            <span data-design-text-token="label-md">Manage Inventory</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#store-settings" class="flex items-center justify-between px-md py-sm rounded border border-border hover:border-primary hover:bg-accent-subtle font-label text-label-md text-on-surface">
+            <span data-design-text-token="label-md">Open Store Settings</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog (Deactivate / Delete Store) -->
+  <div id="confirm-action-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-dark-navy/60 p-md">
+    <div class="bg-surface border border-border rounded-lg shadow-xl w-full max-w-md p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span id="confirm-icon-box" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-container text-error shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 id="confirm-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Confirm Action</h2>
+          <p id="confirm-message" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button id="confirm-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button id="confirm-proceed-btn" type="button" class="px-md py-sm rounded bg-error text-on-error hover:opacity-90 font-label text-label-md cursor-pointer">
+          <span id="confirm-proceed-label" data-design-text-token="label-md">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stores = [
+        { id: 's1', abbr: 'NF', name: 'Northside Flagship', domain: 'northside.matjarix.store', type: 'Electronics', status: 'Active', products: 428, orders: 1240, created: 'Jan 14, 2025', activity: '12m ago', sortOrder: 1 },
+        { id: 's2', abbr: 'GC', name: 'GCC Online Store', domain: 'gcc.matjarix.store', type: 'Fashion & Apparel', status: 'Active', products: 312, orders: 984, created: 'Mar 02, 2025', activity: '34m ago', sortOrder: 2 },
+        { id: 's3', abbr: 'EU', name: 'EU Direct', domain: 'eu.matjarix.store', type: 'Home & Lifestyle', status: 'Pending Setup', products: 64, orders: 0, created: 'Nov 18, 2025', activity: '2h ago', sortOrder: 3 },
+        { id: 's4', abbr: 'VO', name: 'Velnix Outlet', domain: 'outlet.matjarix.store', type: 'Beauty & Personal Care', status: 'Inactive', products: 156, orders: 622, created: 'Jun 09, 2024', activity: '14d ago', sortOrder: 4 }
+      ];
+
+      let currentView = 'grid';
+      let pendingConfirm = null;
+      let addStep = 1;
+
+      const gridEl = document.getElementById('store-grid-view');
+      const listEl = document.getElementById('store-list-view');
+      const tbodyEl = document.getElementById('store-list-tbody');
+      const searchInput = document.getElementById('store-search-input');
+      const statusFilter = document.getElementById('filter-status');
+      const typeFilter = document.getElementById('filter-type');
+      const sortSelect = document.getElementById('sort-stores');
+      const searchEmptyEl = document.getElementById('stores-search-empty');
+
+      function getStatusBadge(status) {
+        if (status === 'Active') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span>Active</span></span>';
+        }
+        if (status === 'Pending Setup') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span><span>Pending Setup</span></span>';
+        }
+        if (status === 'Suspended') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span><span>Suspended</span></span>';
+        }
+        return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-secondary-text" aria-hidden="true"></span><span>Inactive</span></span>';
+      }
+
+      function updateKpis() {
+        document.getElementById('kpi-total-stores').textContent = stores.length;
+        document.getElementById('kpi-active-stores').textContent = stores.filter(s => s.status === 'Active').length;
+        document.getElementById('kpi-inactive-stores').textContent = stores.filter(s => s.status === 'Inactive').length;
+        document.getElementById('kpi-attention-stores').textContent = stores.filter(s => s.status === 'Pending Setup' || s.status === 'Suspended').length;
+      }
+
+      function getFilteredStores() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = statusFilter.value;
+        const tp = typeFilter.value;
+        const sort = sortSelect.value;
+
+        let list = stores.filter(function (s) {
+          const matchQ = !q || s.name.toLowerCase().includes(q) || s.domain.toLowerCase().includes(q);
+          const matchSt = st === 'all' || s.status === st;
+          const matchTp = tp === 'all' || s.type === tp;
+          return matchQ && matchSt && matchTp;
+        });
+
+        if (sort === 'name') {
+          list.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (sort === 'created') {
+          list.sort((a, b) => a.created.localeCompare(b.created));
+        } else {
+          list.sort((a, b) => a.sortOrder - b.sortOrder);
+        }
+        return list;
+      }
+
+      function renderStores() {
+        updateKpis();
+        const list = getFilteredStores();
+
+        if (list.length === 0) {
+          gridEl.classList.add('hidden');
+          listEl.classList.add('hidden');
+          searchEmptyEl.classList.remove('hidden');
+          searchEmptyEl.classList.add('flex');
+          return;
+        }
+
+        searchEmptyEl.classList.add('hidden');
+        searchEmptyEl.classList.remove('flex');
+        gridEl.classList.toggle('hidden', currentView !== 'grid');
+        listEl.classList.toggle('hidden', currentView !== 'list');
+
+        // Render Grid Cards
+        gridEl.innerHTML = list.map(function (s) {
+          const toggleLabel = s.status === 'Active' ? 'Deactivate' : 'Activate';
+          return (
+            '<article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">' +
+              '<div class="flex flex-col gap-sm">' +
+                '<div class="flex items-start justify-between gap-sm">' +
+                  '<div class="flex items-center gap-sm min-w-0">' +
+                    '<span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-navy text-on-dark-navy font-headline text-title-md shrink-0">' + s.abbr + '</span>' +
+                    '<div class="min-w-0">' +
+                      '<h3 class="font-title text-title-md text-dark-navy truncate" data-design-text-token="title-md">' + s.name + '</h3>' +
+                      '<p class="font-mono text-mono-sm text-secondary-text truncate" data-design-text-token="mono-sm">' + s.domain + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  getStatusBadge(s.status) +
+                '</div>' +
+                '<div class="flex items-center justify-between gap-sm text-body-sm border-t border-border pt-sm">' +
+                  '<span class="text-secondary-text" data-design-text-token="body-sm">' + s.type + '</span>' +
+                  '<span class="text-secondary-text tabular-nums shrink-0" data-design-text-token="body-sm">Active ' + s.activity + '</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-sm bg-background rounded p-sm">' +
+                  '<div><p class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Products</p><p class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">' + s.products.toLocaleString() + '</p></div>' +
+                  '<div><p class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Orders</p><p class="font-label text-label-md text-dark-navy tabular-nums" data-design-text-token="label-md">' + s.orders.toLocaleString() + '</p></div>' +
+                '</div>' +
+                '<p class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Created ' + s.created + '</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-xs pt-xs border-t border-border">' +
+                '<a href="../ui-004/MATJARIXDashboard.html" class="px-sm py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Open Store</a>' +
+                '<div class="flex items-center gap-xs">' +
+                  '<button type="button" data-action="detail" data-id="' + s.id + '" class="store-action-btn px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Details</button>' +
+                  '<button type="button" data-action="toggle" data-id="' + s.id + '" class="store-action-btn px-sm py-xs rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">' + toggleLabel + '</button>' +
+                  '<button type="button" data-action="delete" data-id="' + s.id + '" aria-label="Delete ' + s.name + '" class="store-action-btn inline-flex items-center justify-center w-8 h-8 rounded border border-border text-error hover:bg-error-container cursor-pointer">' +
+                    '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        // Render List Table Rows
+        tbodyEl.innerHTML = list.map(function (s) {
+          return (
+            '<tr class="hover:bg-surface-subtle transition-colors duration-state-change">' +
+              '<td class="px-sm py-sm whitespace-nowrap"><div class="flex items-center gap-sm"><span class="inline-flex items-center justify-center w-8 h-8 rounded bg-dark-navy text-on-dark-navy font-label text-label-sm">' + s.abbr + '</span><span class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">' + s.name + '</span></div></td>' +
+              '<td class="px-sm py-sm whitespace-nowrap font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">' + s.domain + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap font-body text-body-sm text-on-surface" data-design-text-token="body-sm">' + s.type + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap">' + getStatusBadge(s.status) + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap text-right font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">' + s.products.toLocaleString() + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap text-right font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">' + s.orders.toLocaleString() + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">' + s.created + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">' + s.activity + '</td>' +
+              '<td class="px-sm py-sm whitespace-nowrap text-right"><button type="button" data-action="detail" data-id="' + s.id + '" class="store-action-btn font-label text-label-sm text-primary hover:text-primary-hover cursor-pointer">Manage</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        bindStoreActions();
+      }
+
+      function showToast(msg) {
+        document.getElementById('store-toast-text').textContent = msg;
+        const t = document.getElementById('store-toast');
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+      }
+
+      document.getElementById('dismiss-toast-btn').addEventListener('click', function () {
+        const t = document.getElementById('store-toast');
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      });
+
+      function bindStoreActions() {
+        document.querySelectorAll('.store-action-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-id');
+            const store = stores.find(x => x.id === id);
+            if (!store) return;
+
+            if (action === 'detail') {
+              openDetailDrawer(store);
+            } else if (action === 'toggle') {
+              const deactivating = store.status === 'Active';
+              openConfirmModal(
+                deactivating ? 'Deactivate Store' : 'Activate Store',
+                deactivating
+                  ? 'Deactivating "' + store.name + '" will pause storefront checkout and hide public product listings until reactivated.'
+                  : 'Reactivating "' + store.name + '" will restore public storefront access.',
+                deactivating ? 'Deactivate' : 'Activate',
+                function () {
+                  store.status = deactivating ? 'Inactive' : 'Active';
+                  renderStores();
+                  showToast(store.name + ' is now ' + store.status + '.');
+                }
+              );
+            } else if (action === 'delete') {
+              openConfirmModal(
+                'Delete Store',
+                'Deleting "' + store.name + '" will permanently remove its storefront configuration and cannot be undone.',
+                'Delete Store',
+                function () {
+                  const idx = stores.findIndex(x => x.id === id);
+                  if (idx !== -1) stores.splice(idx, 1);
+                  renderStores();
+                  showToast('Store "' + store.name + '" deleted.');
+                }
+              );
+            }
+          });
+        });
+      }
+
+      // Detail Drawer
+      const detailDrawer = document.getElementById('store-detail-drawer');
+      function openDetailDrawer(store) {
+        document.getElementById('detail-store-icon-box').textContent = store.abbr;
+        document.getElementById('detail-store-name').textContent = store.name;
+        document.getElementById('detail-store-domain').textContent = store.domain;
+        document.getElementById('detail-products').textContent = store.products.toLocaleString();
+        document.getElementById('detail-orders').textContent = store.orders.toLocaleString();
+        document.getElementById('detail-type').textContent = store.type;
+        document.getElementById('detail-created').textContent = store.created;
+        document.getElementById('detail-status').textContent = store.status;
+        detailDrawer.classList.remove('hidden');
+        detailDrawer.classList.add('flex');
+      }
+      document.getElementById('close-detail-btn').addEventListener('click', function () {
+        detailDrawer.classList.add('hidden');
+        detailDrawer.classList.remove('flex');
+      });
+
+      // Confirm Modal
+      const confirmModal = document.getElementById('confirm-action-modal');
+      function openConfirmModal(title, message, btnLabel, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        document.getElementById('confirm-proceed-label').textContent = btnLabel;
+        pendingConfirm = onConfirm;
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      }
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        pendingConfirm = null;
+      });
+      document.getElementById('confirm-proceed-btn').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        if (pendingConfirm) pendingConfirm();
+        pendingConfirm = null;
+      });
+
+      // Add New Store Modal (3 steps)
+      const addModal = document.getElementById('add-store-modal');
+      const stepLabels = [
+        'Step 1 of 3 · Basic Store Information',
+        'Step 2 of 3 · Store Configuration',
+        'Step 3 of 3 · Review & Create'
+      ];
+
+      function setAddStep(step) {
+        addStep = step;
+        document.getElementById('add-store-step-label').textContent = stepLabels[step - 1];
+        [1, 2, 3].forEach(function (i) {
+          document.getElementById('add-step-' + i).classList.toggle('hidden', i !== step);
+          document.getElementById('add-step-' + i).classList.toggle('flex', i === step);
+          document.getElementById('step-bar-' + i).classList.toggle('bg-primary', i <= step);
+          document.getElementById('step-bar-' + i).classList.toggle('bg-border', i > step);
+        });
+        document.getElementById('add-back-btn').classList.toggle('hidden', step === 1);
+        document.getElementById('add-next-btn').classList.toggle('hidden', step === 3);
+        document.getElementById('add-create-btn').classList.toggle('hidden', step !== 3);
+
+        if (step === 3) {
+          document.getElementById('review-name').textContent = document.getElementById('new-store-name').value.trim();
+          document.getElementById('review-domain').textContent = document.getElementById('new-store-domain').value.trim() + '.matjarix.store';
+          document.getElementById('review-type').textContent = document.getElementById('new-store-type').value;
+          document.getElementById('review-region').textContent = document.getElementById('new-store-country').value + ' · ' + document.getElementById('new-store-currency').value;
+        }
+      }
+
+      function openAddModal() {
+        document.getElementById('add-store-form').reset();
+        document.getElementById('err-store-name').classList.add('hidden');
+        document.getElementById('err-store-domain').classList.add('hidden');
+        setAddStep(1);
+        addModal.classList.remove('hidden');
+        addModal.classList.add('flex');
+      }
+      function closeAddModal() {
+        addModal.classList.add('hidden');
+        addModal.classList.remove('flex');
+      }
+
+      document.getElementById('open-add-store-btn').addEventListener('click', openAddModal);
+      document.getElementById('empty-create-store-btn').addEventListener('click', openAddModal);
+      document.getElementById('close-add-store-btn').addEventListener('click', closeAddModal);
+      document.getElementById('add-cancel-btn').addEventListener('click', closeAddModal);
+
+      document.getElementById('add-next-btn').addEventListener('click', function () {
+        if (addStep === 1) {
+          const nameVal = document.getElementById('new-store-name').value.trim();
+          const domVal = document.getElementById('new-store-domain').value.trim();
+          document.getElementById('err-store-name').classList.toggle('hidden', !!nameVal);
+          document.getElementById('err-store-domain').classList.toggle('hidden', !!domVal);
+          if (!nameVal || !domVal) return;
+        }
+        setAddStep(addStep + 1);
+      });
+
+      document.getElementById('add-back-btn').addEventListener('click', function () {
+        setAddStep(addStep - 1);
+      });
+
+      document.getElementById('add-store-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('new-store-name').value.trim();
+        const domain = document.getElementById('new-store-domain').value.trim().toLowerCase() + '.matjarix.store';
+        const type = document.getElementById('new-store-type').value;
+        const abbr = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'ST';
+        stores.unshift({
+          id: 's' + Date.now(),
+          abbr: abbr,
+          name: name,
+          domain: domain,
+          type: type,
+          status: 'Pending Setup',
+          products: 0,
+          orders: 0,
+          created: 'Dec 08, 2025',
+          activity: 'Just now',
+          sortOrder: 0
+        });
+        closeAddModal();
+        setViewState('live');
+        renderStores();
+        showToast('Store "' + name + '" created. Complete Store Settings to launch.');
+      });
+
+      // Grid / List Toggle
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
+      gridBtn.addEventListener('click', function () {
+        currentView = 'grid';
+        gridBtn.classList.add('bg-primary', 'text-on-primary');
+        gridBtn.classList.remove('text-secondary-text');
+        listBtn.classList.remove('bg-primary', 'text-on-primary');
+        listBtn.classList.add('text-secondary-text');
+        renderStores();
+      });
+      listBtn.addEventListener('click', function () {
+        currentView = 'list';
+        listBtn.classList.add('bg-primary', 'text-on-primary');
+        listBtn.classList.remove('text-secondary-text');
+        gridBtn.classList.remove('bg-primary', 'text-on-primary');
+        gridBtn.classList.add('text-secondary-text');
+        renderStores();
+      });
+
+      // Filters & Search
+      [searchInput, statusFilter, typeFilter, sortSelect].forEach(el => {
+        el.addEventListener('input', renderStores);
+        el.addEventListener('change', renderStores);
+      });
+
+      function clearAllFilters() {
+        searchInput.value = '';
+        statusFilter.value = 'all';
+        typeFilter.value = 'all';
+        sortSelect.value = 'activity';
+        renderStores();
+      }
+      document.getElementById('clear-filters-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('clear-search-btn').addEventListener('click', clearAllFilters);
+
+      // View State Switcher (Live / Loading / Empty)
+      const liveContent = document.getElementById('stores-live-content');
+      const skeletonState = document.getElementById('stores-skeleton-state');
+      const emptyState = document.getElementById('stores-empty-state');
+      const stateBtns = document.querySelectorAll('.state-toggle-btn');
+
+      function setViewState(state) {
+        stateBtns.forEach(function (b) {
+          const active = b.getAttribute('data-view-state') === state;
+          b.classList.toggle('bg-dark-navy', active);
+          b.classList.toggle('text-on-dark-navy', active);
+          b.classList.toggle('text-secondary-text', !active);
+        });
+        liveContent.classList.toggle('hidden', state !== 'live');
+        skeletonState.classList.toggle('hidden', state !== 'loading');
+        skeletonState.classList.toggle('flex', state === 'loading');
+        emptyState.classList.toggle('hidden', state !== 'empty');
+        emptyState.classList.toggle('flex', state === 'empty');
+      }
+
+      stateBtns.forEach(btn => btn.addEventListener('click', () => setViewState(btn.getAttribute('data-view-state'))));
+
+      // Sidebar & Topbar Popovers (same as UI-004)
+      const sidebar = document.getElementById('app-sidebar');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const sidebarLabels = document.querySelectorAll('.sidebar-label');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      let isCollapsed = false;
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          isCollapsed = !isCollapsed;
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          sidebar.classList.toggle('w-20', isCollapsed);
+          collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+          collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+          sidebarLabels.forEach(el => el.classList.toggle('hidden', isCollapsed));
+        });
+      }
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); mobileOverlay.classList.remove('hidden'); });
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); mobileOverlay.classList.add('hidden'); });
+      if (mobileOverlay) mobileOverlay.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); mobileOverlay.classList.add('hidden'); });
+
+      document.querySelectorAll('.nav-group-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const items = btn.parentElement.querySelector('.nav-group-items');
+          if (!items) return;
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          items.classList.toggle('hidden', expanded);
+          items.classList.toggle('flex', !expanded);
+        });
+      });
+
+      const notifBtn = document.getElementById('notifications-btn');
+      const notifMenu = document.getElementById('notifications-menu');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+      notifBtn.addEventListener('click', e => { e.stopPropagation(); profileMenu.classList.add('hidden'); notifMenu.classList.toggle('hidden'); });
+      profileBtn.addEventListener('click', e => { e.stopPropagation(); notifMenu.classList.add('hidden'); profileMenu.classList.toggle('hidden'); });
+      document.addEventListener('click', () => { notifMenu.classList.add('hidden'); profileMenu.classList.add('hidden'); });
+
+      renderStores();
+    })();
+  </script>
+
+
+</body></html>
