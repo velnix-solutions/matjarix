@@ -1,0 +1,952 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="../ui-013/MATJARIXPayments.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="../ui-014/MATJARIXShipping.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="../ui-015/MATJARIXMarketing.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="../ui-016/MATJARIXAIAssistant.html" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="../ui-017/MATJARIXAnalytics.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics &amp; Reports</span>
+        </a>
+
+        <!-- Active: Notifications -->
+        <a href="MATJARIXNotifications.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+          <span id="sidebar-unread-badge" class="sidebar-label px-xs py-0.5 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search orders, SKUs, notifications..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="all" selected>All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <button type="button" aria-label="Notifications unread count" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-accent-subtle text-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span id="header-unread-badge" class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">5</span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-slate-warm" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 2. Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">Notifications</h1>
+              <span id="page-unread-pill" class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">5 Unread</span>
+            </div>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Stay informed about important store activities, operational alerts, and system updates.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="refresh-feed-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span>Refresh</span>
+            </button>
+
+            <button id="open-preferences-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span>Preferences</span>
+            </button>
+
+            <button id="mark-all-read-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">done_all</span>
+              <span>Mark All as Read</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Notification Summary Cards (4 cards) -->
+        <section aria-label="Notification Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-surface-subtle text-slate-warm font-label text-label-sm whitespace-nowrap">Active Feed</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">All Notifications</h2>
+              <p id="sum-all" class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">8</p>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_unread</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm whitespace-nowrap">Needs Review</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Unread</h2>
+              <p id="sum-unread" class="font-headline text-headline-sm text-primary tabular-nums mt-xs">5</p>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-warning-container text-on-warning-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Starred</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Important</h2>
+              <p id="sum-important" class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">3</p>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-error-container text-on-error-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">gpp_maybe</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap">Operational</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">System Alerts</h2>
+              <p id="sum-system" class="font-headline text-headline-sm text-error tabular-nums mt-xs">2</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. Filters, Tabs & Preview States -->
+        <section class="bg-surface border border-border rounded-md p-md flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <!-- Primary Tabs -->
+            <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Notification status tabs">
+              <button type="button" data-status-tab="all" class="status-tab px-md py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-md cursor-pointer">All</button>
+              <button type="button" data-status-tab="unread" class="status-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle font-label text-label-md cursor-pointer">Unread</button>
+              <button type="button" data-status-tab="read" class="status-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle font-label text-label-md cursor-pointer">Read</button>
+              <button type="button" data-status-tab="important" class="status-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle font-label text-label-md cursor-pointer">Important</button>
+              <button type="button" data-status-tab="archived" class="status-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle font-label text-label-md cursor-pointer">Archived</button>
+            </div>
+
+            <!-- UI State Switcher -->
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="font-label text-label-sm text-slate-warm uppercase">State:</span>
+              <button type="button" data-view-state="live" class="view-state-btn px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Live</button>
+              <button type="button" data-view-state="loading" class="view-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Loading</button>
+              <button type="button" data-view-state="caught-up" class="view-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">All Caught Up</button>
+              <button type="button" data-view-state="error" class="view-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Error</button>
+              <button type="button" data-view-state="restricted" class="view-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Restricted</button>
+            </div>
+          </div>
+
+          <!-- Search + Category + Priority + Store + Clear Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-sm">
+            <div class="relative sm:col-span-2 lg:col-span-2">
+              <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="notif-search-input" type="search" aria-label="Search notifications" placeholder="Search title, message, order or SKU..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <select id="filter-category" aria-label="Filter by category" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <option value="all">All Categories</option>
+              <option value="Orders">Orders</option>
+              <option value="Inventory">Inventory</option>
+              <option value="Payments">Payments</option>
+              <option value="Shipping">Shipping</option>
+              <option value="Customers">Customers</option>
+              <option value="Marketing">Marketing</option>
+              <option value="AI Assistant">AI Assistant</option>
+              <option value="System">System</option>
+            </select>
+
+            <select id="filter-priority" aria-label="Filter by priority" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <option value="all">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Normal">Normal</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <button id="clear-filters-btn" type="button" class="px-md py-xs rounded border border-border bg-surface text-slate-warm hover:text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+              Clear Filters
+            </button>
+          </div>
+
+          <!-- Bulk Selection Bar -->
+          <div class="pt-sm border-t border-border flex flex-wrap items-center justify-between gap-sm">
+            <label class="inline-flex items-center gap-xs font-label text-label-md text-on-surface cursor-pointer">
+              <input id="select-all-checkbox" type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+              <span>Select all visible</span>
+            </label>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span id="selected-count-label" class="font-body text-body-sm text-slate-warm mr-xs">0 selected</span>
+              <button id="bulk-read-btn" type="button" class="px-sm py-xs rounded border border-border bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Mark Read</button>
+              <button id="bulk-archive-btn" type="button" class="px-sm py-xs rounded border border-border bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Archive</button>
+              <button id="bulk-delete-btn" type="button" class="px-sm py-xs rounded border border-error bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label text-label-sm cursor-pointer">Delete</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Special States -->
+        <section id="state-loading" class="hidden flex-col gap-sm">
+          <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs"><div class="h-4 w-48 rounded bg-surface-subtle"></div><div class="h-3 w-3/4 rounded bg-surface-subtle"></div></div>
+          <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs"><div class="h-4 w-56 rounded bg-surface-subtle"></div><div class="h-3 w-2/3 rounded bg-surface-subtle"></div></div>
+          <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs"><div class="h-4 w-40 rounded bg-surface-subtle"></div><div class="h-3 w-1/2 rounded bg-surface-subtle"></div></div>
+        </section>
+
+        <section id="state-error" class="hidden bg-error-container border border-error rounded-md p-lg flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-error-container">Unable to load notifications</h2>
+              <p class="font-body text-body-sm text-on-error-container">Notification stream temporarily unavailable. Please retry.</p>
+            </div>
+          </div>
+          <button id="error-retry-btn" type="button" class="px-md py-sm rounded bg-error text-on-error font-label text-label-md cursor-pointer shrink-0">Retry</button>
+        </section>
+
+        <section id="state-restricted" class="hidden bg-warning-container border border-warning rounded-md p-lg flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">lock</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-warning-container">Permission Restricted for Security &amp; Payment Alerts</h2>
+              <p class="font-body text-body-sm text-on-warning-container">Your role cannot view Payment Settlement or System Security alerts. Contact your Workspace Owner for access.</p>
+            </div>
+          </div>
+          <button id="restricted-back-btn" type="button" class="px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-md cursor-pointer shrink-0">Back to Feed</button>
+        </section>
+
+        <!-- 5 & 9. Notification List + Right-Side Detail Panel -->
+        <section id="live-feed-grid" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-lg items-start">
+
+          <!-- Left: Notification Feed -->
+          <div class="flex flex-col gap-md min-w-0">
+            <div id="notification-feed-container" class="flex flex-col gap-md">
+              <!-- Rendered dynamically by JS -->
+            </div>
+
+            <!-- Empty Feed State -->
+            <div id="feed-empty-state" class="hidden bg-surface border border-border rounded-md p-2xl flex-col items-center justify-center text-center gap-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications_paused</span>
+              </span>
+              <h2 id="empty-state-title" class="font-headline text-title-lg text-dark-navy">You&#39;re all caught up.</h2>
+              <p id="empty-state-desc" class="font-body text-body-sm text-slate-warm max-w-md">New store activity and important updates will appear here.</p>
+              <button id="empty-clear-filters-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Clear Filters</button>
+            </div>
+          </div>
+
+          <!-- Right: Notification Detail Panel -->
+          <aside id="detail-panel" aria-label="Notification Details" class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md lg:sticky lg:top-24">
+            <div class="flex items-start justify-between gap-sm pb-sm border-b border-border">
+              <div class="flex items-center gap-sm min-w-0">
+                <span id="detail-icon-wrap" class="inline-flex items-center justify-center w-9 h-9 rounded bg-error-container text-on-error-container shrink-0">
+                  <span id="detail-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </span>
+                <div class="min-w-0">
+                  <span id="detail-category" class="font-label text-label-sm text-slate-warm uppercase">Payments</span>
+                  <h2 id="detail-title" class="font-headline text-title-md text-dark-navy text-balance">Payment gateway webhook timeout on EU Direct</h2>
+                </div>
+              </div>
+              <span id="detail-priority-badge" class="px-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap shrink-0">Critical</span>
+            </div>
+
+            <p id="detail-message" class="font-body text-body-sm text-on-surface text-pretty">
+              3 consecutive Stripe Europe webhook confirmations timed out for EU Direct checkout sessions. Customers may experience delayed order confirmation emails until retry succeeds.
+            </p>
+
+            <div class="rounded border border-border bg-background p-sm flex flex-col gap-xs font-body text-body-sm">
+              <div class="flex justify-between gap-sm"><span class="text-slate-warm">Store</span><span id="detail-store" class="font-label text-on-surface">EU Direct</span></div>
+              <div class="flex justify-between gap-sm"><span class="text-slate-warm">Reference</span><span id="detail-ref" class="font-mono text-mono-sm text-dark-navy">TXN-EU-88412</span></div>
+              <div class="flex justify-between gap-sm"><span class="text-slate-warm">Timestamp</span><span id="detail-time" class="font-label text-on-surface tabular-nums">Today · 04:32 AM</span></div>
+              <div class="flex justify-between gap-sm"><span class="text-slate-warm">Status</span><span id="detail-read-status" class="font-label text-primary">Unread</span></div>
+            </div>
+
+            <div id="detail-context-box" class="rounded border border-border bg-accent-subtle p-sm font-body text-body-sm text-on-surface">
+              Affected Gateway: Stripe Europe · Retries queued: 3 · Last healthy ping: 04:18 AM
+            </div>
+
+            <div class="flex flex-col gap-xs pt-xs">
+              <a id="detail-primary-link" href="../ui-013/MATJARIXPayments.html" class="w-full inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+                <span id="detail-primary-label">Open Payment Record</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+              <div class="grid grid-cols-2 gap-xs">
+                <button id="detail-toggle-read-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Mark as Read</button>
+                <button id="detail-archive-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Archive</button>
+              </div>
+            </div>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Notification Preferences Modal -->
+  <div id="preferences-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="pref-modal-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-2xl w-full p-lg flex flex-col gap-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-sm">
+        <div>
+          <h2 id="pref-modal-title" class="font-headline text-title-lg text-dark-navy">Notification Preferences</h2>
+          <p class="font-body text-body-sm text-slate-warm">Choose which events trigger in-app and email notifications.</p>
+        </div>
+        <button type="button" data-close-modal="preferences-modal" aria-label="Close preferences" class="inline-flex items-center justify-center w-8 h-8 rounded text-slate-warm hover:bg-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="divide-y divide-border border border-border rounded-md">
+        <div class="p-sm flex items-center justify-between gap-sm bg-background">
+          <div>
+            <p class="font-label text-label-md text-dark-navy">Orders (New, Cancelled, Status Changes)</p>
+            <p class="font-body text-body-sm text-slate-warm">Real-time operational updates for customer orders.</p>
+          </div>
+          <div class="flex items-center gap-md font-label text-label-sm">
+            <label class="inline-flex items-center gap-xs cursor-pointer"><input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary"> In-app</label>
+            <label class="inline-flex items-center gap-xs cursor-pointer"><input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary"> Email</label>
+          </div>
+        </div>
+        <div class="p-sm flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-label text-label-md text-dark-navy">Inventory (Low-Stock, Out-of-Stock, Adjustments)</p>
+            <p class="font-body text-body-sm text-slate-warm">Threshold alerts before SKUs run out.</p>
+          </div>
+          <div class="flex items-center gap-md font-label text-label-sm">
+            <label class="inline-flex items-center gap-xs cursor-pointer"><input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary"> In-app</label>
+            <label class="inline-flex items-center gap-xs cursor-pointer"><input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary"> Email</label>
+          </div>
+        </div>
+        <div class="p-sm flex items-center justify-between gap-sm bg-background">
+          <div>
+            <p class="font-label text-label-md text-dark-navy">Payments &amp; Shipping (Failures, Refunds, Delays)</p>
+            <p class="font-body text-body-sm text-slate-warm">Gateway exceptions and carrier SLA delays.</p>
+          </div>
+          <div class="flex items-center gap-md font-label text-label-sm">
+            <label class="inline-flex items-center gap-xs cursor-pointer"><input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary"> In-app</label>
+            <label class="inline-flex items-center gap-xs cursor-pointer"><input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary"> Email</label>
+          </div>
+        </div>
+        <div class="p-sm flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-label text-label-md text-dark-navy">System Security Alerts (Mandatory)</p>
+            <p class="font-body text-body-sm text-slate-warm">Required by workspace security policy and cannot be disabled.</p>
+          </div>
+          <div class="flex items-center gap-md font-label text-label-sm">
+            <label class="inline-flex items-center gap-xs text-slate-warm"><input type="checkbox" checked disabled class="rounded border-border text-primary"> In-app</label>
+            <label class="inline-flex items-center gap-xs text-slate-warm"><input type="checkbox" checked disabled class="rounded border-border text-primary"> Email</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+        <button id="reset-pref-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-slate-warm hover:text-on-surface font-label text-label-md cursor-pointer">Reset to Default</button>
+        <div class="flex items-center gap-sm">
+          <button type="button" data-close-modal="preferences-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="save-pref-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save Preferences</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-confirm-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <h2 id="delete-modal-title" class="font-headline text-title-lg text-dark-navy">Delete selected notifications?</h2>
+      <p class="font-body text-body-sm text-slate-warm">This permanently removes the selected notifications from your feed. Consider archiving if you may need them for audit reference.</p>
+      <div class="flex items-center justify-end gap-sm">
+        <button type="button" data-close-modal="delete-confirm-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-delete-btn" type="button" class="px-md py-sm rounded bg-error text-on-error hover:bg-dark-navy font-label text-label-md cursor-pointer">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg border border-dark-navy-muted flex items-center gap-sm">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      let notifications = [
+        { id: 'n1', group: 'Today', category: 'Payments', icon: 'payments', priority: 'Critical', title: 'Payment gateway webhook timeout on EU Direct', desc: '3 consecutive Stripe Europe webhook confirmations timed out for checkout sessions.', store: 'EU Direct', ref: 'TXN-EU-88412', time: 'Today · 04:32 AM', read: false, important: true, archived: false, context: 'Affected Gateway: Stripe Europe · Retries queued: 3 · Last healthy ping: 04:18 AM', link: '../ui-013/MATJARIXPayments.html', linkLabel: 'Open Payment Record' },
+        { id: 'n2', group: 'Today', category: 'System', icon: 'gpp_maybe', priority: 'Critical', title: 'New sign-in from unrecognized IP (Frankfurt)', desc: 'Workspace admin session authenticated from a new browser device.', store: 'All Stores (4)', ref: 'SEC-99201', time: 'Today · 03:45 AM', read: false, important: true, archived: false, context: 'IP: 185.22.xx.14 · Location: Frankfurt, DE · MFA Verified: Yes', link: '#settings', linkLabel: 'Review Security Log' },
+        { id: 'n3', group: 'Today', category: 'Inventory', icon: 'warehouse', priority: 'High', title: 'AeroSound Pro Earbuds running low (14 units left)', desc: 'Stock fell below configured reorder threshold of 25 units at Northside Flagship.', store: 'Northside Flagship', ref: 'SKU-NF-1042', time: 'Today · 02:10 AM', read: false, important: true, archived: false, context: 'On Hand: 14 units · Reorder Threshold: 25 units · Daily Velocity: 4.5/day', link: '../ui-009/MATJARIXInventory.html', linkLabel: 'Open Inventory Record' },
+        { id: 'n4', group: 'Today', category: 'Shipping', icon: 'local_shipping', priority: 'High', title: 'DHL Express shipment #SHP-8841 delayed at customs', desc: 'Carrier reported clearance hold requiring commercial invoice verification.', store: 'EU Direct', ref: 'SHP-8841', time: 'Today · 01:05 AM', read: false, important: false, archived: false, context: 'Carrier: DHL Express · Order: #ORD-9388 · Delay: +24h estimated', link: '../ui-014/MATJARIXShipping.html', linkLabel: 'Open Shipment' },
+        { id: 'n5', group: 'Today', category: 'Orders', icon: 'shopping_bag', priority: 'Normal', title: 'New high-value order #ORD-9421 ($642.00) received', desc: 'Order paid via Apple Pay and queued for same-day warehouse pick.', store: 'GCC Online Store', ref: 'ORD-9421', time: 'Today · 12:20 AM', read: false, important: false, archived: false, context: 'Customer: Tariq Mansoor · Items: 4 · Payment: Captured', link: '../ui-011/MATJARIXOrderDetails.html', linkLabel: 'View Order Details' },
+        { id: 'n6', group: 'Yesterday', category: 'AI Assistant', icon: 'auto_awesome', priority: 'Normal', title: 'AI product description ready for Ceramic Pour-Over Set', desc: 'Draft SEO title, bullet points, and meta tags generated for review.', store: 'Northside Flagship', ref: 'SKU-NF-3089', time: 'Yesterday · 06:15 PM', read: true, important: false, archived: false, context: 'Draft Status: Awaiting Approval · Target Language: English', link: '../ui-016/MATJARIXAIAssistant.html', linkLabel: 'Open AI Assistant' },
+        { id: 'n7', group: 'Previous 7 Days', category: 'Marketing', icon: 'campaign', priority: 'Normal', title: 'VIP Weekend Flash Sale reached 80% coupon usage', desc: '400 of 500 redemptions claimed on code VIP15.', store: 'All Stores (4)', ref: 'CMP-2026-11', time: 'Dec 5 · 04:00 PM', read: true, important: false, archived: false, context: 'Attributed Revenue: $24,890 · Remaining Redemptions: 100', link: '../ui-015/MATJARIXMarketing.html', linkLabel: 'View Campaign' },
+        { id: 'n8', group: 'Earlier', category: 'Customers', icon: 'group', priority: 'Low', title: 'New wholesale customer registered (Al-Noor Trading)', desc: 'Account profile created and verified for GCC Online Store.', store: 'GCC Online Store', ref: 'CUST-4419', time: 'Dec 1 · 11:30 AM', read: true, important: false, archived: false, context: 'Tier: Wholesale · Country: UAE · Tax ID: Verified', link: '../ui-012/MATJARIXCustomers.html', linkLabel: 'View Customer' }
+      ];
+
+      let selectedId = 'n1';
+      let activeTab = 'all';
+      let selectedIds = new Set();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 3200);
+      }
+
+      mobileMenuBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); mobileOverlay.classList.remove('hidden'); });
+      function closeDrawer() { sidebar.classList.add('-translate-x-full'); mobileOverlay.classList.add('hidden'); }
+      mobileCloseBtn.addEventListener('click', closeDrawer);
+      mobileOverlay.addEventListener('click', closeDrawer);
+
+      collapseBtn.addEventListener('click', () => {
+        const isCollapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+      });
+
+      profileBtn.addEventListener('click', () => profileMenu.classList.toggle('hidden'));
+      document.addEventListener('click', (e) => {
+        if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) profileMenu.classList.add('hidden');
+      });
+
+      function priorityBadgeClass(p) {
+        if (p === 'Critical') return 'bg-error-container text-on-error-container';
+        if (p === 'High') return 'bg-warning-container text-on-warning-container';
+        if (p === 'Normal') return 'bg-accent text-on-accent';
+        return 'bg-surface-subtle text-slate-warm';
+      }
+
+      function updateCounts() {
+        const active = notifications.filter(n => !n.archived);
+        const unread = active.filter(n => !n.read).length;
+        const important = active.filter(n => n.important).length;
+        const sys = active.filter(n => n.category === 'System').length;
+        document.getElementById('sum-all').textContent = active.length;
+        document.getElementById('sum-unread').textContent = unread;
+        document.getElementById('sum-important').textContent = important;
+        document.getElementById('sum-system').textContent = sys;
+        document.getElementById('sidebar-unread-badge').textContent = unread;
+        document.getElementById('header-unread-badge').textContent = unread;
+        document.getElementById('page-unread-pill').textContent = unread + ' Unread';
+      }
+
+      function getFilteredNotifications() {
+        const q = (document.getElementById('notif-search-input').value || '').trim().toLowerCase();
+        const cat = document.getElementById('filter-category').value;
+        const prio = document.getElementById('filter-priority').value;
+        const store = document.getElementById('top-store-select').value;
+
+        return notifications.filter(n => {
+          if (activeTab === 'archived' && !n.archived) return false;
+          if (activeTab !== 'archived' && n.archived) return false;
+          if (activeTab === 'unread' && n.read) return false;
+          if (activeTab === 'read' && !n.read) return false;
+          if (activeTab === 'important' && !n.important) return false;
+          if (cat !== 'all' && n.category !== cat) return false;
+          if (prio !== 'all' && n.priority !== prio) return false;
+          if (store !== 'all' && n.store !== store && n.store !== 'All Stores (4)') return false;
+          if (q && !(n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q) || n.ref.toLowerCase().includes(q))) return false;
+          return true;
+        });
+      }
+
+      function renderDetail(n) {
+        if (!n) return;
+        document.getElementById('detail-icon').textContent = n.icon;
+        document.getElementById('detail-category').textContent = n.category;
+        document.getElementById('detail-title').textContent = n.title;
+        document.getElementById('detail-priority-badge').textContent = n.priority;
+        document.getElementById('detail-priority-badge').className = 'px-xs py-0.5 rounded font-label text-label-sm whitespace-nowrap shrink-0 ' + priorityBadgeClass(n.priority);
+        document.getElementById('detail-message').textContent = n.desc;
+        document.getElementById('detail-store').textContent = n.store;
+        document.getElementById('detail-ref').textContent = n.ref;
+        document.getElementById('detail-time').textContent = n.time;
+        document.getElementById('detail-read-status').textContent = n.read ? 'Read' : 'Unread';
+        document.getElementById('detail-context-box').textContent = n.context;
+        document.getElementById('detail-primary-link').href = n.link;
+        document.getElementById('detail-primary-label').textContent = n.linkLabel;
+        document.getElementById('detail-toggle-read-btn').textContent = n.read ? 'Mark as Unread' : 'Mark as Read';
+      }
+
+      function renderFeed(forceEmpty = false) {
+        updateCounts();
+        const container = document.getElementById('notification-feed-container');
+        const emptyEl = document.getElementById('feed-empty-state');
+        const list = forceEmpty ? [] : getFilteredNotifications();
+        container.innerHTML = '';
+
+        if (list.length === 0) {
+          container.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          emptyEl.classList.add('flex');
+          document.getElementById('empty-state-title').textContent = activeTab === 'unread' ? 'No unread notifications.' : "You're all caught up.";
+          return;
+        }
+        container.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+        emptyEl.classList.remove('flex');
+
+        const groups = ['Today', 'Yesterday', 'Previous 7 Days', 'Earlier'];
+        groups.forEach(groupName => {
+          const items = list.filter(n => n.group === groupName);
+          if (items.length === 0) return;
+
+          const groupSection = document.createElement('div');
+          groupSection.className = 'flex flex-col gap-xs';
+          groupSection.innerHTML = `<h3 class="font-label text-label-sm text-slate-warm uppercase px-xs">${groupName}</h3>`;
+
+          items.forEach(n => {
+            const isSelected = n.id === selectedId;
+            const card = document.createElement('article');
+            card.className = 'rounded-md border p-md flex items-start gap-sm transition-colors cursor-pointer ' +
+              (isSelected ? 'border-primary bg-accent-subtle' : n.read ? 'border-border bg-surface hover:bg-background' : 'border-border bg-surface hover:bg-background');
+
+            card.innerHTML = `
+              <input type="checkbox" data-check-id="${n.id}" ${selectedIds.has(n.id) ? 'checked' : ''} aria-label="Select ${n.title}" class="mt-1 rounded border-border text-primary focus:ring-primary cursor-pointer" />
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">${n.icon}</span>
+              </span>
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center justify-between gap-xs">
+                  <div class="flex items-center gap-xs min-w-0">
+                    ${!n.read ? '<span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread"></span>' : ''}
+                    <h4 class="font-headline text-title-md text-dark-navy truncate">${n.title}</h4>
+                  </div>
+                  <span class="px-xs py-0.5 rounded font-label text-label-sm whitespace-nowrap ${priorityBadgeClass(n.priority)}">${n.priority}</span>
+                </div>
+                <p class="font-body text-body-sm text-slate-warm text-pretty">${n.desc}</p>
+                <div class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+                  <div class="flex flex-wrap items-center gap-xs font-label text-label-sm text-slate-warm">
+                    <span>${n.category}</span>
+                    <span>·</span>
+                    <span>${n.store}</span>
+                    <span>·</span>
+                    <span class="font-mono text-mono-sm">${n.ref}</span>
+                    <span>·</span>
+                    <span class="tabular-nums">${n.time}</span>
+                  </div>
+                  <button type="button" data-star-id="${n.id}" aria-label="Toggle important" class="text-slate-warm hover:text-warning cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" style="${n.important ? "font-variation-settings: 'FILL' 1;" : ''}" aria-hidden="true">star</span>
+                  </button>
+                </div>
+              </div>
+            `;
+
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('input[type="checkbox"]')) {
+                const id = e.target.dataset.checkId;
+                if (e.target.checked) selectedIds.add(id); else selectedIds.delete(id);
+                document.getElementById('selected-count-label').textContent = selectedIds.size + ' selected';
+                return;
+              }
+              if (e.target.closest('[data-star-id]')) {
+                n.important = !n.important;
+                renderFeed();
+                showToast(n.important ? 'Marked as Important' : 'Removed from Important');
+                return;
+              }
+              selectedId = n.id;
+              n.read = true;
+              renderDetail(n);
+              renderFeed();
+            });
+
+            groupSection.appendChild(card);
+          });
+
+          container.appendChild(groupSection);
+        });
+      }
+
+      // Tabs & Filters
+      document.querySelectorAll('.status-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.statusTab;
+          document.querySelectorAll('.status-tab').forEach(t => {
+            const active = t === tab;
+            t.className = 'status-tab px-md py-xs rounded font-label text-label-md cursor-pointer ' +
+              (active ? 'bg-dark-navy text-on-dark-navy' : 'text-slate-warm hover:bg-surface-subtle');
+          });
+          renderFeed();
+        });
+      });
+
+      ['notif-search-input', 'filter-category', 'filter-priority', 'top-store-select'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => renderFeed());
+        document.getElementById(id).addEventListener('change', () => renderFeed());
+      });
+
+      function clearFilters() {
+        document.getElementById('notif-search-input').value = '';
+        document.getElementById('filter-category').value = 'all';
+        document.getElementById('filter-priority').value = 'all';
+        document.getElementById('top-store-select').value = 'all';
+        activeTab = 'all';
+        renderFeed();
+      }
+      document.getElementById('clear-filters-btn').addEventListener('click', clearFilters);
+      document.getElementById('empty-clear-filters-btn').addEventListener('click', clearFilters);
+
+      // Detail Panel actions
+      document.getElementById('detail-toggle-read-btn').addEventListener('click', () => {
+        const n = notifications.find(x => x.id === selectedId);
+        if (!n) return;
+        n.read = !n.read;
+        renderDetail(n);
+        renderFeed();
+      });
+      document.getElementById('detail-archive-btn').addEventListener('click', () => {
+        const n = notifications.find(x => x.id === selectedId);
+        if (!n) return;
+        n.archived = true;
+        renderFeed();
+        showToast('Notification archived');
+      });
+
+      // Header & Bulk actions
+      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+        notifications.forEach(n => { n.read = true; });
+        renderFeed();
+        showToast('All notifications marked as read');
+      });
+      document.getElementById('refresh-feed-btn').addEventListener('click', () => showToast('Notifications refreshed'));
+
+      document.getElementById('select-all-checkbox').addEventListener('change', (e) => {
+        const visible = getFilteredNotifications();
+        if (e.target.checked) visible.forEach(n => selectedIds.add(n.id));
+        else selectedIds.clear();
+        document.getElementById('selected-count-label').textContent = selectedIds.size + ' selected';
+        renderFeed();
+      });
+
+      document.getElementById('bulk-read-btn').addEventListener('click', () => {
+        notifications.forEach(n => { if (selectedIds.has(n.id)) n.read = true; });
+        selectedIds.clear();
+        document.getElementById('selected-count-label').textContent = '0 selected';
+        renderFeed();
+        showToast('Selected notifications marked as read');
+      });
+
+      document.getElementById('bulk-archive-btn').addEventListener('click', () => {
+        notifications.forEach(n => { if (selectedIds.has(n.id)) n.archived = true; });
+        selectedIds.clear();
+        document.getElementById('selected-count-label').textContent = '0 selected';
+        renderFeed();
+        showToast('Selected notifications archived');
+      });
+
+      document.getElementById('bulk-delete-btn').addEventListener('click', () => {
+        if (selectedIds.size === 0) { showToast('Select at least one notification first'); return; }
+        document.getElementById('delete-confirm-modal').classList.remove('hidden');
+      });
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        notifications = notifications.filter(n => !selectedIds.has(n.id));
+        selectedIds.clear();
+        document.getElementById('selected-count-label').textContent = '0 selected';
+        document.getElementById('delete-confirm-modal').classList.add('hidden');
+        renderFeed();
+        showToast('Selected notifications deleted');
+      });
+
+      // Modals
+      document.getElementById('open-preferences-btn').addEventListener('click', () => document.getElementById('preferences-modal').classList.remove('hidden'));
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.add('hidden'));
+      });
+      document.getElementById('save-pref-btn').addEventListener('click', () => {
+        document.getElementById('preferences-modal').classList.add('hidden');
+        showToast('Notification preferences saved');
+      });
+      document.getElementById('reset-pref-btn').addEventListener('click', () => showToast('Preferences reset to default'));
+
+      // View State Switcher
+      const stateBtns = document.querySelectorAll('.view-state-btn');
+      const liveGrid = document.getElementById('live-feed-grid');
+      const stateLoading = document.getElementById('state-loading');
+      const stateError = document.getElementById('state-error');
+      const stateRestricted = document.getElementById('state-restricted');
+
+      function setViewState(state) {
+        stateBtns.forEach(b => {
+          const active = b.dataset.viewState === state;
+          b.className = 'view-state-btn px-sm py-xs rounded font-label text-label-sm cursor-pointer ' +
+            (active ? 'bg-primary text-on-primary' : 'bg-background text-on-surface hover:bg-surface-subtle');
+        });
+        [liveGrid, stateLoading, stateError, stateRestricted].forEach(el => { el.classList.add('hidden'); el.classList.remove('flex'); });
+        if (state === 'loading') { stateLoading.classList.remove('hidden'); stateLoading.classList.add('flex'); }
+        else if (state === 'error') { stateError.classList.remove('hidden'); stateError.classList.add('flex'); }
+        else if (state === 'restricted') { stateRestricted.classList.remove('hidden'); stateRestricted.classList.add('flex'); }
+        else if (state === 'caught-up') { liveGrid.classList.remove('hidden'); renderFeed(true); }
+        else { liveGrid.classList.remove('hidden'); renderFeed(false); }
+      }
+      stateBtns.forEach(b => b.addEventListener('click', () => setViewState(b.dataset.viewState)));
+      document.getElementById('error-retry-btn').addEventListener('click', () => setViewState('live'));
+      document.getElementById('restricted-back-btn').addEventListener('click', () => setViewState('live'));
+
+      renderDetail(notifications[0]);
+      renderFeed();
+    })();
+  </script>
+
+
+</body></html>
