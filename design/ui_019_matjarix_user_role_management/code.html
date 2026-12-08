@@ -1,0 +1,944 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User &amp; Role Management — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell with Settings Submenu) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">4</span>
+        </a>
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">18</span>
+        </a>
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+        <a href="../ui-013/MATJARIXPayments.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+        <a href="../ui-014/MATJARIXShipping.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+        <a href="../ui-015/MATJARIXMarketing.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+        <a href="../ui-016/MATJARIXAIAssistant.html" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+        <a href="../ui-017/MATJARIXAnalytics.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics &amp; Reports</span>
+        </a>
+        <a href="../ui-018/MATJARIXNotifications.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <!-- Settings Group -->
+        <div class="pt-xs mt-xs border-t border-dark-navy flex flex-col gap-xs">
+          <div class="flex items-center gap-sm px-sm py-xs text-on-dark-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-md flex-1 truncate">Settings</span>
+          </div>
+          <div class="sidebar-label pl-lg flex flex-col gap-xs">
+            <a href="#profile" class="px-sm py-xs rounded font-body text-body-sm text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">Profile</a>
+            <a href="MATJARIXUserRoleManagement.html" aria-current="page" class="px-sm py-xs rounded font-label text-label-md bg-primary text-on-primary shadow-sm">Team &amp; Users</a>
+            <button type="button" data-jump-main-tab="roles" class="text-left px-sm py-xs rounded font-body text-body-sm text-muted-text hover:text-on-dark-navy hover:bg-dark-navy cursor-pointer">Roles &amp; Permissions</button>
+            <a href="#preferences" class="px-sm py-xs rounded font-body text-body-sm text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">Preferences</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Global search" placeholder="Search team members, roles, stores..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="all" selected>All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <a href="../ui-018/MATJARIXNotifications.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </a>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-slate-warm" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-slate-warm">Owner · Velnix Retail</p>
+              </div>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 2. Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">User &amp; Role Management</h1>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Manage your team, assign responsibilities, and control access to your commerce operations.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="manage-roles-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span>Manage Roles</span>
+            </button>
+
+            <button id="invite-member-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span>Invite Team Member</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Team Overview Cards -->
+        <section aria-label="Team Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-surface-subtle text-slate-warm font-label text-label-sm whitespace-nowrap">Workspace</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm">Total Members</h2>
+              <p id="stat-total" class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">7</p>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Valid Access</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm">Active Members</h2>
+              <p id="stat-active" class="font-headline text-headline-sm text-success tabular-nums mt-xs">5</p>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-warning-container text-on-warning-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Awaiting</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm">Pending Invitations</h2>
+              <p id="stat-pending" class="font-headline text-headline-sm text-warning tabular-nums mt-xs">1</p>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-subtle text-slate-warm shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_off</span>
+              </span>
+              <span class="px-xs py-0.5 rounded bg-surface-subtle text-slate-warm font-label text-label-sm whitespace-nowrap">Disabled</span>
+            </div>
+            <div>
+              <h2 class="font-label text-label-md text-slate-warm">Inactive Members</h2>
+              <p id="stat-inactive" class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">1</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Primary Navigation Tabs & UI State Switcher -->
+        <section class="bg-surface border border-border rounded-md p-sm flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="User and Role sections">
+            <button type="button" data-main-tab="members" class="main-tab px-md py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-md cursor-pointer">Team Members</button>
+            <button type="button" data-main-tab="roles" class="main-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle font-label text-label-md cursor-pointer">Roles &amp; Permissions</button>
+            <button type="button" data-main-tab="audit" class="main-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle font-label text-label-md cursor-pointer">Audit History</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="font-label text-label-sm text-slate-warm uppercase">State:</span>
+            <button type="button" data-ui-state="live" class="ui-state-btn px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Live</button>
+            <button type="button" data-ui-state="loading" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Loading</button>
+            <button type="button" data-ui-state="empty" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Empty Team</button>
+            <button type="button" data-ui-state="unauthorized" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Unauthorized</button>
+            <button type="button" data-ui-state="error" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Error</button>
+          </div>
+        </section>
+
+        <!-- Special States -->
+        <section id="state-loading" class="hidden bg-surface border border-border rounded-md p-lg flex-col gap-sm">
+          <div class="h-5 w-48 rounded bg-surface-subtle"></div>
+          <div class="h-12 w-full rounded bg-surface-subtle"></div>
+          <div class="h-12 w-full rounded bg-surface-subtle"></div>
+          <div class="h-12 w-full rounded bg-surface-subtle"></div>
+        </section>
+
+        <section id="state-empty" class="hidden bg-surface border border-border rounded-md p-2xl flex-col items-center justify-center text-center gap-sm">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">group_add</span>
+          </span>
+          <h2 class="font-headline text-title-lg text-dark-navy">Build Your Team</h2>
+          <p class="font-body text-body-sm text-slate-warm max-w-md">Invite your team members and assign roles to manage your store operations securely.</p>
+          <button type="button" id="empty-invite-btn" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Invite Team Member</button>
+        </section>
+
+        <section id="state-unauthorized" class="hidden bg-warning-container border border-warning rounded-md p-lg flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">lock</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-warning-container">Administrator Access Required</h2>
+              <p class="font-body text-body-sm text-on-warning-container">Only Store Owners and Store Administrators can invite users or modify role permissions.</p>
+            </div>
+          </div>
+          <button type="button" id="unauth-back-btn" class="px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-md cursor-pointer shrink-0">Back to Live View</button>
+        </section>
+
+        <section id="state-error" class="hidden bg-error-container border border-error rounded-md p-lg flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-error-container">Unable to load team directory</h2>
+              <p class="font-body text-body-sm text-on-error-container">Network timeout while fetching workspace members. Please retry.</p>
+            </div>
+          </div>
+          <button type="button" id="error-retry-btn" class="px-md py-sm rounded bg-error text-on-error font-label text-label-md cursor-pointer shrink-0">Retry</button>
+        </section>
+
+        <!-- LIVE PANELS -->
+        <div id="live-workspace" class="flex flex-col gap-lg">
+
+          <!-- TAB 1: Team Members + Right-Side Member Detail Panel -->
+          <section id="tab-members" class="main-panel grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-lg items-start">
+
+            <!-- Left: Filters + Table / Mobile Cards -->
+            <div class="bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+              <div class="p-md border-b border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+                <div class="relative sm:col-span-2 lg:col-span-2">
+                  <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="member-search" type="search" aria-label="Search members by name or email" placeholder="Search name or email..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <select id="filter-role" aria-label="Filter by role" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                  <option value="all">All Roles</option>
+                  <option value="Store Owner">Store Owner</option>
+                  <option value="Store Administrator">Store Administrator</option>
+                  <option value="Store Manager">Store Manager</option>
+                  <option value="Inventory Manager">Inventory Manager</option>
+                  <option value="Order Manager">Order Manager</option>
+                  <option value="Marketing Manager">Marketing Manager</option>
+                  <option value="Analyst">Analyst</option>
+                </select>
+                <select id="filter-status" aria-label="Filter by status" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <!-- Desktop Table -->
+              <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border bg-background">
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Member</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Role</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Store Access</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Status</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Last Active</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="members-table-body" class="divide-y divide-border font-body text-body-sm">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Mobile Cards -->
+              <div id="members-mobile-list" class="md:hidden divide-y divide-border">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Right: Member Detail Panel -->
+            <aside id="member-detail-panel" aria-label="Member Details" class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md lg:sticky lg:top-24">
+              <div class="flex items-center gap-sm pb-sm border-b border-border">
+                <span id="d-avatar" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-md shrink-0">LA</span>
+                <div class="min-w-0 flex-1">
+                  <h2 id="d-name" class="font-headline text-title-md text-dark-navy truncate">Layla Al-Rashid</h2>
+                  <p id="d-email" class="font-body text-body-sm text-slate-warm truncate">layla@velnix.com</p>
+                </div>
+                <span id="d-status" class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Active</span>
+              </div>
+
+              <div class="rounded border border-border bg-background p-sm flex flex-col gap-xs font-body text-body-sm">
+                <div class="flex justify-between gap-sm"><span class="text-slate-warm">Assigned Role</span><span id="d-role" class="font-label text-dark-navy">Store Owner</span></div>
+                <div class="flex justify-between gap-sm"><span class="text-slate-warm">Store Access</span><span id="d-stores" class="font-label text-on-surface">All Stores (4)</span></div>
+                <div class="flex justify-between gap-sm"><span class="text-slate-warm">Last Active</span><span id="d-active" class="tabular-nums text-on-surface">Today, 04:48 AM</span></div>
+                <div class="flex justify-between gap-sm"><span class="text-slate-warm">Date Added</span><span id="d-added" class="tabular-nums text-on-surface">Jan 12, 2025</span></div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Permission Summary</span>
+                <p id="d-perm-summary" class="font-body text-body-sm text-on-surface bg-accent-subtle border border-border rounded p-sm">Full workspace control across all stores, billing, and role administration.</p>
+              </div>
+
+              <div class="flex flex-col gap-xs pt-xs">
+                <button id="d-change-role-btn" type="button" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Change Role &amp; Store Access</button>
+                <button id="d-toggle-status-btn" type="button" class="w-full px-md py-sm rounded border border-error bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label text-label-md cursor-pointer">Deactivate Account</button>
+              </div>
+            </aside>
+
+          </section>
+
+          <!-- TAB 2: Roles & Permissions -->
+          <section id="tab-roles" class="main-panel hidden flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 class="font-headline text-title-lg text-dark-navy">Roles &amp; Permission Matrix</h2>
+                <p class="font-body text-body-sm text-slate-warm">Configure module-level permissions for system and custom roles.</p>
+              </div>
+              <button id="open-create-role-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_moderator</span>
+                <span>Create Custom Role</span>
+              </button>
+            </div>
+
+            <!-- Role Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <article class="bg-surface border border-primary rounded-md p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-headline text-title-md text-dark-navy">Store Manager</h3>
+                  <span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm">System Role</span>
+                </div>
+                <p class="font-body text-body-sm text-slate-warm">Day-to-day store operations across assigned storefronts.</p>
+                <p class="font-label text-label-sm text-dark-navy mt-xs">2 assigned members · 18 permissions</p>
+              </article>
+              <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-headline text-title-md text-dark-navy">Inventory Manager</h3>
+                  <span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm">System Role</span>
+                </div>
+                <p class="font-body text-body-sm text-slate-warm">Stock levels, warehouse adjustments, and reorder workflows.</p>
+                <p class="font-label text-label-sm text-dark-navy mt-xs">1 assigned member · 9 permissions</p>
+              </article>
+              <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-headline text-title-md text-dark-navy">GCC Operations Lead</h3>
+                  <span class="px-xs py-0.5 rounded bg-surface-subtle text-slate-warm font-label text-label-sm">Custom Role</span>
+                </div>
+                <p class="font-body text-body-sm text-slate-warm">Orders, shipping, and customer support scoped to GCC Online Store.</p>
+                <p class="font-label text-label-sm text-dark-navy mt-xs">1 assigned member · 14 permissions</p>
+              </article>
+            </div>
+
+            <!-- Permission Matrix -->
+            <article class="bg-surface border border-border rounded-md overflow-hidden">
+              <div class="px-lg py-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-md text-dark-navy">Editing Permissions: Store Manager</h3>
+                  <p class="font-body text-body-sm text-slate-warm">Sensitive operations (Delete, Export, Manage) are highlighted separately.</p>
+                </div>
+                <button id="save-role-matrix-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save Role Permissions</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border bg-background">
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Module</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-center whitespace-nowrap">View</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-center whitespace-nowrap">Create / Edit</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-center whitespace-nowrap">Publish / Approve</th>
+                      <th class="px-md py-sm font-label text-label-sm text-error uppercase text-center whitespace-nowrap">Delete / Export</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border font-body text-body-sm">
+                    <tr><td class="px-md py-sm font-label text-dark-navy">Products &amp; Categories</td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-error"></td></tr>
+                    <tr><td class="px-md py-sm font-label text-dark-navy">Inventory &amp; Stock</td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-error"></td></tr>
+                    <tr><td class="px-md py-sm font-label text-dark-navy">Orders &amp; Shipping</td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-error"></td></tr>
+                    <tr><td class="px-md py-sm font-label text-dark-navy">Payments &amp; Refunds</td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-error"></td></tr>
+                    <tr><td class="px-md py-sm font-label text-dark-navy">Analytics &amp; AI Assistant</td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" checked class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-primary"></td><td class="text-center"><input type="checkbox" class="rounded border-border text-error"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB 3: Audit History -->
+          <section id="tab-audit" class="main-panel hidden flex-col gap-md">
+            <article class="bg-surface border border-border rounded-md overflow-hidden">
+              <div class="px-lg py-md border-b border-border">
+                <h2 class="font-headline text-title-lg text-dark-navy">Administrative Audit History</h2>
+                <p class="font-body text-body-sm text-slate-warm">Immutable log of invitations, role changes, store access updates, and account status changes.</p>
+              </div>
+              <ul class="divide-y divide-border font-body text-body-sm">
+                <li class="px-lg py-md flex flex-wrap items-center justify-between gap-sm">
+                  <div><p class="font-label text-dark-navy">New team member invited: Omar Haddad (Order Manager)</p><p class="text-slate-warm">Actor: Layla Al-Rashid · Scope: GCC Online Store</p></div>
+                  <span class="font-label text-label-sm text-slate-warm tabular-nums">Dec 7, 2026 · 02:14 PM</span>
+                </li>
+                <li class="px-lg py-md flex flex-wrap items-center justify-between gap-sm">
+                  <div><p class="font-label text-dark-navy">Store access updated for Sara Khalid</p><p class="text-slate-warm">Actor: Layla Al-Rashid · Added EU Direct (Read-only)</p></div>
+                  <span class="font-label text-label-sm text-slate-warm tabular-nums">Dec 4, 2026 · 11:05 AM</span>
+                </li>
+                <li class="px-lg py-md flex flex-wrap items-center justify-between gap-sm">
+                  <div><p class="font-label text-dark-navy">Account deactivated: Rami Youssef</p><p class="text-slate-warm">Actor: Layla Al-Rashid · Audit history preserved</p></div>
+                  <span class="font-label text-label-sm text-slate-warm tabular-nums">Nov 28, 2026 · 05:40 PM</span>
+                </li>
+              </ul>
+            </article>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Invite Team Member Modal -->
+  <div id="invite-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-sm">
+        <div>
+          <h2 id="invite-modal-title" class="font-headline text-title-lg text-dark-navy">Invite Team Member</h2>
+          <p class="font-body text-body-sm text-slate-warm">Invitation links expire in 7 days and require email verification.</p>
+        </div>
+        <button type="button" data-close-modal="invite-modal" aria-label="Close invitation modal" class="w-8 h-8 rounded text-slate-warm hover:bg-surface-subtle cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="inv-name" class="font-label text-label-md text-on-surface">Full Name</label>
+          <input id="inv-name" type="text" placeholder="e.g. Nadia Al-Mansoor" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="inv-email" class="font-label text-label-md text-on-surface">Business Email Address</label>
+          <input id="inv-email" type="email" placeholder="nadia@velnix.com" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="inv-role" class="font-label text-label-md text-on-surface">Assign Role</label>
+          <select id="inv-role" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Store Manager">Store Manager — Day-to-day store operations</option>
+            <option value="Store Administrator">Store Administrator — Store config &amp; admin</option>
+            <option value="Product Manager">Product Manager — Catalog &amp; categories</option>
+            <option value="Inventory Manager">Inventory Manager — Stock &amp; warehouses</option>
+            <option value="Order Manager">Order Manager — Fulfillment &amp; orders</option>
+            <option value="Marketing Manager">Marketing Manager — Campaigns &amp; coupons</option>
+            <option value="Analyst">Analyst — Read-only analytics &amp; reports</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="inv-store" class="font-label text-label-md text-on-surface">Store Access Scope</label>
+          <select id="inv-store" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="All Stores (4)">All Stores (Workspace-wide)</option>
+            <option value="Northside Flagship">Northside Flagship only</option>
+            <option value="GCC Online Store">GCC Online Store only</option>
+            <option value="EU Direct">EU Direct only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button type="button" data-close-modal="invite-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="send-invite-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Send Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Custom Role Modal -->
+  <div id="create-role-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="create-role-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start justify-between gap-sm">
+        <h2 id="create-role-title" class="font-headline text-title-lg text-dark-navy">Create Custom Role</h2>
+        <button type="button" data-close-modal="create-role-modal" aria-label="Close custom role modal" class="w-8 h-8 rounded text-slate-warm hover:bg-surface-subtle cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="new-role-name" class="font-label text-label-md text-on-surface">Role Name</label>
+          <input id="new-role-name" type="text" placeholder="e.g. Fulfillment Supervisor" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="new-role-desc" class="font-label text-label-md text-on-surface">Role Description</label>
+          <textarea id="new-role-desc" rows="2" placeholder="Describe responsibilities and store boundaries..." class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm">
+        <button type="button" data-close-modal="create-role-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="save-custom-role-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save Custom Role</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deactivate Account Confirmation Modal -->
+  <div id="deactivate-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="deact-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <h2 id="deact-title" class="font-headline text-title-lg text-dark-navy">Deactivate Team Member?</h2>
+      <p id="deact-desc" class="font-body text-body-sm text-slate-warm">This immediately revokes workspace access while preserving audit history.</p>
+      <div class="flex items-center justify-end gap-sm">
+        <button type="button" data-close-modal="deactivate-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-deact-btn" type="button" class="px-md py-sm rounded bg-error text-on-error hover:bg-dark-navy font-label text-label-md cursor-pointer">Confirm Deactivation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg border border-dark-navy-muted flex items-center gap-sm">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      const members = [
+        { id: 'm1', initials: 'LA', name: 'Layla Al-Rashid', email: 'layla@velnix.com', role: 'Store Owner', stores: 'All Stores (4)', status: 'Active', active: 'Today, 04:48 AM', added: 'Jan 12, 2025', perms: 'Full workspace control across all stores, billing, and role administration.' },
+        { id: 'm2', initials: 'SK', name: 'Sara Khalid', email: 'sara.k@velnix.com', role: 'Store Administrator', stores: 'All Stores (4)', status: 'Active', active: 'Today, 03:15 AM', added: 'Feb 04, 2025', perms: 'Store configuration, team invitations, and operational oversight.' },
+        { id: 'm3', initials: 'TM', name: 'Tariq Mansoor', email: 'tariq@velnix.com', role: 'Store Manager', stores: 'Northside Flagship', status: 'Active', active: 'Yesterday', added: 'Apr 19, 2025', perms: 'Manage products, orders, and inventory for Northside Flagship.' },
+        { id: 'm4', initials: 'FA', name: 'Fatima Al-Zahrani', email: 'fatima@velnix.com', role: 'Inventory Manager', stores: 'Northside Flagship, GCC Online Store', status: 'Active', active: 'Dec 6, 2026', added: 'Jun 11, 2025', perms: 'Adjust stock, manage warehouse transfers, and review low-stock alerts.' },
+        { id: 'm5', initials: 'DK', name: 'Daniel Klein', email: 'daniel.k@velnix.com', role: 'Marketing Manager', stores: 'EU Direct', status: 'Active', active: 'Dec 5, 2026', added: 'Sep 02, 2025', perms: 'Create campaigns, manage coupons, and view marketing attribution.' },
+        { id: 'm6', initials: 'OH', name: 'Omar Haddad', email: 'omar.h@velnix.com', role: 'Order Manager', stores: 'GCC Online Store', status: 'Pending', active: 'Invited Dec 7', added: 'Dec 7, 2026', perms: 'Process orders, generate shipping labels, and manage returns.' },
+        { id: 'm7', initials: 'RY', name: 'Rami Youssef', email: 'rami.y@velnix.com', role: 'Analyst', stores: 'All Stores (4)', status: 'Inactive', active: 'Nov 28, 2026', added: 'Mar 15, 2025', perms: 'Read-only access to Analytics & Reports (account deactivated).' }
+      ];
+      let selectedMemberId = 'm1';
+
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 3200);
+      }
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); mobileOverlay.classList.remove('hidden'); });
+      function closeDrawer() { sidebar.classList.add('-translate-x-full'); mobileOverlay.classList.add('hidden'); }
+      document.getElementById('mobile-close-btn').addEventListener('click', closeDrawer);
+      mobileOverlay.addEventListener('click', closeDrawer);
+
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', () => {
+        const c = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !c);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', c));
+        document.getElementById('sidebar-collapse-icon').textContent = c ? 'dock_to_left' : 'dock_to_right';
+      });
+
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+      profileBtn.addEventListener('click', () => profileMenu.classList.toggle('hidden'));
+      document.addEventListener('click', (e) => {
+        if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) profileMenu.classList.add('hidden');
+      });
+
+      function statusBadge(s) {
+        if (s === 'Active') return 'bg-success-container text-on-success-container';
+        if (s === 'Pending') return 'bg-warning-container text-on-warning-container';
+        return 'bg-surface-subtle text-slate-warm';
+      }
+
+      function updateStats() {
+        document.getElementById('stat-total').textContent = members.length;
+        document.getElementById('stat-active').textContent = members.filter(m => m.status === 'Active').length;
+        document.getElementById('stat-pending').textContent = members.filter(m => m.status === 'Pending').length;
+        document.getElementById('stat-inactive').textContent = members.filter(m => m.status === 'Inactive').length;
+      }
+
+      function renderDetail(m) {
+        document.getElementById('d-avatar').textContent = m.initials;
+        document.getElementById('d-name').textContent = m.name;
+        document.getElementById('d-email').textContent = m.email;
+        document.getElementById('d-status').textContent = m.status;
+        document.getElementById('d-status').className = 'px-xs py-0.5 rounded font-label text-label-sm whitespace-nowrap ' + statusBadge(m.status);
+        document.getElementById('d-role').textContent = m.role;
+        document.getElementById('d-stores').textContent = m.stores;
+        document.getElementById('d-active').textContent = m.active;
+        document.getElementById('d-added').textContent = m.added;
+        document.getElementById('d-perm-summary').textContent = m.perms;
+        document.getElementById('d-toggle-status-btn').textContent = m.status === 'Inactive' ? 'Reactivate Account' : 'Deactivate Account';
+      }
+
+      function renderMembers() {
+        updateStats();
+        const q = (document.getElementById('member-search').value || '').trim().toLowerCase();
+        const role = document.getElementById('filter-role').value;
+        const status = document.getElementById('filter-status').value;
+
+        const filtered = members.filter(m => {
+          if (role !== 'all' && m.role !== role) return false;
+          if (status !== 'all' && m.status !== status) return false;
+          if (q && !(m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('members-table-body');
+        const mobileList = document.getElementById('members-mobile-list');
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+
+        filtered.forEach(m => {
+          const isSel = m.id === selectedMemberId;
+          const tr = document.createElement('tr');
+          tr.className = 'cursor-pointer ' + (isSel ? 'bg-accent-subtle' : 'hover:bg-background');
+          tr.innerHTML = `
+            <td class="px-md py-sm whitespace-nowrap">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm shrink-0">${m.initials}</span>
+                <div><p class="font-label text-label-md text-dark-navy">${m.name}</p><p class="font-body text-body-sm text-slate-warm">${m.email}</p></div>
+              </div>
+            </td>
+            <td class="px-md py-sm whitespace-nowrap font-label text-label-md text-dark-navy">${m.role}</td>
+            <td class="px-md py-sm whitespace-nowrap text-slate-warm">${m.stores}</td>
+            <td class="px-md py-sm whitespace-nowrap"><span class="px-xs py-0.5 rounded font-label text-label-sm ${statusBadge(m.status)}">${m.status}</span></td>
+            <td class="px-md py-sm whitespace-nowrap tabular-nums text-slate-warm">${m.active}</td>
+            <td class="px-md py-sm text-right whitespace-nowrap">
+              <button type="button" class="px-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-sm text-on-surface cursor-pointer">View</button>
+            </td>
+          `;
+          tr.addEventListener('click', () => { selectedMemberId = m.id; renderDetail(m); renderMembers(); });
+          tbody.appendChild(tr);
+
+          const card = document.createElement('div');
+          card.className = 'p-md flex flex-col gap-xs cursor-pointer ' + (isSel ? 'bg-accent-subtle' : '');
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm shrink-0">${m.initials}</span>
+                <div class="min-w-0"><p class="font-label text-label-md text-dark-navy truncate">${m.name}</p><p class="font-body text-body-sm text-slate-warm truncate">${m.email}</p></div>
+              </div>
+              <span class="px-xs py-0.5 rounded font-label text-label-sm ${statusBadge(m.status)}">${m.status}</span>
+            </div>
+            <p class="font-body text-body-sm text-slate-warm">${m.role} · ${m.stores}</p>
+          `;
+          card.addEventListener('click', () => { selectedMemberId = m.id; renderDetail(m); renderMembers(); });
+          mobileList.appendChild(card);
+        });
+      }
+
+      ['member-search', 'filter-role', 'filter-status'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderMembers);
+        document.getElementById(id).addEventListener('change', renderMembers);
+      });
+
+      // Main Tabs
+      function switchMainTab(key) {
+        document.querySelectorAll('.main-tab').forEach(t => {
+          const active = t.dataset.mainTab === key;
+          t.className = 'main-tab px-md py-xs rounded font-label text-label-md cursor-pointer ' +
+            (active ? 'bg-dark-navy text-on-dark-navy' : 'text-slate-warm hover:bg-surface-subtle');
+        });
+        document.querySelectorAll('.main-panel').forEach(p => {
+          const match = p.id === 'tab-' + key;
+          p.classList.toggle('hidden', !match);
+          if (key === 'members') {
+            p.classList.toggle('grid', match);
+          } else {
+            p.classList.toggle('flex', match);
+          }
+        });
+      }
+      document.querySelectorAll('.main-tab').forEach(t => t.addEventListener('click', () => switchMainTab(t.dataset.mainTab)));
+      document.getElementById('manage-roles-header-btn').addEventListener('click', () => switchMainTab('roles'));
+      document.querySelectorAll('[data-jump-main-tab]').forEach(b => b.addEventListener('click', () => switchMainTab(b.dataset.jumpMainTab)));
+
+      // UI State Switcher
+      const liveWs = document.getElementById('live-workspace');
+      const sLoading = document.getElementById('state-loading');
+      const sEmpty = document.getElementById('state-empty');
+      const sUnauth = document.getElementById('state-unauthorized');
+      const sError = document.getElementById('state-error');
+
+      function setUIState(st) {
+        document.querySelectorAll('.ui-state-btn').forEach(b => {
+          const active = b.dataset.uiState === st;
+          b.className = 'ui-state-btn px-sm py-xs rounded font-label text-label-sm cursor-pointer ' +
+            (active ? 'bg-primary text-on-primary' : 'bg-background text-on-surface hover:bg-surface-subtle');
+        });
+        [liveWs, sLoading, sEmpty, sUnauth, sError].forEach(el => { el.classList.add('hidden'); el.classList.remove('flex'); });
+        if (st === 'loading') { sLoading.classList.remove('hidden'); sLoading.classList.add('flex'); }
+        else if (st === 'empty') { sEmpty.classList.remove('hidden'); sEmpty.classList.add('flex'); }
+        else if (st === 'unauthorized') { sUnauth.classList.remove('hidden'); sUnauth.classList.add('flex'); }
+        else if (st === 'error') { sError.classList.remove('hidden'); sError.classList.add('flex'); }
+        else { liveWs.classList.remove('hidden'); liveWs.classList.add('flex'); }
+      }
+      document.querySelectorAll('.ui-state-btn').forEach(b => b.addEventListener('click', () => setUIState(b.dataset.uiState)));
+      document.getElementById('unauth-back-btn').addEventListener('click', () => setUIState('live'));
+      document.getElementById('error-retry-btn').addEventListener('click', () => setUIState('live'));
+
+      // Modals
+      function openInvite() { document.getElementById('invite-modal').classList.remove('hidden'); }
+      document.getElementById('invite-member-header-btn').addEventListener('click', openInvite);
+      document.getElementById('empty-invite-btn').addEventListener('click', openInvite);
+      document.getElementById('open-create-role-btn').addEventListener('click', () => document.getElementById('create-role-modal').classList.remove('hidden'));
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.add('hidden')));
+
+      document.getElementById('send-invite-btn').addEventListener('click', () => {
+        const name = document.getElementById('inv-name').value.trim() || 'Nadia Al-Mansoor';
+        const email = document.getElementById('inv-email').value.trim() || 'nadia@velnix.com';
+        if (members.some(m => m.email.toLowerCase() === email.toLowerCase())) {
+          showToast('An active or pending invitation already exists for ' + email);
+          return;
+        }
+        const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        members.unshift({
+          id: 'm' + (members.length + 1),
+          initials,
+          name,
+          email,
+          role: document.getElementById('inv-role').value,
+          stores: document.getElementById('inv-store').value,
+          status: 'Pending',
+          active: 'Invited Just now',
+          added: 'Dec 8, 2026',
+          perms: 'Role permissions pending invitation acceptance.'
+        });
+        document.getElementById('invite-modal').classList.add('hidden');
+        renderMembers();
+        showToast('Invitation sent to ' + email);
+      });
+
+      document.getElementById('save-custom-role-btn').addEventListener('click', () => {
+        const rn = document.getElementById('new-role-name').value.trim();
+        if (!rn) { showToast('Role name is required'); return; }
+        document.getElementById('create-role-modal').classList.add('hidden');
+        showToast('Custom role "' + rn + '" saved');
+      });
+
+      document.getElementById('save-role-matrix-btn').addEventListener('click', () => showToast('Role permissions updated'));
+      document.getElementById('d-change-role-btn').addEventListener('click', () => switchMainTab('roles'));
+
+      document.getElementById('d-toggle-status-btn').addEventListener('click', () => {
+        const m = members.find(x => x.id === selectedMemberId);
+        if (!m) return;
+        if (m.role === 'Store Owner' && members.filter(x => x.role === 'Store Owner' && x.status === 'Active').length <= 1) {
+          showToast('Cannot deactivate the last active Store Owner');
+          return;
+        }
+        if (m.status === 'Inactive') {
+          m.status = 'Active';
+          renderDetail(m);
+          renderMembers();
+          showToast(m.name + ' reactivated');
+        } else {
+          document.getElementById('deactivate-modal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('confirm-deact-btn').addEventListener('click', () => {
+        const m = members.find(x => x.id === selectedMemberId);
+        if (m) { m.status = 'Inactive'; renderDetail(m); renderMembers(); }
+        document.getElementById('deactivate-modal').classList.add('hidden');
+        showToast('Account deactivated');
+      });
+
+      renderDetail(members[0]);
+      renderMembers();
+    })();
+  </script>
+
+
+</body></html>
