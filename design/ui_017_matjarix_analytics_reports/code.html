@@ -1,0 +1,1214 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Reports — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="../ui-013/MATJARIXPayments.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="../ui-014/MATJARIXShipping.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="../ui-015/MATJARIXMarketing.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="../ui-016/MATJARIXAIAssistant.html" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <!-- Active: Analytics & Reports -->
+        <a href="MATJARIXAnalytics.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics &amp; Reports</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search reports, metrics, products" placeholder="Search reports, metrics, products..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="All Stores (4)" selected>All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <select id="top-date-select" aria-label="Select date range" class="hidden xl:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="today">Today</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d" selected>Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+            <option value="this-month">This Month</option>
+            <option value="last-month">Last Month</option>
+            <option value="custom">Custom Range</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-slate-warm" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 2. Analytics Overview Header -->
+        <section class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">Analytics &amp; Reports</h1>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Track business performance, discover trends, and turn store data into actionable insights.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <select id="filter-date-select" aria-label="Reporting date range" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <option value="today">Today</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d" selected>Last 30 Days</option>
+              <option value="90d">Last 90 Days</option>
+              <option value="this-month">This Month</option>
+              <option value="last-month">Last Month</option>
+              <option value="custom">Custom Range</option>
+            </select>
+
+            <select id="filter-store-select" aria-label="Filter by store" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <option value="All Stores (4)" selected>All Stores (4)</option>
+              <option value="Northside Flagship">Northside Flagship</option>
+              <option value="GCC Online Store">GCC Online Store</option>
+              <option value="EU Direct">EU Direct</option>
+            </select>
+
+            <label class="inline-flex items-center gap-xs px-sm py-sm rounded border border-border bg-surface font-label text-label-md text-on-surface cursor-pointer">
+              <input id="compare-period-toggle" type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+              <span class="whitespace-nowrap">Compare Period</span>
+            </label>
+
+            <button id="refresh-data-btn" type="button" aria-label="Refresh analytics data" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span>Refresh</span>
+            </button>
+
+            <button id="export-report-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Export Report</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Reporting Context & State Switcher Bar -->
+        <section class="bg-surface border border-border rounded-md px-md py-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-sm">
+          <div class="flex flex-wrap items-center gap-sm font-body text-body-sm text-slate-warm">
+            <span id="ctx-period" class="inline-flex items-center gap-xs text-dark-navy font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">calendar_today</span>
+              <span>Nov 8 – Dec 8, 2026</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span id="ctx-store">Store: All Stores (4)</span>
+            <span aria-hidden="true">·</span>
+            <span>Currency: USD</span>
+            <span aria-hidden="true">·</span>
+            <span>Timezone: UTC+03:00</span>
+            <span aria-hidden="true">·</span>
+            <span id="ctx-updated" class="tabular-nums">Updated: 04:50 AM</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Interface states">
+            <button type="button" data-ui-state="live" class="ui-state-btn px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Live Data</button>
+            <button type="button" data-ui-state="loading" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Skeletons</button>
+            <button type="button" data-ui-state="partial" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Partial Data</button>
+            <button type="button" data-ui-state="empty" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Empty</button>
+            <button type="button" data-ui-state="error" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Error</button>
+            <button type="button" data-ui-state="restricted" class="ui-state-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Restricted</button>
+          </div>
+        </section>
+
+        <!-- Partial Data Alert (Hidden unless Partial Data state) -->
+        <div id="partial-data-banner" class="hidden rounded-md border border-warning bg-warning-container p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-title-md text-warning shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+            <strong>Partial Analytics Data:</strong> Traffic &amp; Conversion tracking is paused for EU Direct. Conversion Rate and Ad Attribution exclude EU Direct until storefront pixel sync is restored.
+          </p>
+        </div>
+
+        <!-- STATE: Loading Skeletons -->
+        <section id="state-loading" class="hidden flex-col gap-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm">
+              <div class="h-4 w-28 rounded bg-surface-subtle"></div>
+              <div class="h-8 w-36 rounded bg-surface-subtle"></div>
+              <div class="h-3 w-44 rounded bg-surface-subtle"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm">
+              <div class="h-4 w-24 rounded bg-surface-subtle"></div>
+              <div class="h-8 w-28 rounded bg-surface-subtle"></div>
+              <div class="h-3 w-40 rounded bg-surface-subtle"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm">
+              <div class="h-4 w-32 rounded bg-surface-subtle"></div>
+              <div class="h-8 w-24 rounded bg-surface-subtle"></div>
+              <div class="h-3 w-40 rounded bg-surface-subtle"></div>
+            </div>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-lg h-64 flex flex-col justify-between">
+            <div class="h-5 w-48 rounded bg-surface-subtle"></div>
+            <div class="h-40 w-full rounded bg-surface-subtle"></div>
+          </div>
+        </section>
+
+        <!-- STATE: Empty -->
+        <section id="state-empty" class="hidden bg-surface border border-border rounded-md p-2xl flex-col items-center justify-center text-center gap-sm">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle text-slate-warm">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
+          </span>
+          <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">No analytics data for this period</h2>
+          <p class="font-body text-body-sm text-slate-warm max-w-md" data-design-text-token="body-sm">No transactions or traffic events were recorded for the selected store and date range. Try expanding the date window or selecting All Stores.</p>
+          <button type="button" id="empty-reset-btn" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Reset Filters</button>
+        </section>
+
+        <!-- STATE: Error -->
+        <section id="state-error" class="hidden bg-error-container border border-error rounded-md p-lg flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-error-container" data-design-text-token="title-md">Unable to load analytics warehouse</h2>
+              <p class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">Query timed out while aggregating store metrics. Please retry in a moment.</p>
+            </div>
+          </div>
+          <button type="button" id="error-retry-btn" class="px-md py-sm rounded bg-error text-on-error hover:bg-dark-navy font-label text-label-md cursor-pointer shrink-0">Retry Query</button>
+        </section>
+
+        <!-- STATE: Restricted -->
+        <section id="state-restricted" class="hidden bg-warning-container border border-warning rounded-md p-lg flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">lock</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-warning-container" data-design-text-token="title-md">Permission Restricted for Financial &amp; Export Analytics</h2>
+              <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">Your role has view access to Store Overview only. Gross Profit, Payment Volumes, and CSV/PDF Exports require Analytics Admin permission.</p>
+            </div>
+          </div>
+          <button type="button" id="restricted-return-btn" class="px-md py-sm rounded bg-surface border border-border text-on-surface font-label text-label-md cursor-pointer shrink-0">Back to Live View</button>
+        </section>
+
+        <!-- LIVE ANALYTICS CONTENT -->
+        <div id="live-analytics-container" class="flex flex-col gap-lg">
+
+          <!-- 3. Key Performance Indicators (6-card responsive grid) -->
+          <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md items-stretch">
+
+            <!-- KPI 1: Sales Revenue -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </span>
+                <div class="flex items-center gap-xs">
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap">+14.8%</span>
+                  <button type="button" title="Total net sales revenue after discounts and before refunds for the selected period." aria-label="Sales Revenue definition" class="text-slate-warm hover:text-dark-navy cursor-pointer">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Sales Revenue</h2>
+                <div class="flex items-end justify-between gap-sm mt-xs">
+                  <div>
+                    <p id="kpi-revenue" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$284,920</p>
+                    <p class="compare-caption font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">vs $248,180 prior</p>
+                  </div>
+                  <svg width="72" height="28" viewBox="0 0 72 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <polyline points="2,24 14,19 26,21 38,13 50,15 62,8 70,4" stroke="#087F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 2: Total Orders -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                </span>
+                <div class="flex items-center gap-xs">
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap">+11.2%</span>
+                  <button type="button" title="Total completed and active customer orders received in the selected period." aria-label="Total Orders definition" class="text-slate-warm hover:text-dark-navy cursor-pointer">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Total Orders</h2>
+                <div class="flex items-end justify-between gap-sm mt-xs">
+                  <div>
+                    <p id="kpi-orders" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">2,418</p>
+                    <p class="compare-caption font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">vs 2,174 prior</p>
+                  </div>
+                  <svg width="72" height="28" viewBox="0 0 72 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <polyline points="2,22 14,20 26,16 38,17 50,11 62,9 70,6" stroke="#087F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 3: Average Order Value (AOV) -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                </span>
+                <div class="flex items-center gap-xs">
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap">+3.2%</span>
+                  <button type="button" title="Sales Revenue divided by Total Orders for the selected period." aria-label="Average Order Value definition" class="text-slate-warm hover:text-dark-navy cursor-pointer">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Average Order Value</h2>
+                <div class="flex items-end justify-between gap-sm mt-xs">
+                  <div>
+                    <p id="kpi-aov" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$117.83</p>
+                    <p class="compare-caption font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">vs $114.16 prior</p>
+                  </div>
+                  <svg width="72" height="28" viewBox="0 0 72 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <polyline points="2,18 14,17 26,19 38,14 50,15 62,12 70,10" stroke="#087F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 4: Conversion Rate -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">conversion_path</span>
+                </span>
+                <div class="flex items-center gap-xs">
+                  <span id="kpi-conv-badge" class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap">+0.38%</span>
+                  <button type="button" title="Percentage of store sessions resulting in a completed checkout (shown only where traffic tracking is active)." aria-label="Conversion Rate definition" class="text-slate-warm hover:text-dark-navy cursor-pointer">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Conversion Rate</h2>
+                <div class="flex items-end justify-between gap-sm mt-xs">
+                  <div>
+                    <p id="kpi-conv" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">3.42%</p>
+                    <p class="compare-caption font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">vs 3.04% prior · Traffic active</p>
+                  </div>
+                  <svg width="72" height="28" viewBox="0 0 72 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <polyline points="2,23 14,21 26,18 38,16 50,14 62,11 70,8" stroke="#087F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 5: Total Customers -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                </span>
+                <div class="flex items-center gap-xs">
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap">+9.4%</span>
+                  <button type="button" title="Unique customers who placed at least one order or registered during the selected period." aria-label="Total Customers definition" class="text-slate-warm hover:text-dark-navy cursor-pointer">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Active Customers</h2>
+                <div class="flex items-end justify-between gap-sm mt-xs">
+                  <div>
+                    <p id="kpi-customers" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">1,694</p>
+                    <p class="compare-caption font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">612 new · 1,082 returning</p>
+                  </div>
+                  <svg width="72" height="28" viewBox="0 0 72 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <polyline points="2,21 14,18 26,17 38,14 50,12 62,10 70,7" stroke="#087F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 6: Gross Profit -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+                </span>
+                <div class="flex items-center gap-xs">
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap">+12.1%</span>
+                  <button type="button" title="Net Sales Revenue minus Cost of Goods Sold (COGS) for products with verified unit cost." aria-label="Gross Profit definition" class="text-slate-warm hover:text-dark-navy cursor-pointer">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2 class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Gross Profit (39.5%)</h2>
+                <div class="flex items-end justify-between gap-sm mt-xs">
+                  <div>
+                    <p id="kpi-profit" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$112,540</p>
+                    <p class="compare-caption font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">vs $100,390 prior · COGS verified</p>
+                  </div>
+                  <svg width="72" height="28" viewBox="0 0 72 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <polyline points="2,24 14,22 26,18 38,15 50,13 62,10 70,6" stroke="#101C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- 4. Secondary Analytics Navigation Tabs -->
+          <nav aria-label="Analytics categories" class="bg-surface border border-border rounded-md p-xs flex flex-wrap items-center gap-xs">
+            <button type="button" data-analytics-tab="overview" aria-selected="true" class="analytics-tab px-md py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-md cursor-pointer">Overview</button>
+            <button type="button" data-analytics-tab="sales" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Sales</button>
+            <button type="button" data-analytics-tab="products" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Products</button>
+            <button type="button" data-analytics-tab="customers" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Customers</button>
+            <button type="button" data-analytics-tab="inventory" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Inventory</button>
+            <button type="button" data-analytics-tab="marketing" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Marketing</button>
+            <button type="button" data-analytics-tab="payments" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Payments</button>
+            <button type="button" data-analytics-tab="shipping" aria-selected="false" class="analytics-tab px-md py-xs rounded text-slate-warm hover:bg-surface-subtle hover:text-on-surface font-label text-label-md cursor-pointer">Shipping</button>
+            <button type="button" data-analytics-tab="reports" aria-selected="false" class="analytics-tab px-md py-xs rounded text-primary hover:bg-accent-subtle font-label text-label-md cursor-pointer ml-auto">Reports &amp; Export</button>
+          </nav>
+
+          <!-- TAB PANEL: Overview & Sales Analytics (Shared Revenue Chart + Breakdowns) -->
+          <section id="panel-overview" class="analytics-panel flex flex-col gap-lg">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-stretch">
+
+              <!-- Revenue Over Time Line Chart (2 cols) -->
+              <article class="lg:col-span-2 bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Revenue Over Time</h2>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Current period vs. previous period net sales (USD)</p>
+                  </div>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" data-granularity="daily" class="granularity-btn px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Daily</button>
+                    <button type="button" data-granularity="weekly" class="granularity-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Weekly</button>
+                    <button type="button" data-granularity="monthly" class="granularity-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Monthly</button>
+                    <button type="button" data-granularity="yearly" class="granularity-btn px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Yearly</button>
+                  </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center gap-md font-label text-label-sm text-slate-warm">
+                  <span class="inline-flex items-center gap-xs"><span class="w-3 h-1 rounded bg-primary inline-block"></span> Current Period ($284,920)</span>
+                  <span class="inline-flex items-center gap-xs"><span class="w-3 h-1 rounded bg-slate-warm inline-block"></span> Previous Period ($248,180)</span>
+                </div>
+
+                <!-- Clean Responsive SVG Line Chart -->
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 640 220" class="w-full min-w-[460px] h-52" role="img" aria-label="Revenue over time line chart">
+                    <line x1="48" y1="20" x2="620" y2="20" stroke="#E5E9E7" stroke-width="1"></line>
+                    <line x1="48" y1="65" x2="620" y2="65" stroke="#E5E9E7" stroke-width="1"></line>
+                    <line x1="48" y1="110" x2="620" y2="110" stroke="#E5E9E7" stroke-width="1"></line>
+                    <line x1="48" y1="155" x2="620" y2="155" stroke="#E5E9E7" stroke-width="1"></line>
+                    <line x1="48" y1="190" x2="620" y2="190" stroke="#CBD5D1" stroke-width="1"></line>
+                    <text x="6" y="24" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">$14k</text>
+                    <text x="6" y="69" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">$11k</text>
+                    <text x="6" y="114" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">$8k</text>
+                    <text x="6" y="159" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">$5k</text>
+                    <text x="6" y="194" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">$0</text>
+                    <!-- Previous period dashed -->
+                    <polyline points="56,162 135,148 214,154 293,132 372,138 451,116 530,122 612,102" fill="none" stroke="#5A687A" stroke-width="2" stroke-dasharray="5 4"></polyline>
+                    <!-- Current period area + line -->
+                    <polygon points="56,144 135,126 214,130 293,98 372,106 451,78 530,68 612,42 612,190 56,190" fill="#DDF3EC" opacity="0.55"></polygon>
+                    <polyline points="56,144 135,126 214,130 293,98 372,106 451,78 530,68 612,42" fill="none" stroke="#087F6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <circle cx="293" cy="98" r="4" fill="#087F6A"></circle>
+                    <circle cx="451" cy="78" r="4" fill="#087F6A"></circle>
+                    <circle cx="612" cy="42" r="4.5" fill="#101C2C"></circle>
+                    <text x="50" y="210" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">Nov 8</text>
+                    <text x="205" y="210" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">Nov 18</text>
+                    <text x="365" y="210" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">Nov 28</text>
+                    <text x="580" y="210" fill="#5A687A" font-size="11" font-family="Inter, sans-serif">Dec 8</text>
+                  </svg>
+                </div>
+              </article>
+
+              <!-- Sales Breakdown by Store & Channel -->
+              <article class="bg-surface border border-border rounded-md p-lg flex flex-col justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Sales by Store</h2>
+                  <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Share of net revenue across active storefronts</p>
+                </div>
+
+                <div class="flex flex-col gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex justify-between font-label text-label-md">
+                      <span class="text-dark-navy">Northside Flagship</span>
+                      <span class="tabular-nums text-dark-navy">$124,800 (43.8%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-primary rounded-full" style="width: 44%"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex justify-between font-label text-label-md">
+                      <span class="text-dark-navy">GCC Online Store</span>
+                      <span class="tabular-nums text-dark-navy">$98,420 (34.5%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-dark-navy rounded-full" style="width: 35%"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex justify-between font-label text-label-md">
+                      <span class="text-dark-navy">EU Direct</span>
+                      <span class="tabular-nums text-dark-navy">$61,700 (21.7%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-slate-warm rounded-full" style="width: 22%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-sm border-t border-border flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-sm text-slate-warm">Top Category: Electronics</span>
+                  <button type="button" data-jump-tab="sales" class="font-label text-label-md text-primary hover:underline cursor-pointer whitespace-nowrap shrink-0">Full Sales View</button>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- Order Lifecycle & Quick Module Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Completed Orders</span>
+                <p class="font-headline text-headline-sm text-success tabular-nums">2,194</p>
+                <span class="font-body text-body-sm text-slate-warm tabular-nums">90.7% fulfillment rate</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Pending Fulfillment</span>
+                <p class="font-headline text-headline-sm text-warning tabular-nums">142</p>
+                <a href="../ui-010/MATJARIXOrders.html" class="font-label text-label-sm text-primary hover:underline">Review in Orders</a>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Cancelled</span>
+                <p class="font-headline text-headline-sm text-dark-navy tabular-nums">54</p>
+                <span class="font-body text-body-sm text-slate-warm tabular-nums">2.2% of total orders</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Refunded</span>
+                <p class="font-headline text-headline-sm text-error tabular-nums">28</p>
+                <span class="font-body text-body-sm text-slate-warm tabular-nums">$6,560 refunded volume</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Sales Analytics -->
+          <section id="panel-sales" class="analytics-panel hidden flex-col gap-lg">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+              <article class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+                <h2 class="font-headline text-title-lg text-dark-navy">Sales by Product Category</h2>
+                <div class="flex flex-col gap-sm">
+                  <div class="flex justify-between font-body text-body-sm"><span>Electronics &amp; Audio</span><span class="font-label tabular-nums">$118,450 (41.6%)</span></div>
+                  <div class="w-full h-2 rounded-full bg-surface-subtle"><div class="h-full bg-primary rounded-full" style="width:42%"></div></div>
+                  <div class="flex justify-between font-body text-body-sm"><span>Apparel &amp; Travel</span><span class="font-label tabular-nums">$84,120 (29.5%)</span></div>
+                  <div class="w-full h-2 rounded-full bg-surface-subtle"><div class="h-full bg-dark-navy rounded-full" style="width:30%"></div></div>
+                  <div class="flex justify-between font-body text-body-sm"><span>Home &amp; Living</span><span class="font-label tabular-nums">$52,890 (18.6%)</span></div>
+                  <div class="w-full h-2 rounded-full bg-surface-subtle"><div class="h-full bg-slate-warm rounded-full" style="width:19%"></div></div>
+                  <div class="flex justify-between font-body text-body-sm"><span>Accessories</span><span class="font-label tabular-nums">$29,460 (10.3%)</span></div>
+                  <div class="w-full h-2 rounded-full bg-surface-subtle"><div class="h-full bg-border-strong rounded-full" style="width:10%"></div></div>
+                </div>
+              </article>
+
+              <article class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+                <h2 class="font-headline text-title-lg text-dark-navy">Sales by Channel &amp; Payment Method</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md font-body text-body-sm">
+                  <div class="rounded border border-border bg-background p-md flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-slate-warm uppercase">Web Storefront</span>
+                    <p class="font-headline text-title-lg text-dark-navy tabular-nums">$208,410</p>
+                    <span class="text-slate-warm tabular-nums">73.1% of revenue</span>
+                  </div>
+                  <div class="rounded border border-border bg-background p-md flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-slate-warm uppercase">Mobile App &amp; POS</span>
+                    <p class="font-headline text-title-lg text-dark-navy tabular-nums">$76,510</p>
+                    <span class="text-slate-warm tabular-nums">26.9% of revenue</span>
+                  </div>
+                  <div class="rounded border border-border bg-background p-md flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-slate-warm uppercase">Cards (Visa / MC / Mada)</span>
+                    <p class="font-headline text-title-lg text-dark-navy tabular-nums">$194,880</p>
+                    <span class="text-slate-warm tabular-nums">68.4% share</span>
+                  </div>
+                  <div class="rounded border border-border bg-background p-md flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-slate-warm uppercase">Apple Pay &amp; BNPL</span>
+                    <p class="font-headline text-title-lg text-dark-navy tabular-nums">$90,040</p>
+                    <span class="text-slate-warm tabular-nums">31.6% share</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Product Analytics -->
+          <section id="panel-products" class="analytics-panel hidden flex-col gap-lg">
+            <article class="bg-surface border border-border rounded-md overflow-hidden">
+              <div class="px-lg py-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+                <div>
+                  <h2 class="font-headline text-title-lg text-dark-navy">Product Performance Ranking</h2>
+                  <p class="font-body text-body-sm text-slate-warm">Top-performing and lowest-performing SKUs with conversion and return tracking.</p>
+                </div>
+                <a href="../ui-006/MATJARIXProducts.html" class="inline-flex items-center gap-xs px-md py-xs rounded border border-border bg-background hover:bg-surface-subtle font-label text-label-md text-primary">
+                  <span>Open Product Catalog</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border bg-background">
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Product</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase whitespace-nowrap">Category</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap">Units Sold</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap">Revenue</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap">Conv. Rate</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap">Return Rate</th>
+                      <th class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap">Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border font-body text-body-sm">
+                    <tr class="hover:bg-background">
+                      <td class="px-md py-sm whitespace-nowrap">
+                        <div class="flex items-center gap-sm">
+                          <span class="w-9 h-9 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">headphones</span></span>
+                          <div>
+                            <p class="font-label text-label-md text-dark-navy">AeroSound Pro Earbuds</p>
+                            <p class="font-mono text-mono-sm text-slate-warm">SKU-NF-1042</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-md py-sm whitespace-nowrap text-slate-warm">Electronics</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">412</td>
+                      <td class="px-md py-sm text-right font-label tabular-nums whitespace-nowrap">$61,388</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">4.82%</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">1.4%</td>
+                      <td class="px-md py-sm text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Top Seller</span></td>
+                    </tr>
+                    <tr class="hover:bg-background">
+                      <td class="px-md py-sm whitespace-nowrap">
+                        <div class="flex items-center gap-sm">
+                          <span class="w-9 h-9 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span></span>
+                          <div>
+                            <p class="font-label text-label-md text-dark-navy">Linen Travel Overshirt</p>
+                            <p class="font-mono text-mono-sm text-slate-warm">SKU-NF-2218</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-md py-sm whitespace-nowrap text-slate-warm">Apparel</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">368</td>
+                      <td class="px-md py-sm text-right font-label tabular-nums whitespace-nowrap">$34,960</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">3.95%</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">3.1%</td>
+                      <td class="px-md py-sm text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Top Seller</span></td>
+                    </tr>
+                    <tr class="hover:bg-background">
+                      <td class="px-md py-sm whitespace-nowrap">
+                        <div class="flex items-center gap-sm">
+                          <span class="w-9 h-9 rounded bg-surface-subtle text-slate-warm inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span></span>
+                          <div>
+                            <p class="font-label text-label-md text-dark-navy">Ceramic Pour-Over Set</p>
+                            <p class="font-mono text-mono-sm text-slate-warm">SKU-NF-3089</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-md py-sm whitespace-nowrap text-slate-warm">Home &amp; Living</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">214</td>
+                      <td class="px-md py-sm text-right font-label tabular-nums whitespace-nowrap">$19,260</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">2.71%</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">1.8%</td>
+                      <td class="px-md py-sm text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-surface-subtle text-slate-warm font-label text-label-sm">Steady</span></td>
+                    </tr>
+                    <tr class="hover:bg-background">
+                      <td class="px-md py-sm whitespace-nowrap">
+                        <div class="flex items-center gap-sm">
+                          <span class="w-9 h-9 rounded bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">watch</span></span>
+                          <div>
+                            <p class="font-label text-label-md text-dark-navy">Minimalist Desk Dock</p>
+                            <p class="font-mono text-mono-sm text-slate-warm">SKU-EU-4410</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-md py-sm whitespace-nowrap text-slate-warm">Accessories</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">18</td>
+                      <td class="px-md py-sm text-right font-label tabular-nums whitespace-nowrap">$972</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">0.64%</td>
+                      <td class="px-md py-sm text-right tabular-nums whitespace-nowrap">6.2%</td>
+                      <td class="px-md py-sm text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm">Low Performer</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB PANEL: Customer Analytics -->
+          <section id="panel-customers" class="analytics-panel hidden flex-col gap-lg">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">New Customers</span>
+                <p class="font-headline text-headline-sm text-dark-navy tabular-nums">612</p>
+                <span class="font-body text-body-sm text-slate-warm">36.1% of active buyers</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Returning Customers</span>
+                <p class="font-headline text-headline-sm text-primary tabular-nums">1,082</p>
+                <span class="font-body text-body-sm text-slate-warm">63.9% of active buyers</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Repeat Purchase Rate</span>
+                <p class="font-headline text-headline-sm text-dark-navy tabular-nums">38.4%</p>
+                <span class="font-body text-body-sm text-success tabular-nums">+4.1% vs prior period</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Avg Lifetime Value</span>
+                <p class="font-headline text-headline-sm text-dark-navy tabular-nums">$412.50</p>
+                <span class="font-body text-body-sm text-slate-warm">Based on 12-mo history</span>
+              </div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-title-lg text-dark-navy">Customer Segments &amp; Geography</h2>
+                <p class="font-body text-body-sm text-slate-warm">VIP (18% · $112k), Repeat (46% · $124k), First-Time (36% · $48k) · Top markets: UAE, KSA, UK, Germany.</p>
+              </div>
+              <a href="../ui-012/MATJARIXCustomers.html" class="px-md py-sm rounded border border-border bg-background hover:bg-surface-subtle font-label text-label-md text-primary">Open Customer Directory</a>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Inventory Analytics -->
+          <section id="panel-inventory" class="analytics-panel hidden flex-col gap-lg">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Total Inventory Units</span>
+                <p class="font-headline text-headline-sm text-dark-navy tabular-nums">18,420</p>
+                <span class="font-body text-body-sm text-slate-warm">Across 3 warehouses</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Low-Stock SKUs</span>
+                <p class="font-headline text-headline-sm text-warning tabular-nums">14</p>
+                <span class="font-body text-body-sm text-slate-warm">&lt;7 days cover</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Out-of-Stock SKUs</span>
+                <p class="font-headline text-headline-sm text-error tabular-nums">4</p>
+                <span class="font-body text-body-sm text-slate-warm">Immediate restock needed</span>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase">Inventory Value &amp; Turnover</span>
+                <p class="font-headline text-headline-sm text-dark-navy tabular-nums">$394,200</p>
+                <span class="font-body text-body-sm text-primary tabular-nums">4.8x annual turnover</span>
+              </div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-title-lg text-dark-navy">Stock Health &amp; Slow-Moving Items</h2>
+                <p class="font-body text-body-sm text-slate-warm">92.4% of catalog is healthy; 18 SKUs require reorder or clearance review.</p>
+              </div>
+              <a href="../ui-009/MATJARIXInventory.html" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Manage Inventory</a>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Marketing Analytics -->
+          <section id="panel-marketing" class="analytics-panel hidden flex-col gap-lg">
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div>
+                  <h2 class="font-headline text-title-lg text-dark-navy">Campaign &amp; Attribution Performance</h2>
+                  <p class="font-body text-body-sm text-slate-warm">Distinguishes direct coupon tracking from multi-touch estimated attribution.</p>
+                </div>
+                <a href="../ui-015/MATJARIXMarketing.html" class="px-md py-xs rounded border border-border bg-background hover:bg-surface-subtle font-label text-label-md text-primary">Open Marketing</a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-md">
+                <div class="rounded border border-border bg-background p-md"><span class="font-label text-label-sm text-slate-warm">Attributed Revenue</span><p class="font-headline text-title-lg text-dark-navy tabular-nums mt-xs">$64,120</p><span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Tracked</span></div>
+                <div class="rounded border border-border bg-background p-md"><span class="font-label text-label-sm text-slate-warm">Campaign Conv. Rate</span><p class="font-headline text-title-lg text-dark-navy tabular-nums mt-xs">4.15%</p><span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Tracked</span></div>
+                <div class="rounded border border-border bg-background p-md"><span class="font-label text-label-sm text-slate-warm">Click-Through Rate</span><p class="font-headline text-title-lg text-dark-navy tabular-nums mt-xs">2.84%</p><span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm">Estimated</span></div>
+                <div class="rounded border border-border bg-background p-md"><span class="font-label text-label-sm text-slate-warm">Acquisition Cost (CAC)</span><p class="font-headline text-title-lg text-dark-navy tabular-nums mt-xs">$18.40</p><span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm">Ad Spend Synced</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Payment Analytics -->
+          <section id="panel-payments" class="analytics-panel hidden flex-col gap-lg">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Total Volume</span><p class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">$291,480</p></div>
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Success Rate</span><p class="font-headline text-headline-sm text-success tabular-nums mt-xs">97.4%</p></div>
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Failed / Pending</span><p class="font-headline text-headline-sm text-warning tabular-nums mt-xs">2.6%</p></div>
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Refunded Amount</span><p class="font-headline text-headline-sm text-error tabular-nums mt-xs">$6,560</p></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-wrap items-center justify-between gap-md">
+              <p class="font-body text-body-sm text-slate-warm">Payment distribution: Cards 68.4% · Apple Pay 19.2% · Tabby BNPL 12.4%.</p>
+              <a href="../ui-013/MATJARIXPayments.html" class="px-md py-sm rounded border border-border bg-background hover:bg-surface-subtle font-label text-label-md text-primary">Manage Payments</a>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Shipping Analytics -->
+          <section id="panel-shipping" class="analytics-panel hidden flex-col gap-lg">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Total Shipments</span><p class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">2,380</p></div>
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Delivered</span><p class="font-headline text-headline-sm text-success tabular-nums mt-xs">2,140</p></div>
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">In-Transit / Delayed</span><p class="font-headline text-headline-sm text-warning tabular-nums mt-xs">198 / 42</p></div>
+              <div class="bg-surface border border-border rounded-md p-md"><span class="font-label text-label-sm text-slate-warm uppercase">Avg Delivery Time</span><p class="font-headline text-headline-sm text-dark-navy tabular-nums mt-xs">2.4 days</p></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-wrap items-center justify-between gap-md">
+              <p class="font-body text-body-sm text-slate-warm">Provider SLA: DHL Express (98.1% on-time) · Aramex (95.6% on-time) · FedEx (96.4% on-time).</p>
+              <a href="../ui-014/MATJARIXShipping.html" class="px-md py-sm rounded border border-border bg-background hover:bg-surface-subtle font-label text-label-md text-primary">Manage Shipping</a>
+            </div>
+          </section>
+
+          <!-- TAB PANEL: Reports & Export -->
+          <section id="panel-reports" class="analytics-panel hidden flex-col gap-lg">
+            <article class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div>
+                  <h2 class="font-headline text-title-lg text-dark-navy">Reports &amp; Export Builder</h2>
+                  <p class="font-body text-body-sm text-slate-warm">Select a report type, preview data, and export as CSV or PDF.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-sm">
+                  <button type="button" id="export-csv-btn" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Export CSV</button>
+                  <button type="button" id="export-pdf-btn" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Export PDF</button>
+                  <button type="button" id="save-report-cfg-btn" class="px-md py-sm rounded border border-border bg-surface text-primary hover:bg-surface-subtle font-label text-label-md cursor-pointer">Save Config</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="report-type-select" class="font-label text-label-md text-on-surface">Report Type</label>
+                  <select id="report-type-select" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <option value="Sales Report">Sales Report</option>
+                    <option value="Product Performance Report">Product Performance Report</option>
+                    <option value="Customer Report">Customer Report</option>
+                    <option value="Inventory Report">Inventory Report</option>
+                    <option value="Payment Report">Payment Report</option>
+                    <option value="Shipping Report">Shipping Report</option>
+                    <option value="Marketing Report">Marketing Report</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="report-range-select" class="font-label text-label-md text-on-surface">Date Range</label>
+                  <select id="report-range-select" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <option>Last 30 Days</option>
+                    <option>Last 7 Days</option>
+                    <option>Last 90 Days</option>
+                    <option>This Month</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="report-store-select" class="font-label text-label-md text-on-surface">Store Scope</label>
+                  <select id="report-store-select" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <option>All Stores (4)</option>
+                    <option>Northside Flagship</option>
+                    <option>GCC Online Store</option>
+                    <option>EU Direct</option>
+                  </select>
+                </div>
+              </div>
+            </article>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg border border-dark-navy-muted flex items-center gap-sm">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 3200);
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      });
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      mobileCloseBtn.addEventListener('click', closeDrawer);
+      mobileOverlay.addEventListener('click', closeDrawer);
+
+      collapseBtn.addEventListener('click', () => {
+        const isCollapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+
+      profileBtn.addEventListener('click', () => profileMenu.classList.toggle('hidden'));
+      document.addEventListener('click', (e) => {
+        if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+          profileMenu.classList.add('hidden');
+        }
+      });
+
+      // UI State Switcher
+      const stateBtns = document.querySelectorAll('.ui-state-btn');
+      const liveContainer = document.getElementById('live-analytics-container');
+      const stateLoading = document.getElementById('state-loading');
+      const stateEmpty = document.getElementById('state-empty');
+      const stateError = document.getElementById('state-error');
+      const stateRestricted = document.getElementById('state-restricted');
+      const partialBanner = document.getElementById('partial-data-banner');
+
+      function setUIState(state) {
+        stateBtns.forEach(btn => {
+          const active = btn.dataset.uiState === state;
+          btn.className = 'ui-state-btn px-sm py-xs rounded font-label text-label-sm cursor-pointer ' +
+            (active ? 'bg-primary text-on-primary' : 'bg-background text-on-surface hover:bg-surface-subtle');
+        });
+        [liveContainer, stateLoading, stateEmpty, stateError, stateRestricted, partialBanner].forEach(el => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+        if (state === 'loading') {
+          stateLoading.classList.remove('hidden');
+          stateLoading.classList.add('flex');
+        } else if (state === 'empty') {
+          stateEmpty.classList.remove('hidden');
+          stateEmpty.classList.add('flex');
+        } else if (state === 'error') {
+          stateError.classList.remove('hidden');
+          stateError.classList.add('flex');
+        } else if (state === 'restricted') {
+          stateRestricted.classList.remove('hidden');
+          stateRestricted.classList.add('flex');
+        } else if (state === 'partial') {
+          partialBanner.classList.remove('hidden');
+          partialBanner.classList.add('flex');
+          liveContainer.classList.remove('hidden');
+          liveContainer.classList.add('flex');
+        } else {
+          liveContainer.classList.remove('hidden');
+          liveContainer.classList.add('flex');
+        }
+      }
+      stateBtns.forEach(btn => btn.addEventListener('click', () => setUIState(btn.dataset.uiState)));
+      document.getElementById('empty-reset-btn').addEventListener('click', () => setUIState('live'));
+      document.getElementById('error-retry-btn').addEventListener('click', () => { setUIState('live'); showToast('Analytics refreshed'); });
+      document.getElementById('restricted-return-btn').addEventListener('click', () => setUIState('live'));
+
+      // Analytics Category Tabs
+      const tabs = document.querySelectorAll('.analytics-tab');
+      const panels = document.querySelectorAll('.analytics-panel');
+      function switchTab(tabKey) {
+        tabs.forEach(t => {
+          const active = t.dataset.analyticsTab === tabKey;
+          t.setAttribute('aria-selected', String(active));
+          t.className = 'analytics-tab px-md py-xs rounded font-label text-label-md cursor-pointer ' +
+            (active ? 'bg-dark-navy text-on-dark-navy' : 'text-slate-warm hover:bg-surface-subtle hover:text-on-surface') +
+            (t.dataset.analyticsTab === 'reports' ? ' ml-auto' : '');
+        });
+        panels.forEach(p => {
+          const match = p.id === 'panel-' + tabKey;
+          p.classList.toggle('hidden', !match);
+          p.classList.toggle('flex', match);
+        });
+      }
+      tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.analyticsTab)));
+      document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+      });
+      document.getElementById('export-report-header-btn').addEventListener('click', () => {
+        setUIState('live');
+        switchTab('reports');
+        showToast('Opened Reports & Export Builder');
+      });
+
+      // Compare Period Toggle
+      const compareToggle = document.getElementById('compare-period-toggle');
+      compareToggle.addEventListener('change', () => {
+        document.querySelectorAll('.compare-caption').forEach(el => el.classList.toggle('hidden', !compareToggle.checked));
+      });
+
+      // Store & Date sync
+      const filterStore = document.getElementById('filter-store-select');
+      const topStore = document.getElementById('top-store-select');
+      const ctxStore = document.getElementById('ctx-store');
+      function syncStore(val) {
+        filterStore.value = val;
+        topStore.value = val;
+        ctxStore.textContent = 'Store: ' + val;
+        showToast('Filtered analytics to ' + val);
+      }
+      filterStore.addEventListener('change', () => syncStore(filterStore.value));
+      topStore.addEventListener('change', () => syncStore(topStore.value));
+
+      document.getElementById('refresh-data-btn').addEventListener('click', () => showToast('Analytics metrics refreshed'));
+      document.getElementById('export-csv-btn').addEventListener('click', () => showToast('Exported ' + document.getElementById('report-type-select').value + ' (CSV)'));
+      document.getElementById('export-pdf-btn').addEventListener('click', () => showToast('Exported ' + document.getElementById('report-type-select').value + ' (PDF)'));
+      document.getElementById('save-report-cfg-btn').addEventListener('click', () => showToast('Saved report configuration'));
+
+      document.querySelectorAll('.granularity-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.granularity-btn').forEach(b => {
+            b.className = 'granularity-btn px-sm py-xs rounded font-label text-label-sm cursor-pointer ' +
+              (b === btn ? 'bg-primary text-on-primary' : 'bg-background text-on-surface hover:bg-surface-subtle');
+          });
+          showToast('Switched chart granularity to ' + btn.dataset.granularity);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
