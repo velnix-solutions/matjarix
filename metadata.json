@@ -1,0 +1,8 @@
+{
+  "name": "matjarix",
+  "description": "MATJARIX — AI-powered multi-store commerce management platform by Velnix Solutions for unified stores, catalog, inventory, orders, analytics, and operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
