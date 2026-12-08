@@ -1,0 +1,1111 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="../ui-013/MATJARIXPayments.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="../ui-014/MATJARIXShipping.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <!-- Active: Marketing -->
+        <a href="MATJARIXMarketing.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search campaigns, coupons, promotions" placeholder="Search campaigns, coupons, promotions..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <select id="top-date-select" aria-label="Select date range" class="hidden xl:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="30d">Last 30 Days</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="today">Today</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">Marketing</h1>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Create promotions, manage discount campaigns, and track marketing performance across your stores.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <div class="relative">
+              <button id="more-actions-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <span data-design-text-token="label-md">More Actions</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="more-actions-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-40">
+                <button type="button" id="export-campaigns-menu-btn" class="w-full text-left px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle cursor-pointer">Export Campaigns (CSV)</button>
+                <button type="button" id="export-coupons-menu-btn" class="w-full text-left px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle cursor-pointer">Export Coupons (CSV)</button>
+              </div>
+            </div>
+            <button id="create-coupon-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+              <span data-design-text-token="label-md">Create Coupon</span>
+            </button>
+            <button id="create-campaign-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Create Campaign</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Five Marketing Summary Cards -->
+        <section aria-label="Marketing Summary Metrics" class="flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Marketing Attribution · Last 30 Days (Illustrative Preview)</span>
+            <div class="flex items-center gap-xs">
+              <span class="font-label text-label-sm text-slate-warm hidden sm:inline" data-design-text-token="label-sm">View State:</span>
+              <select id="view-state-select" aria-label="Switch preview state" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="default">Active Data</option>
+                <option value="loading">Loading Skeleton</option>
+                <option value="empty">Empty State</option>
+                <option value="error">Publish Error</option>
+                <option value="permission">Restricted Access</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-sm items-stretch">
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Live</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Active Campaigns</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">4</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Running across 3 stores</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+3</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Total Campaigns</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">18</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Created in last 30 days</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+14.2%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Coupon Redemptions</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">214</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Completed checkout uses</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+18.4%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Marketing Revenue</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$14,620</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Attributed only (vs. $42.8k total)</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+0.6%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Conversion Rate</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">3.8%</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Attributed orders ÷ visits</p>
+            </article>
+          </div>
+
+          <!-- Loading Skeleton KPI Grid -->
+          <div id="kpi-skeleton" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-sm">
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+          </div>
+        </section>
+
+        <!-- 5. Marketing Navigation Tabs -->
+        <section class="flex flex-col gap-md">
+          <div class="border-b border-border flex items-center gap-xs overflow-x-auto" role="tablist" aria-label="Marketing workspace sections">
+            <button type="button" data-mkt-tab="overview" role="tab" aria-selected="true" class="px-md py-sm border-b-2 border-primary font-label text-label-md text-primary whitespace-nowrap cursor-pointer">Overview</button>
+            <button type="button" data-mkt-tab="campaigns" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Campaigns (5)</button>
+            <button type="button" data-mkt-tab="coupons" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Coupons &amp; Discounts (4)</button>
+            <button type="button" data-mkt-tab="promotions" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Promotions (3)</button>
+            <button type="button" data-mkt-tab="performance" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Performance</button>
+          </div>
+
+          <!-- TAB 1: Overview (AI Marketing Assistant + Storefront Preview + Integrations) -->
+          <div id="panel-overview" class="flex flex-col gap-md">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-md items-stretch">
+              <!-- 12. AI Marketing Assistance Panel (7 cols) -->
+              <section class="xl:col-span-7 bg-dark-navy text-on-dark-navy rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                    </span>
+                    <div>
+                      <h2 class="font-title text-title-md text-on-dark-navy">Need a new promotion?</h2>
+                      <p class="font-body text-body-sm text-muted-text">Draft campaign ideas from your store catalog. Requires your review before publishing.</p>
+                    </div>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-dark-navy-muted text-accent font-label text-label-sm whitespace-nowrap">AI Draft</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+                  <select id="ai-goal-select" aria-label="Select promotion goal" class="sm:col-span-1 px-sm py-xs rounded border border-dark-navy bg-dark-navy-muted text-on-dark-navy font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <option value="retention">Returning Buyers</option>
+                    <option value="acquisition">New Customers</option>
+                    <option value="clearance">Seasonal Clearance</option>
+                  </select>
+                  <input id="ai-objective-input" type="text" placeholder="e.g. Boost weekend audio accessory orders..." class="sm:col-span-2 px-sm py-xs rounded border border-dark-navy bg-dark-navy-muted text-on-dark-navy placeholder:text-muted-text font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                </div>
+
+                <div id="ai-suggestion-box" class="bg-dark-navy-muted border border-primary/40 rounded p-md flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span id="ai-draft-title" class="font-label text-label-md text-accent">Spring Audio Bundle — 15% Off Orders $150+</span>
+                    <span class="font-label text-label-sm text-muted-text">Editable Draft</span>
+                  </div>
+                  <p id="ai-draft-copy" class="font-body text-body-sm text-on-dark-navy">Target returning customers with 15% off AeroPulse &amp; Nomad accessories when order subtotal reaches $150.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <button id="ai-generate-btn" type="button" class="px-md py-xs rounded border border-muted-text/40 text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-sm cursor-pointer">Generate Idea</button>
+                  <button id="ai-apply-draft-btn" type="button" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm cursor-pointer">Apply to Campaign Draft</button>
+                </div>
+              </section>
+
+              <!-- 13. Storefront Marketing Content Preview (5 cols) -->
+              <section class="xl:col-span-5 bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <h2 class="font-title text-title-md text-dark-navy">Storefront Banner Preview</h2>
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Preview Only</span>
+                </div>
+
+                <div class="border border-border rounded-md p-md bg-background flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">15% OFF</span>
+                    <span class="font-mono text-mono-sm text-slate-warm">Valid Mar 29 – Apr 15</span>
+                  </div>
+                  <h3 id="preview-banner-title" class="font-title text-title-md text-dark-navy">Spring Tech Essentials</h3>
+                  <p id="preview-banner-desc" class="font-body text-body-sm text-slate-warm text-pretty">Save 15% on orders over $150 across EU Direct and Northside Flagship.</p>
+                  <div class="pt-xs">
+                    <span class="inline-flex items-center px-md py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm">Shop Spring Offer</span>
+                  </div>
+                </div>
+
+                <p class="font-body text-body-sm text-secondary-text">Previews reflect draft copy and are not live on your storefront until published.</p>
+              </section>
+            </div>
+
+            <!-- 14. Supported Marketing Integrations -->
+            <section class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-title text-title-md text-dark-navy">Marketing Channels &amp; Integrations</h2>
+                <a href="#settings-integrations" class="font-label text-label-sm text-primary hover:underline">Manage in Settings</a>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+                <div class="bg-background border border-border rounded p-sm flex items-center justify-between gap-sm">
+                  <div>
+                    <p class="font-label text-label-md text-dark-navy">Storefront Promotions</p>
+                    <p class="font-body text-body-sm text-slate-warm">Banners &amp; checkout coupons</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Built-in</span>
+                </div>
+                <div class="bg-background border border-border rounded p-sm flex items-center justify-between gap-sm">
+                  <div>
+                    <p class="font-label text-label-md text-dark-navy">Email Campaigns</p>
+                    <p class="font-body text-body-sm text-slate-warm">Transactional &amp; segment sends</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                </div>
+                <div class="bg-background border border-border rounded p-sm flex items-center justify-between gap-sm">
+                  <div>
+                    <p class="font-label text-label-md text-dark-navy">Analytics Attribution</p>
+                    <p class="font-body text-body-sm text-slate-warm">30-day UTM &amp; coupon tracking</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 2: Campaigns -->
+          <div id="panel-campaigns" class="hidden flex-col gap-md">
+            <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-sm">
+                <div class="relative flex-1 min-w-0">
+                  <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="camp-search-input" type="search" aria-label="Search campaigns" placeholder="Search campaign name or type..." class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="flex flex-wrap items-center gap-sm shrink-0">
+                  <select id="camp-filter-status" aria-label="Filter by campaign status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Paused">Paused</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                  <select id="camp-filter-type" aria-label="Filter by campaign type" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Types</option>
+                    <option value="Discount Campaign">Discount Campaign</option>
+                    <option value="Seasonal Promotion">Seasonal Promotion</option>
+                    <option value="Customer Retention">Customer Retention</option>
+                    <option value="Free Shipping">Free Shipping</option>
+                  </select>
+                  <button id="camp-clear-btn" type="button" class="px-sm py-sm rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Clear</button>
+                </div>
+              </div>
+
+              <!-- Bulk Actions Bar -->
+              <div id="camp-bulk-bar" class="hidden bg-accent-subtle border border-primary/30 rounded p-sm flex-wrap items-center justify-between gap-sm">
+                <span id="camp-bulk-count" class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm tabular-nums">0 selected</span>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <button type="button" id="bulk-pause-camp-btn" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Pause Selected</button>
+                  <button type="button" id="bulk-export-camp-btn" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-sm cursor-pointer">Export Campaigns</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+              <div id="camp-desktop-wrap" class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-background border-b border-border sticky top-0 z-10">
+                    <tr>
+                      <th scope="col" class="w-10 px-md py-sm"><input id="camp-select-all" type="checkbox" aria-label="Select all campaigns" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer"></th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Campaign Name</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Type</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Target Audience</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Schedule</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Usage</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="camp-table-body" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+              <div id="camp-mobile-wrap" class="md:hidden divide-y divide-border"></div>
+              <div id="camp-state-panel" class="hidden p-xl flex-col items-center justify-center text-center gap-md">
+                <span class="w-12 h-12 rounded-full bg-background border border-border inline-flex items-center justify-center text-slate-warm">
+                  <span id="camp-state-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">campaign</span>
+                </span>
+                <div class="flex flex-col gap-xs max-w-md">
+                  <h3 id="camp-state-title" class="font-title text-title-lg text-dark-navy">No campaigns created yet</h3>
+                  <p id="camp-state-desc" class="font-body text-body-sm text-secondary-text text-pretty">Create your first marketing campaign to promote your products and offers.</p>
+                </div>
+                <div id="camp-state-actions"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Coupons & Discounts -->
+          <div id="panel-coupons" class="hidden flex-col gap-md">
+            <div class="bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-background border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase">Coupon Code</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Discount Type</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Value</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Usage</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Expiry Date</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coupon-table-body" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Promotions -->
+          <div id="panel-promotions" class="hidden grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-navy">Spring Audio Sale</h3>
+                  <p class="font-body text-body-sm text-secondary-text">Product Discount · 15% Off</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+              </div>
+              <p class="font-body text-body-sm text-slate-warm">Applies to AeroPulse &amp; Nomad accessories · Ends Apr 15, 2026</p>
+              <div class="flex items-center gap-xs pt-sm border-t border-border">
+                <button type="button" class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer" onclick="window.pausePromo(&#39;Spring Audio Sale&#39;)">Pause</button>
+                <button type="button" class="px-sm py-xs rounded border border-border bg-surface text-error hover:bg-error-container font-label text-label-sm cursor-pointer" onclick="window.endPromo(&#39;Spring Audio Sale&#39;)">End</button>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-navy">EU Free Shipping</h3>
+                  <p class="font-body text-body-sm text-secondary-text">Free Shipping · Orders $120+</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+              </div>
+              <p class="font-body text-body-sm text-slate-warm">Applies to EU Direct storefront · Ongoing</p>
+              <div class="flex items-center gap-xs pt-sm border-t border-border">
+                <button type="button" class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer" onclick="window.pausePromo(&#39;EU Free Shipping&#39;)">Pause</button>
+                <button type="button" class="px-sm py-xs rounded border border-border bg-surface text-error hover:bg-error-container font-label text-label-sm cursor-pointer" onclick="window.endPromo(&#39;EU Free Shipping&#39;)">End</button>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-navy">Workspace Bundle</h3>
+                  <p class="font-body text-body-sm text-secondary-text">Bundle Discount · Save $35</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Scheduled</span>
+              </div>
+              <p class="font-body text-body-sm text-slate-warm">Starts Apr 5, 2026 · Northside Flagship</p>
+              <div class="flex items-center gap-xs pt-sm border-t border-border">
+                <button type="button" class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer" onclick="window.pausePromo(&#39;Workspace Bundle&#39;)">Edit</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- TAB 5: Performance -->
+          <div id="panel-performance" class="hidden grid-cols-1 md:grid-cols-2 gap-md">
+            <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-sm">
+              <h2 class="font-title text-title-md text-dark-navy">Top Performing Campaigns (30d)</h2>
+              <div class="flex flex-col gap-xs text-body-sm">
+                <div class="flex justify-between py-xs border-b border-border"><span>Spring Tech Essentials</span><span class="font-label tabular-nums text-dark-navy">$6,420 · 4.2% conv.</span></div>
+                <div class="flex justify-between py-xs border-b border-border"><span>EU Free Shipping $120+</span><span class="font-label tabular-nums text-dark-navy">$4,890 · 3.9% conv.</span></div>
+                <div class="flex justify-between py-xs"><span>Returning VIP Offer</span><span class="font-label tabular-nums text-dark-navy">$3,310 · 5.1% conv.</span></div>
+              </div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-sm">
+              <h2 class="font-title text-title-md text-dark-navy">Attribution &amp; Coupon Summary</h2>
+              <div class="grid grid-cols-2 gap-sm">
+                <div class="bg-background border border-border rounded p-sm"><span class="font-label text-label-sm text-slate-warm">Redemption Rate</span><p class="font-title text-title-md text-dark-navy tabular-nums">18.6%</p></div>
+                <div class="bg-background border border-border rounded p-sm"><span class="font-label text-label-sm text-slate-warm">Total Discounts</span><p class="font-title text-title-md text-dark-navy tabular-nums">$2,180.00</p></div>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text">Attributed using 30-day UTM &amp; checkout coupon redemption records.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 7. Create Campaign Wizard Modal -->
+  <div id="campaign-modal" role="dialog" aria-modal="true" aria-labelledby="campaign-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md max-h-[1024px] overflow-y-auto" data-stitch-vh="max-h-[1024px]===max-h-screen">
+      <div class="flex items-center justify-between">
+        <h2 id="campaign-modal-title" class="font-title text-title-lg text-dark-navy">Create Campaign</h2>
+        <button type="button" data-close-modal="campaign-modal" aria-label="Close modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <div class="flex flex-wrap items-center gap-xs font-label text-label-sm">
+        <span class="px-sm py-xs rounded bg-accent text-on-accent">1. Info</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">2. Offer</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">3. Audience</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">4. Schedule</span>
+      </div>
+      <form id="campaign-form" class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="cf-name" class="font-label text-label-sm text-dark-navy">Campaign Name</label>
+          <input id="cf-name" type="text" required placeholder="e.g. Spring Audio Bundle" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="cf-type" class="font-label text-label-sm text-dark-navy">Campaign Type</label>
+            <select id="cf-type" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option value="Discount Campaign">Discount Campaign</option>
+              <option value="Seasonal Promotion">Seasonal Promotion</option>
+              <option value="Customer Retention">Customer Retention</option>
+              <option value="Free Shipping">Free Shipping</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="cf-audience" class="font-label text-label-sm text-dark-navy">Target Audience</label>
+            <select id="cf-audience" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option value="All Customers">All Customers</option>
+              <option value="Returning Customers">Returning Customers</option>
+              <option value="New Customers">New Customers</option>
+              <option value="High-Value Customers">High-Value Customers</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="cf-start" class="font-label text-label-sm text-dark-navy">Start Date</label>
+            <input id="cf-start" type="date" value="2026-04-01" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="cf-end" class="font-label text-label-sm text-dark-navy">End Date</label>
+            <input id="cf-end" type="date" value="2026-04-15" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button type="button" id="cf-save-draft-btn" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Save as Draft</button>
+          <button type="submit" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Publish Campaign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. Create Coupon Modal -->
+  <div id="coupon-modal" role="dialog" aria-modal="true" aria-labelledby="coupon-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="coupon-modal-title" class="font-title text-title-lg text-dark-navy">Create Coupon</h2>
+        <button type="button" data-close-modal="coupon-modal" aria-label="Close modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <form id="coupon-form" class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="cp-code" class="font-label text-label-sm text-dark-navy">Coupon Code</label>
+          <input id="cp-code" type="text" required placeholder="SPRING15" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-mono text-body-sm uppercase">
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="cp-type" class="font-label text-label-sm text-dark-navy">Discount Type</label>
+            <select id="cp-type" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option value="Percentage">Percentage (%)</option>
+              <option value="Fixed Amount">Fixed Amount ($)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="cp-val" class="font-label text-label-sm text-dark-navy">Discount Value</label>
+            <input id="cp-val" type="number" min="1" value="15" required class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="cp-limit" class="font-label text-label-sm text-dark-navy">Usage Limit</label>
+            <input id="cp-limit" type="number" min="1" value="250" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="cp-expiry" class="font-label text-label-sm text-dark-navy">Expiry Date</label>
+            <input id="cp-expiry" type="date" value="2026-04-30" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button type="button" data-close-modal="coupon-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button type="submit" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Create Coupon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg items-center gap-sm border border-dark-navy-muted">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (() => {
+      const campaigns = [
+        { id: 'CMP-101', name: 'Spring Tech Essentials', type: 'Seasonal Promotion', audience: 'All Customers', start: 'Mar 29, 2026', end: 'Apr 15, 2026', usage: '112 uses', status: 'Active' },
+        { id: 'CMP-102', name: 'EU Free Shipping $120+', type: 'Free Shipping', audience: 'All Customers', start: 'Mar 15, 2026', end: 'Apr 30, 2026', usage: '64 uses', status: 'Active' },
+        { id: 'CMP-103', name: 'Returning VIP Offer', type: 'Customer Retention', audience: 'High-Value Customers', start: 'Mar 20, 2026', end: 'Apr 10, 2026', usage: '38 uses', status: 'Active' },
+        { id: 'CMP-104', name: 'Workspace Bundle Launch', type: 'Discount Campaign', audience: 'Returning Customers', start: 'Apr 5, 2026', end: 'Apr 25, 2026', usage: '0 uses', status: 'Scheduled' },
+        { id: 'CMP-105', name: 'Q1 Clearance Draft', type: 'Seasonal Promotion', audience: 'All Customers', start: '—', end: '—', usage: '0 uses', status: 'Draft' }
+      ];
+
+      const coupons = [
+        { code: 'SPRING15', type: 'Percentage', value: '15%', usage: '112 / 500', expiry: 'Apr 15, 2026', status: 'Active' },
+        { code: 'VIP25', type: 'Fixed Amount', value: '$25.00', usage: '38 / 100', expiry: 'Apr 10, 2026', status: 'Active' },
+        { code: 'WELCOME10', type: 'Percentage', value: '10%', usage: '64 / 1000', expiry: 'Jun 30, 2026', status: 'Active' },
+        { code: 'WINTER20', type: 'Percentage', value: '20%', usage: '185 / 200', expiry: 'Feb 28, 2026', status: 'Expired' }
+      ];
+
+      let state = {
+        tab: 'overview',
+        search: '',
+        status: 'all',
+        type: 'all',
+        selectedIds: new Set(),
+        viewState: 'default'
+      };
+
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        document.getElementById('toast-message').textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 3200);
+      }
+
+      window.pausePromo = (name) => showToast(`Paused promotion "${name}"`);
+      window.endPromo = (name) => showToast(`Ended promotion "${name}"`);
+
+      function statusBadgeClass(s) {
+        if (s === 'Active') return 'bg-success-container text-on-success-container';
+        if (s === 'Scheduled' || s === 'Paused') return 'bg-warning-container text-on-warning-container';
+        if (s === 'Expired' || s === 'Cancelled') return 'bg-error-container text-on-error-container';
+        return 'bg-background border border-border text-slate-warm';
+      }
+
+      function renderCampaigns() {
+        const filtered = campaigns.filter(c => {
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            if (!c.name.toLowerCase().includes(q) && !c.type.toLowerCase().includes(q)) return false;
+          }
+          if (state.status !== 'all' && c.status !== state.status) return false;
+          if (state.type !== 'all' && c.type !== state.type) return false;
+          return true;
+        });
+
+        const desk = document.getElementById('camp-desktop-wrap');
+        const mob = document.getElementById('camp-mobile-wrap');
+        const stPanel = document.getElementById('camp-state-panel');
+        stPanel.classList.add('hidden');
+        stPanel.classList.remove('flex');
+
+        if (state.viewState === 'empty' || filtered.length === 0) {
+          desk.classList.add('hidden');
+          desk.classList.remove('md:block');
+          mob.classList.add('hidden');
+          stPanel.classList.remove('hidden');
+          stPanel.classList.add('flex');
+          return;
+        }
+
+        desk.classList.add('hidden', 'md:block');
+        mob.classList.remove('hidden');
+
+        document.getElementById('camp-table-body').innerHTML = filtered.map(c => `
+          <tr class="hover:bg-background/70">
+            <td class="px-md py-sm"><input type="checkbox" ${state.selectedIds.has(c.id) ? 'checked' : ''} data-camp-select="${c.id}" aria-label="Select ${c.name}" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" /></td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy">${c.name}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text">${c.type}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-on-surface">${c.audience}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${c.start} – ${c.end}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">${c.usage}</td>
+            <td class="px-sm py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(c.status)}">${c.status}</span></td>
+          </tr>
+        `).join('');
+
+        document.getElementById('camp-mobile-wrap').innerHTML = filtered.map(c => `
+          <div class="p-md flex flex-col gap-xs">
+            <div class="flex items-start justify-between gap-sm">
+              <p class="font-label text-label-md text-dark-navy">${c.name}</p>
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(c.status)}">${c.status}</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">${c.type} · ${c.audience}</p>
+            <div class="flex justify-between text-body-sm text-slate-warm pt-xs border-t border-border">
+              <span>${c.start} – ${c.end}</span>
+              <span class="font-label text-dark-navy tabular-nums">${c.usage}</span>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-camp-select]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-camp-select');
+            if (e.target.checked) state.selectedIds.add(id);
+            else state.selectedIds.delete(id);
+            const bar = document.getElementById('camp-bulk-bar');
+            if (state.selectedIds.size > 0) {
+              bar.classList.remove('hidden');
+              bar.classList.add('flex');
+              document.getElementById('camp-bulk-count').textContent = `${state.selectedIds.size} selected`;
+            } else {
+              bar.classList.add('hidden');
+              bar.classList.remove('flex');
+            }
+          });
+        });
+      }
+
+      function renderCoupons() {
+        document.getElementById('coupon-table-body').innerHTML = coupons.map(cp => `
+          <tr class="hover:bg-background/70">
+            <td class="px-md py-sm font-mono text-mono-sm text-dark-navy">${cp.code}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text">${cp.type}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy tabular-nums">${cp.value}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-on-surface text-right tabular-nums">${cp.usage}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${cp.expiry}</td>
+            <td class="px-sm py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(cp.status)}">${cp.status}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderViewState() {
+        const kpiGrid = document.getElementById('kpi-grid');
+        const kpiSkel = document.getElementById('kpi-skeleton');
+        if (state.viewState === 'loading') {
+          kpiGrid.classList.add('hidden');
+          kpiSkel.classList.remove('hidden');
+          kpiSkel.classList.add('grid');
+        } else {
+          kpiGrid.classList.remove('hidden');
+          kpiSkel.classList.add('hidden');
+          kpiSkel.classList.remove('grid');
+        }
+        renderCampaigns();
+        renderCoupons();
+      }
+
+      // Tabs
+      document.querySelectorAll('[data-mkt-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-mkt-tab');
+          state.tab = tab;
+          document.querySelectorAll('[data-mkt-tab]').forEach(b => {
+            const active = b.getAttribute('data-mkt-tab') === tab;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'px-md py-sm border-b-2 border-primary font-label text-label-md text-primary whitespace-nowrap cursor-pointer'
+              : 'px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer';
+          });
+          ['overview', 'campaigns', 'coupons', 'promotions', 'performance'].forEach(p => {
+            const el = document.getElementById(`panel-${p}`);
+            if (p === tab) {
+              el.classList.remove('hidden');
+              if (p === 'promotions' || p === 'performance') el.classList.add('grid');
+              else el.classList.add('flex');
+            } else {
+              el.classList.add('hidden');
+              el.classList.remove('flex', 'grid');
+            }
+          });
+        });
+      });
+
+      // AI Assistant actions
+      document.getElementById('ai-generate-btn').addEventListener('click', () => {
+        const goal = document.getElementById('ai-goal-select').value;
+        const map = {
+          retention: { title: 'Spring Audio Bundle — 15% Off Orders $150+', copy: 'Target returning customers with 15% off AeroPulse & Nomad accessories when order subtotal reaches $150.' },
+          acquisition: { title: 'First Order Welcome — $20 Off $100+', copy: 'Offer new storefront visitors $20 off their first completed purchase over $100.' },
+          clearance: { title: 'Q2 Desk Tech Refresh — 20% Off', copy: 'Highlight 20% seasonal savings on selected workspace accessories while stock lasts.' }
+        };
+        document.getElementById('ai-draft-title').textContent = map[goal].title;
+        document.getElementById('ai-draft-copy').textContent = map[goal].copy;
+        showToast('Generated editable AI campaign suggestion');
+      });
+
+      document.getElementById('ai-apply-draft-btn').addEventListener('click', () => {
+        document.getElementById('cf-name').value = document.getElementById('ai-draft-title').textContent;
+        document.getElementById('campaign-modal').classList.remove('hidden');
+        document.getElementById('campaign-modal').classList.add('flex');
+      });
+
+      // Modals
+      document.getElementById('create-campaign-btn').addEventListener('click', () => {
+        document.getElementById('campaign-modal').classList.remove('hidden');
+        document.getElementById('campaign-modal').classList.add('flex');
+      });
+      document.getElementById('create-coupon-btn').addEventListener('click', () => {
+        document.getElementById('coupon-modal').classList.remove('hidden');
+        document.getElementById('coupon-modal').classList.add('flex');
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = document.getElementById(btn.getAttribute('data-close-modal'));
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+      });
+
+      document.getElementById('campaign-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cf-name').value.trim();
+        campaigns.unshift({
+          id: `CMP-${106 + campaigns.length}`,
+          name,
+          type: document.getElementById('cf-type').value,
+          audience: document.getElementById('cf-audience').value,
+          start: document.getElementById('cf-start').value,
+          end: document.getElementById('cf-end').value,
+          usage: '0 uses',
+          status: 'Active'
+        });
+        document.getElementById('campaign-modal').classList.add('hidden');
+        document.getElementById('campaign-modal').classList.remove('flex');
+        renderCampaigns();
+        showToast(`Published campaign "${name}"`);
+      });
+
+      document.getElementById('cf-save-draft-btn').addEventListener('click', () => {
+        const name = document.getElementById('cf-name').value.trim() || 'Untitled Campaign';
+        campaigns.unshift({
+          id: `CMP-${106 + campaigns.length}`,
+          name,
+          type: document.getElementById('cf-type').value,
+          audience: document.getElementById('cf-audience').value,
+          start: '—',
+          end: '—',
+          usage: '0 uses',
+          status: 'Draft'
+        });
+        document.getElementById('campaign-modal').classList.add('hidden');
+        document.getElementById('campaign-modal').classList.remove('flex');
+        renderCampaigns();
+        showToast(`Saved "${name}" as draft`);
+      });
+
+      document.getElementById('coupon-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('cp-code').value.trim().toUpperCase();
+        const type = document.getElementById('cp-type').value;
+        const val = document.getElementById('cp-val').value;
+        coupons.unshift({
+          code,
+          type,
+          value: type === 'Percentage' ? `${val}%` : `$${Number(val).toFixed(2)}`,
+          usage: `0 / ${document.getElementById('cp-limit').value}`,
+          expiry: document.getElementById('cp-expiry').value,
+          status: 'Active'
+        });
+        document.getElementById('coupon-modal').classList.add('hidden');
+        document.getElementById('coupon-modal').classList.remove('flex');
+        renderCoupons();
+        showToast(`Created coupon ${code}`);
+      });
+
+      // Filters & Shared Shell
+      document.getElementById('camp-search-input').addEventListener('input', (e) => { state.search = e.target.value; renderCampaigns(); });
+      document.getElementById('camp-filter-status').addEventListener('change', (e) => { state.status = e.target.value; renderCampaigns(); });
+      document.getElementById('camp-filter-type').addEventListener('change', (e) => { state.type = e.target.value; renderCampaigns(); });
+      document.getElementById('camp-clear-btn').addEventListener('click', () => {
+        state.search = ''; state.status = 'all'; state.type = 'all';
+        document.getElementById('camp-search-input').value = '';
+        document.getElementById('camp-filter-status').value = 'all';
+        document.getElementById('camp-filter-type').value = 'all';
+        renderCampaigns();
+      });
+      document.getElementById('view-state-select').addEventListener('change', (e) => { state.viewState = e.target.value; renderViewState(); });
+
+      document.getElementById('more-actions-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('more-actions-menu').classList.toggle('hidden');
+      });
+      document.getElementById('export-campaigns-menu-btn').addEventListener('click', () => showToast('Exported campaigns (CSV)'));
+      document.getElementById('export-coupons-menu-btn').addEventListener('click', () => showToast('Exported coupons (CSV)'));
+      document.getElementById('bulk-pause-camp-btn').addEventListener('click', () => showToast(`Paused ${state.selectedIds.size} selected campaigns`));
+      document.getElementById('bulk-export-camp-btn').addEventListener('click', () => showToast(`Exported ${state.selectedIds.size} selected campaigns`));
+
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      });
+      function closeMobileNav() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      document.getElementById('mobile-close-btn').addEventListener('click', closeMobileNav);
+      mobileOverlay.addEventListener('click', closeMobileNav);
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', (e) => {
+        const collapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !collapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', collapsed));
+        e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+      });
+      document.getElementById('profile-menu-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('profile-menu').classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        document.getElementById('profile-menu').classList.add('hidden');
+        document.getElementById('more-actions-menu').classList.add('hidden');
+      });
+
+      renderViewState();
+    })();
+  </script>
+
+
+</body></html>
