@@ -1,0 +1,1316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <div class="nav-group">
+          <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+            <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+            <span class="sidebar-label material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+          </a>
+        </div>
+
+        <!-- Active Group: Inventory -> Stock Levels -->
+        <div class="nav-group">
+          <button type="button" class="nav-group-toggle w-full flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm cursor-pointer" aria-expanded="true">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+            <span class="sidebar-label font-label text-label-md flex-1 text-left truncate" data-design-text-token="label-md">Inventory</span>
+            <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+            <span class="sidebar-label material-symbols-outlined text-title-md nav-chevron" aria-hidden="true">expand_less</span>
+          </button>
+          <div class="nav-group-items sidebar-label pl-8 pt-xs flex flex-col gap-xs">
+            <button type="button" data-nav-tab="stock-levels" aria-current="page" class="text-left font-label text-label-md text-accent py-xs cursor-pointer" data-design-text-token="label-md">Stock Levels</button>
+            <button type="button" data-nav-tab="adjustments" class="text-left font-body text-body-sm text-muted-text hover:text-on-dark-navy py-xs cursor-pointer" data-design-text-token="body-sm">Adjustments</button>
+            <button type="button" data-nav-tab="movements" class="text-left font-body text-body-sm text-muted-text hover:text-on-dark-navy py-xs cursor-pointer" data-design-text-token="body-sm">Movements</button>
+          </div>
+        </div>
+
+        <a href="#orders" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="#customers" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="#payments" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search products, orders, customers" placeholder="Search products, orders, customers..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="northside">Northside Flagship</option>
+            <option value="gcc">GCC Online Store</option>
+            <option value="eu">EU Direct</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-lg">
+
+        <!-- Toast Notification -->
+        <div id="inventory-toast" role="status" aria-live="polite" class="hidden rounded-md p-md border border-primary bg-accent text-on-accent items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <p id="inventory-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Inventory updated.</p>
+          </div>
+          <button id="inventory-toast-close" type="button" aria-label="Dismiss notification" class="text-on-accent hover:text-dark-navy cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 5. Main Page Header -->
+        <section class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-md">
+          <div class="flex flex-col gap-xs max-w-2xl">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-label text-label-sm text-slate-warm">
+              <span>Inventory</span>
+              <span aria-hidden="true">/</span>
+              <span id="breadcrumb-current" class="text-on-background" data-design-text-token="label-sm">Stock Levels</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-navy text-balance" data-design-text-token="headline-lg">Inventory Management</h1>
+            <p class="font-body text-body-sm sm:text-body-md text-slate-warm text-pretty" data-design-text-token="body-md">
+              Monitor stock levels, manage inventory adjustments, and track product movements across your store.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="export-inventory-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Inventory</span>
+            </button>
+            <button id="view-movements-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md">View Stock Movements</span>
+            </button>
+            <button id="open-adjust-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg whitespace-nowrap cursor-pointer shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Adjust Stock</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. Five Inventory Overview KPI Cards -->
+        <section aria-label="Inventory overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md items-stretch">
+          <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Total Products</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-background text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory_2</span>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-products" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">10</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Stock tracking enabled</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Total Stock Units</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">layers</span>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-units" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">1,482</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Across tracked products</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Low Stock</span>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Warning</span>
+            </div>
+            <div>
+              <p id="kpi-low" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">3</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Below reorder threshold</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Out of Stock</span>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Critical</span>
+            </div>
+            <div>
+              <p id="kpi-out" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">1</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Zero available units</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full sm:col-span-2 lg:col-span-1">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Inventory Value</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-background text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-value" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$86,420</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Qty × recorded unit cost</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Inventory Navigation Tabs -->
+        <div role="tablist" aria-label="Inventory workflows" class="flex flex-wrap items-center gap-xs border-b border-border">
+          <button id="tab-stock-levels" type="button" role="tab" aria-selected="true" data-tab="stock-levels" class="px-md py-sm border-b-2 border-primary text-primary-hover font-label text-label-lg whitespace-nowrap cursor-pointer">
+            <span data-design-text-token="label-lg">Stock Levels</span>
+          </button>
+          <button id="tab-adjustments" type="button" role="tab" aria-selected="false" data-tab="adjustments" class="px-md py-sm border-b-2 border-transparent text-slate-warm hover:text-dark-navy font-label text-label-lg whitespace-nowrap cursor-pointer">
+            <span data-design-text-token="label-lg">Stock Adjustments</span>
+          </button>
+          <button id="tab-movements" type="button" role="tab" aria-selected="false" data-tab="movements" class="px-md py-sm border-b-2 border-transparent text-slate-warm hover:text-dark-navy font-label text-label-lg whitespace-nowrap cursor-pointer">
+            <span data-design-text-token="label-lg">Stock Movements</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: STOCK LEVELS -->
+        <div id="panel-stock-levels" role="tabpanel" class="flex flex-col gap-lg">
+
+          <!-- 11. Low-Stock Alerts Panel + 14. Compact Stock Distribution -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-md items-stretch">
+            <section class="lg:col-span-8 bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-warning-container text-on-warning-container shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">notification_important</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Inventory Alerts</h2>
+                    <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Products below reorder threshold or out of stock</p>
+                  </div>
+                </div>
+                <span id="alerts-count-pill" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 alerts</span>
+              </div>
+
+              <div id="alerts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-sm"></div>
+            </section>
+
+            <!-- Compact Stock Distribution -->
+            <section class="lg:col-span-4 bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div>
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Stock Distribution</h2>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Tracked SKUs by stock condition</p>
+              </div>
+              <div id="stock-dist-bars" class="flex flex-col gap-sm"></div>
+            </section>
+          </div>
+
+          <!-- 8A. Search & Filters Toolbar -->
+          <section class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+            <div class="flex flex-col gap-md">
+              <div class="relative w-full">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="inv-search" type="text" aria-label="Search by product name, SKU, or barcode" placeholder="Search by product name, SKU, or barcode" class="w-full pl-10 pr-10 py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                <button id="inv-clear-search" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary-text hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="inv-filter-status" aria-label="Filter by stock status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                  <option value="all">All Stock Statuses</option>
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Critical Stock">Critical Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+
+                <select id="inv-filter-category" aria-label="Filter by category" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                  <option value="all">All Categories</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Wearables">Wearables</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Home Office">Home Office</option>
+                </select>
+
+                <select id="inv-filter-location" aria-label="Filter by warehouse location" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                  <option value="all">All Locations</option>
+                  <option value="Riyadh Hub">Riyadh Hub</option>
+                  <option value="Dubai Fulfillment">Dubai Fulfillment</option>
+                </select>
+
+                <select id="inv-sort" aria-label="Sort inventory" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                  <option value="lowest">Sort: Lowest Stock First</option>
+                  <option value="highest">Sort: Highest Stock First</option>
+                  <option value="name">Sort: Product Name</option>
+                  <option value="updated">Sort: Recently Updated</option>
+                </select>
+
+                <button id="inv-clear-filters" type="button" class="px-sm py-sm rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+                  <span data-design-text-token="label-md">Clear Filters</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 12. Contextual Bulk Action Toolbar -->
+            <div id="inv-bulk-bar" class="hidden flex-wrap items-center justify-between gap-sm pt-sm border-t border-border">
+              <div class="flex items-center gap-sm">
+                <span id="inv-bulk-count" class="px-sm py-xs rounded bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0 selected</span>
+                <button id="inv-bulk-clear" type="button" class="font-label text-label-sm text-secondary-text hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">Clear selection</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-xs">
+                <button id="bulk-adjust-btn" type="button" class="px-sm py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm whitespace-nowrap cursor-pointer">Bulk Stock Adjustment</button>
+                <button id="bulk-reorder-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Update Reorder Levels</button>
+                <button id="bulk-export-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Export Selected</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8B. Inventory Data Table -->
+          <section id="inv-table-section" class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm w-10">
+                      <input id="inv-select-all" type="checkbox" aria-label="Select all inventory rows" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+                    </th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Product</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Category</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Available</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Reserved</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Incoming</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Reorder</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Stock Status</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Updated</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+
+            <div class="px-md sm:px-lg py-sm border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+              <p id="inv-pagination-info" class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Showing 1–10 of 10 tracked products</p>
+              <div class="flex items-center gap-xs">
+                <a href="../ui-006/MATJARIXProducts.html" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap">Open Product Listing</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Search Empty State -->
+          <section id="inv-empty-section" class="hidden bg-surface border border-border rounded-md p-2xl text-center flex-col items-center justify-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">inventory</span>
+            </span>
+            <div class="flex flex-col gap-xs max-w-md">
+              <h2 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">No inventory records match your search.</h2>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Try adjusting your SKU query or clearing active filters.</p>
+            </div>
+            <button id="inv-empty-clear-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">Clear Search</button>
+          </section>
+        </div>
+
+        <!-- TAB 2: STOCK ADJUSTMENTS -->
+        <div id="panel-adjustments" role="tabpanel" class="hidden flex-col gap-lg">
+          <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div>
+              <h2 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Recent Stock Adjustments</h2>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Manual stock increases, decreases, and exact quantity reconciliations.</p>
+            </div>
+            <button id="tab-new-adjust-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New Adjustment</span>
+            </button>
+          </section>
+
+          <section class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Reference</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Product</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Reason</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Change</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Resulting Stock</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Updated By</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="adjustments-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: 10. STOCK MOVEMENTS -->
+        <div id="panel-movements" role="tabpanel" class="hidden flex-col gap-lg">
+          <section class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-wrap items-center justify-between gap-sm">
+            <div class="relative flex-1 min-w-64">
+              <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="mov-search" type="text" placeholder="Search movement ID, product, SKU, or reference" class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <select id="mov-filter-type" aria-label="Filter by movement type" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Movement Types</option>
+                <option value="Stock In">Stock In</option>
+                <option value="Stock Out">Stock Out</option>
+                <option value="Adjustment">Adjustment</option>
+                <option value="Return">Return</option>
+              </select>
+              <select id="mov-filter-date" aria-label="Filter by date range" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">Last 30 Days</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="today">Today</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Movement ID</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Product</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Type</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Qty</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Prev</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">New</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Reason</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Reference</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Updated By</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="movements-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 9. Stock Adjustment Slide-Over Drawer -->
+  <div id="adjust-backdrop" class="fixed inset-0 z-40 bg-dark-navy/50 hidden" aria-hidden="true"></div>
+  <aside id="adjust-drawer" role="dialog" aria-modal="true" aria-labelledby="adjust-drawer-title" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-lg bg-surface border-l border-border shadow-xl hidden flex-col">
+    <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm shrink-0">
+      <div>
+        <h2 id="adjust-drawer-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Adjust Stock</h2>
+        <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Update available quantity and record an auditable movement.</p>
+      </div>
+      <button id="adjust-close-btn" type="button" aria-label="Close stock adjustment drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="adjust-form" novalidate class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <label for="adj-product" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product / Variant <span class="text-error">*</span></label>
+        <select id="adj-product" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer"></select>
+      </div>
+
+      <div id="adj-product-card" class="bg-background border border-border rounded-md p-md flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p id="adj-prod-name" class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">AeroPulse ANC Headphones</p>
+          <p id="adj-prod-sku" class="font-mono text-mono-sm text-slate-warm" data-design-text-token="mono-sm">AUD-ANC-401</p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Current Stock</p>
+          <p id="adj-current-qty" class="font-headline text-title-lg text-dark-navy tabular-nums" data-design-text-token="title-lg">48 units</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="adj-type" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Adjustment Type</label>
+          <select id="adj-type" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="increase">Stock Increase (+)</option>
+            <option value="decrease">Stock Decrease (−)</option>
+            <option value="set">Set Exact Quantity (=)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="adj-qty" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Quantity (units) <span class="text-error">*</span></label>
+          <input id="adj-qty" type="number" min="0" value="10" required class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          <p id="err-adj-qty" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Enter a valid quantity (resulting stock cannot be negative).</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="adj-reason" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Adjustment Reason</label>
+        <select id="adj-reason" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+          <option value="New Stock Received">New Stock Received</option>
+          <option value="Damaged Goods">Damaged Goods</option>
+          <option value="Lost or Missing Stock">Lost or Missing Stock</option>
+          <option value="Manual Correction">Manual Correction</option>
+          <option value="Returned Items">Returned Items</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="adj-note" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reference / Note</label>
+        <textarea id="adj-note" rows="2" placeholder="Optional PO number, cycle count note, or reason details" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary"></textarea>
+      </div>
+
+      <!-- Adjustment Summary -->
+      <div class="bg-accent-subtle border border-primary rounded-md p-md flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-on-accent uppercase" data-design-text-token="label-sm">Adjustment Summary</span>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-on-surface">Current Quantity</span>
+          <span id="sum-current" class="font-mono text-mono-sm text-dark-navy tabular-nums">48</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-on-surface">Adjustment</span>
+          <span id="sum-delta" class="font-mono text-mono-sm text-primary-hover tabular-nums">+10</span>
+        </div>
+        <div class="border-t border-primary/20 pt-xs mt-xs flex items-center justify-between">
+          <span class="font-label text-label-md text-dark-navy">Resulting Stock Quantity</span>
+          <span id="sum-resulting" class="font-title text-title-md text-dark-navy tabular-nums">58 units</span>
+        </div>
+      </div>
+    </form>
+
+    <div class="px-lg py-md border-t border-border bg-surface flex items-center justify-end gap-sm shrink-0">
+      <button id="adjust-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+      <button id="adjust-submit-btn" type="submit" form="adjust-form" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer shadow-sm">Confirm Adjustment</button>
+    </div>
+  </aside>
+
+  <!-- 12. Bulk Adjustment Modal -->
+  <div id="bulk-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div>
+        <h2 id="bulk-modal-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Bulk Inventory Update</h2>
+        <p id="bulk-modal-desc" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Apply a uniform change across selected products.</p>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="bulk-op-type" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Operation</label>
+        <select id="bulk-op-type" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+          <option value="increase">Increase Available Stock By</option>
+          <option value="reorder">Set Reorder Threshold To</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="bulk-op-qty" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Quantity (units)</label>
+        <input id="bulk-op-qty" type="number" min="1" value="15" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button id="bulk-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="bulk-confirm-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">Confirm Bulk Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- Shared App Shell ---
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileDrawerOverlay.classList.remove('hidden');
+      });
+      function closeMobileDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileDrawerOverlay.classList.add('hidden');
+      }
+      mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      mobileDrawerOverlay.addEventListener('click', closeMobileDrawer);
+
+      let isCollapsed = false;
+      collapseBtn.addEventListener('click', () => {
+        isCollapsed = !isCollapsed;
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        sidebar.classList.toggle('w-20', isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', isCollapsed));
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+      });
+
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#profile-menu') && !e.target.closest('#profile-menu-btn')) {
+          profileMenu.classList.add('hidden');
+        }
+      });
+
+      // --- Dataset ---
+      const inventory = [
+        { id: 'inv-1', name: 'AeroPulse ANC Headphones', variant: 'Matte Black', sku: 'AUD-ANC-401', barcode: '890123450011', category: 'Electronics', location: 'Riyadh Hub', available: 48, reserved: 6, incoming: 30, reorder: 15, unitCost: 112, updated: 'Mar 29, 2026', updatedTs: 1774742400000 },
+        { id: 'inv-2', name: 'Lumina Smart Watch S4', variant: '44mm · Titanium', sku: 'WRB-S4-209', barcode: '890123450028', category: 'Wearables', location: 'Dubai Fulfillment', available: 7, reserved: 3, incoming: 25, reorder: 12, unitCost: 145, updated: 'Mar 29, 2026', updatedTs: 1774742400000 },
+        { id: 'inv-3', name: 'Nomad USB-C Hub 8-in-1', variant: 'Space Gray', sku: 'ACC-HUB-118', barcode: '890123450035', category: 'Accessories', location: 'Riyadh Hub', available: 0, reserved: 0, incoming: 40, reorder: 20, unitCost: 28, updated: 'Mar 28, 2026', updatedTs: 1774656000000 },
+        { id: 'inv-4', name: 'ErgoDesk Stand Pro', variant: 'Anodized Aluminum', sku: 'HOM-DSK-084', barcode: '890123450042', category: 'Home Office', location: 'Riyadh Hub', available: 4, reserved: 2, incoming: null, reorder: 15, unitCost: 54, updated: 'Mar 28, 2026', updatedTs: 1774656000000 },
+        { id: 'inv-5', name: 'Velnix Mechanical Keyboard', variant: 'Tactile · Arabic/EN', sku: 'ELC-KEY-305', barcode: '890123450059', category: 'Electronics', location: 'Dubai Fulfillment', available: 9, reserved: 4, incoming: 20, reorder: 10, unitCost: 68, updated: 'Mar 27, 2026', updatedTs: 1774569600000 },
+        { id: 'inv-6', name: 'MagCharge 3-in-1 Dock', variant: 'Warm Stone', sku: 'ACC-CHG-512', barcode: '890123450066', category: 'Accessories', location: 'Riyadh Hub', available: 164, reserved: 12, incoming: null, reorder: 25, unitCost: 34, updated: 'Mar 26, 2026', updatedTs: 1774483200000 },
+        { id: 'inv-7', name: 'Kinetix Fitness Band', variant: 'Obsidian · M/L', sku: 'WRB-BND-190', barcode: '890123450073', category: 'Wearables', location: 'Dubai Fulfillment', available: 210, reserved: null, incoming: null, reorder: 30, unitCost: 42, updated: 'Mar 25, 2026', updatedTs: 1774396800000 },
+        { id: 'inv-8', name: 'Studio Monitor Light Bar', variant: '50cm · USB-C', sku: 'HOM-LGT-221', barcode: '890123450080', category: 'Home Office', location: 'Riyadh Hub', available: 86, reserved: 5, incoming: 15, reorder: 15, unitCost: 49, updated: 'Mar 24, 2026', updatedTs: 1774310400000 },
+        { id: 'inv-9', name: 'Braided Thunderbolt 4 Cable', variant: '2m · Black', sku: 'ACC-CBL-774', barcode: '890123450097', category: 'Accessories', location: 'Dubai Fulfillment', available: 420, reserved: 18, incoming: 100, reorder: 50, unitCost: 14, updated: 'Mar 23, 2026', updatedTs: 1774224000000 },
+        { id: 'inv-10', name: 'Clarity 4K Webcam', variant: 'Auto-Focus', sku: 'ELC-CAM-610', barcode: '890123450103', category: 'Electronics', location: 'Riyadh Hub', available: 62, reserved: 3, incoming: null, reorder: 12, unitCost: 78, updated: 'Mar 22, 2026', updatedTs: 1774137600000 }
+      ];
+
+      const movements = [
+        { id: 'MOV-9042', product: 'AeroPulse ANC Headphones', sku: 'AUD-ANC-401', type: 'Stock Out', qty: -4, prev: 52, next: 48, reason: 'Order Fulfillment', ref: 'ORD-88412', by: 'System (Orders)', date: 'Mar 29, 2026 · 14:22' },
+        { id: 'MOV-9041', product: 'Lumina Smart Watch S4', sku: 'WRB-S4-209', type: 'Stock Out', qty: -5, prev: 12, next: 7, reason: 'Order Fulfillment', ref: 'ORD-88409', by: 'System (Orders)', date: 'Mar 29, 2026 · 11:05' },
+        { id: 'MOV-9040', product: 'Nomad USB-C Hub 8-in-1', sku: 'ACC-HUB-118', type: 'Stock Out', qty: -6, prev: 6, next: 0, reason: 'Order Fulfillment', ref: 'ORD-88394', by: 'System (Orders)', date: 'Mar 28, 2026 · 18:40' },
+        { id: 'MOV-9039', product: 'ErgoDesk Stand Pro', sku: 'HOM-DSK-084', type: 'Adjustment', qty: -2, prev: 6, next: 4, reason: 'Damaged Goods', ref: 'ADJ-319', by: 'Layla Al-Rashid', date: 'Mar 28, 2026 · 15:10' },
+        { id: 'MOV-9038', product: 'MagCharge 3-in-1 Dock', sku: 'ACC-CHG-512', type: 'Stock In', qty: 60, prev: 104, next: 164, reason: 'New Stock Received', ref: 'PO-2026-114', by: 'Omar Al-Harbi', date: 'Mar 26, 2026 · 09:30' },
+        { id: 'MOV-9037', product: 'Clarity 4K Webcam', sku: 'ELC-CAM-610', type: 'Return', qty: 2, prev: 60, next: 62, reason: 'Returned Items', ref: 'RMA-4410', by: 'Layla Al-Rashid', date: 'Mar 25, 2026 · 16:45' }
+      ];
+
+      let selectedIds = new Set();
+
+      function getStatus(item) {
+        if (item.available === 0) return 'Out of Stock';
+        if (item.available <= Math.max(4, Math.floor(item.reorder * 0.35))) return 'Critical Stock';
+        if (item.available < item.reorder) return 'Low Stock';
+        return 'In Stock';
+      }
+
+      function statusBadge(status) {
+        if (status === 'In Stock') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>In Stock</span>';
+        }
+        if (status === 'Low Stock') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">warning</span>Low Stock</span>';
+        }
+        if (status === 'Critical Stock') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">priority_high</span>Critical Stock</span>';
+        }
+        return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">cancel</span>Out of Stock</span>';
+      }
+
+      function showToast(msg) {
+        document.getElementById('inventory-toast-text').textContent = msg;
+        const t = document.getElementById('inventory-toast');
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+      }
+      document.getElementById('inventory-toast-close').addEventListener('click', () => {
+        const t = document.getElementById('inventory-toast');
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      });
+
+      // --- Tabs ---
+      const tabBtns = document.querySelectorAll('[role="tab"]');
+      const panels = {
+        'stock-levels': document.getElementById('panel-stock-levels'),
+        'adjustments': document.getElementById('panel-adjustments'),
+        'movements': document.getElementById('panel-movements')
+      };
+
+      function switchTab(tabName) {
+        tabBtns.forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'px-md py-sm border-b-2 border-primary text-primary-hover font-label text-label-lg whitespace-nowrap cursor-pointer'
+            : 'px-md py-sm border-b-2 border-transparent text-slate-warm hover:text-dark-navy font-label text-label-lg whitespace-nowrap cursor-pointer';
+        });
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle('hidden', k !== tabName);
+          panels[k].classList.toggle('flex', k === tabName);
+        });
+        document.querySelectorAll('[data-nav-tab]').forEach((navBtn) => {
+          const active = navBtn.getAttribute('data-nav-tab') === tabName;
+          navBtn.className = active
+            ? 'text-left font-label text-label-md text-accent py-xs cursor-pointer'
+            : 'text-left font-body text-body-sm text-muted-text hover:text-on-dark-navy py-xs cursor-pointer';
+          if (active) navBtn.setAttribute('aria-current', 'page');
+          else navBtn.removeAttribute('aria-current');
+        });
+        const labels = { 'stock-levels': 'Stock Levels', 'adjustments': 'Stock Adjustments', 'movements': 'Stock Movements' };
+        document.getElementById('breadcrumb-current').textContent = labels[tabName];
+      }
+
+      tabBtns.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-nav-tab]').forEach((b) => b.addEventListener('click', () => {
+        switchTab(b.getAttribute('data-nav-tab'));
+        closeMobileDrawer();
+      }));
+      document.getElementById('view-movements-header-btn').addEventListener('click', () => switchTab('movements'));
+
+      // --- Render KPIs, Alerts, Distribution ---
+      function renderKPIsAndAlerts() {
+        const totalUnits = inventory.reduce((s, i) => s + i.available, 0);
+        const lowCount = inventory.filter((i) => ['Low Stock', 'Critical Stock'].includes(getStatus(i))).length;
+        const outCount = inventory.filter((i) => getStatus(i) === 'Out of Stock').length;
+        const totalValue = inventory.reduce((s, i) => s + i.available * i.unitCost, 0);
+
+        document.getElementById('kpi-products').textContent = String(inventory.length);
+        document.getElementById('kpi-units').textContent = totalUnits.toLocaleString();
+        document.getElementById('kpi-low').textContent = String(lowCount);
+        document.getElementById('kpi-out').textContent = String(outCount);
+        document.getElementById('kpi-value').textContent = `$${totalValue.toLocaleString()}`;
+
+        const alerts = inventory.filter((i) => getStatus(i) !== 'In Stock');
+        document.getElementById('alerts-count-pill').textContent = `${alerts.length} ${alerts.length === 1 ? 'alert' : 'alerts'}`;
+        const alertsList = document.getElementById('alerts-list');
+        alertsList.innerHTML = '';
+
+        if (alerts.length === 0) {
+          alertsList.innerHTML = '<p class="col-span-2 font-body text-body-sm text-secondary-text">All tracked products are currently above their configured stock thresholds.</p>';
+        } else {
+          alerts.slice(0, 4).forEach((item) => {
+            const st = getStatus(item);
+            const card = document.createElement('div');
+            card.className = 'border border-border rounded p-sm bg-background flex items-center justify-between gap-sm';
+            card.innerHTML = `
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">${item.name}</p>
+                <p class="font-mono text-mono-sm text-slate-warm" data-design-text-token="mono-sm">${item.sku} · ${item.available} / ${item.reorder} min</p>
+              </div>
+              <button type="button" data-quick-adjust="${item.id}" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:border-primary font-label text-label-sm whitespace-nowrap shrink-0 cursor-pointer">${st === 'Out of Stock' ? 'Replenish' : 'Adjust'}</button>
+            `;
+            alertsList.appendChild(card);
+          });
+        }
+
+        const counts = {
+          'In Stock': inventory.filter((i) => getStatus(i) === 'In Stock').length,
+          'Low Stock': inventory.filter((i) => getStatus(i) === 'Low Stock').length,
+          'Critical Stock': inventory.filter((i) => getStatus(i) === 'Critical Stock').length,
+          'Out of Stock': inventory.filter((i) => getStatus(i) === 'Out of Stock').length
+        };
+        const barColors = {
+          'In Stock': 'bg-success',
+          'Low Stock': 'bg-warning',
+          'Critical Stock': 'bg-error',
+          'Out of Stock': 'bg-dark-navy'
+        };
+        const distEl = document.getElementById('stock-dist-bars');
+        distEl.innerHTML = '';
+        Object.keys(counts).forEach((label) => {
+          const pct = Math.round((counts[label] / inventory.length) * 100);
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">${label}</span>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums" data-design-text-token="mono-sm">${counts[label]} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+              <div class="h-full ${barColors[label]} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          `;
+          distEl.appendChild(row);
+        });
+      }
+
+      // --- Render Inventory Table ---
+      const searchEl = document.getElementById('inv-search');
+      const clearSearchEl = document.getElementById('inv-clear-search');
+      const filterStatusEl = document.getElementById('inv-filter-status');
+      const filterCatEl = document.getElementById('inv-filter-category');
+      const filterLocEl = document.getElementById('inv-filter-location');
+      const sortEl = document.getElementById('inv-sort');
+
+      function getFilteredInventory() {
+        const q = searchEl.value.trim().toLowerCase();
+        const st = filterStatusEl.value;
+        const cat = filterCatEl.value;
+        const loc = filterLocEl.value;
+        const sort = sortEl.value;
+
+        const list = inventory.filter((item) => {
+          if (q && !item.name.toLowerCase().includes(q) && !item.sku.toLowerCase().includes(q) && !item.barcode.includes(q)) return false;
+          if (st !== 'all' && getStatus(item) !== st) return false;
+          if (cat !== 'all' && item.category !== cat) return false;
+          if (loc !== 'all' && item.location !== loc) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'lowest') return a.available - b.available;
+          if (sort === 'highest') return b.available - a.available;
+          if (sort === 'name') return a.name.localeCompare(b.name);
+          return b.updatedTs - a.updatedTs;
+        });
+        return list;
+      }
+
+      function updateBulkBar() {
+        const bar = document.getElementById('inv-bulk-bar');
+        if (selectedIds.size > 0) {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          document.getElementById('inv-bulk-count').textContent = `${selectedIds.size} selected`;
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('flex');
+        }
+      }
+
+      function renderTable() {
+        renderKPIsAndAlerts();
+        updateBulkBar();
+        const list = getFilteredInventory();
+        const tbody = document.getElementById('inv-tbody');
+        const tableSec = document.getElementById('inv-table-section');
+        const emptySec = document.getElementById('inv-empty-section');
+
+        if (list.length === 0) {
+          tableSec.classList.add('hidden');
+          emptySec.classList.remove('hidden');
+          emptySec.classList.add('flex');
+          return;
+        }
+        tableSec.classList.remove('hidden');
+        emptySec.classList.add('hidden');
+        emptySec.classList.remove('flex');
+
+        document.getElementById('inv-pagination-info').textContent = `Showing 1–${list.length} of ${list.length} tracked products`;
+        tbody.innerHTML = '';
+
+        list.forEach((item) => {
+          const st = getStatus(item);
+          const checked = selectedIds.has(item.id) ? 'checked' : '';
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/60 transition-colors duration-state-change';
+          tr.innerHTML = `
+            <td class="px-md py-sm">
+              <input type="checkbox" data-inv-select="${item.id}" ${checked} aria-label="Select ${item.name}" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+            </td>
+            <td class="px-md py-sm">
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-dark-navy whitespace-nowrap" data-design-text-token="label-md">${item.name}</p>
+                <p class="font-mono text-mono-sm text-secondary-text whitespace-nowrap" data-design-text-token="mono-sm">${item.sku} · ${item.variant}</p>
+              </div>
+            </td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text whitespace-nowrap" data-design-text-token="body-sm">${item.category}</td>
+            <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap" data-design-text-token="label-md">${item.available}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${item.reserved !== null ? item.reserved : '—'}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${item.incoming !== null ? item.incoming : '—'}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${item.reorder}</td>
+            <td class="px-md py-sm">${statusBadge(st)}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${item.updated}</td>
+            <td class="px-md py-sm text-right">
+              <div class="inline-flex items-center gap-xs">
+                <button type="button" data-quick-adjust="${item.id}" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:border-primary font-label text-label-sm whitespace-nowrap cursor-pointer">Adjust</button>
+                <a href="../ui-007/MATJARIXProductEditor.html" aria-label="Edit ${item.name}" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                </a>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // --- Render Movements & Adjustments ---
+      function renderMovements() {
+        const q = document.getElementById('mov-search').value.trim().toLowerCase();
+        const typeFilter = document.getElementById('mov-filter-type').value;
+
+        const filtered = movements.filter((m) => {
+          if (q && !m.id.toLowerCase().includes(q) && !m.product.toLowerCase().includes(q) && !m.sku.toLowerCase().includes(q) && !m.ref.toLowerCase().includes(q)) return false;
+          if (typeFilter !== 'all' && m.type !== typeFilter) return false;
+          return true;
+        });
+
+        const movTbody = document.getElementById('movements-tbody');
+        movTbody.innerHTML = '';
+        filtered.forEach((m) => {
+          const signQty = m.qty > 0 ? `+${m.qty}` : String(m.qty);
+          const qtyColor = m.qty > 0 ? 'text-success' : 'text-error';
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/60';
+          tr.innerHTML = `
+            <td class="px-md py-sm font-mono text-mono-sm text-dark-navy whitespace-nowrap" data-design-text-token="mono-sm">${m.id}</td>
+            <td class="px-md py-sm">
+              <p class="font-label text-label-md text-dark-navy whitespace-nowrap" data-design-text-token="label-md">${m.product}</p>
+              <p class="font-mono text-mono-sm text-secondary-text whitespace-nowrap" data-design-text-token="mono-sm">${m.sku}</p>
+            </td>
+            <td class="px-md py-sm font-label text-label-sm text-on-surface whitespace-nowrap" data-design-text-token="label-sm">${m.type}</td>
+            <td class="px-md py-sm font-mono text-mono-sm ${qtyColor} text-right tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">${signQty}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${m.prev}</td>
+            <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap" data-design-text-token="label-md">${m.next}</td>
+            <td class="px-md py-sm font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">${m.reason}</td>
+            <td class="px-md py-sm font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">${m.ref}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text whitespace-nowrap" data-design-text-token="body-sm">${m.by}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${m.date}</td>
+          `;
+          movTbody.appendChild(tr);
+        });
+
+        const adjTbody = document.getElementById('adjustments-tbody');
+        adjTbody.innerHTML = '';
+        movements.filter((m) => m.type === 'Adjustment' || m.type === 'Stock In').forEach((m) => {
+          const signQty = m.qty > 0 ? `+${m.qty}` : String(m.qty);
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/60';
+          tr.innerHTML = `
+            <td class="px-md py-sm font-mono text-mono-sm text-primary whitespace-nowrap">${m.ref}</td>
+            <td class="px-md py-sm font-label text-label-md text-dark-navy whitespace-nowrap">${m.product}</td>
+            <td class="px-md py-sm font-body text-body-sm text-on-surface whitespace-nowrap">${m.reason}</td>
+            <td class="px-md py-sm font-mono text-mono-sm ${m.qty > 0 ? 'text-success' : 'text-error'} text-right tabular-nums whitespace-nowrap">${signQty}</td>
+            <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">${m.next}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text whitespace-nowrap">${m.by}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${m.date}</td>
+          `;
+          adjTbody.appendChild(tr);
+        });
+      }
+
+      // --- Stock Adjustment Drawer ---
+      const adjustDrawer = document.getElementById('adjust-drawer');
+      const adjustBackdrop = document.getElementById('adjust-backdrop');
+      const adjProdSelect = document.getElementById('adj-product');
+      const adjTypeSelect = document.getElementById('adj-type');
+      const adjQtyInput = document.getElementById('adj-qty');
+
+      function updateAdjustmentPreview() {
+        const item = inventory.find((i) => i.id === adjProdSelect.value);
+        if (!item) return;
+        document.getElementById('adj-prod-name').textContent = item.name;
+        document.getElementById('adj-prod-sku').textContent = `${item.sku} · ${item.variant}`;
+        document.getElementById('adj-current-qty').textContent = `${item.available} units`;
+
+        const qty = Math.max(0, Number(adjQtyInput.value) || 0);
+        const type = adjTypeSelect.value;
+        let resulting = item.available;
+        let delta = 0;
+
+        if (type === 'increase') {
+          delta = qty;
+          resulting = item.available + qty;
+        } else if (type === 'decrease') {
+          delta = -qty;
+          resulting = item.available - qty;
+        } else {
+          delta = qty - item.available;
+          resulting = qty;
+        }
+
+        document.getElementById('sum-current').textContent = String(item.available);
+        document.getElementById('sum-delta').textContent = delta >= 0 ? `+${delta}` : String(delta);
+        document.getElementById('sum-resulting').textContent = `${resulting} units`;
+        document.getElementById('err-adj-qty').classList.toggle('hidden', resulting >= 0);
+      }
+
+      function openAdjustDrawer(itemId = null) {
+        adjProdSelect.innerHTML = '';
+        inventory.forEach((i) => {
+          const opt = document.createElement('option');
+          opt.value = i.id;
+          opt.textContent = `${i.name} (${i.sku})`;
+          adjProdSelect.appendChild(opt);
+        });
+        if (itemId) adjProdSelect.value = itemId;
+        adjTypeSelect.value = 'increase';
+        adjQtyInput.value = '10';
+        document.getElementById('adj-note').value = '';
+        updateAdjustmentPreview();
+        adjustBackdrop.classList.remove('hidden');
+        adjustDrawer.classList.remove('hidden');
+        adjustDrawer.classList.add('flex');
+      }
+
+      function closeAdjustDrawer() {
+        adjustBackdrop.classList.add('hidden');
+        adjustDrawer.classList.add('hidden');
+        adjustDrawer.classList.remove('flex');
+      }
+
+      document.getElementById('open-adjust-btn').addEventListener('click', () => openAdjustDrawer());
+      document.getElementById('tab-new-adjust-btn').addEventListener('click', () => openAdjustDrawer());
+      document.getElementById('adjust-close-btn').addEventListener('click', closeAdjustDrawer);
+      document.getElementById('adjust-cancel-btn').addEventListener('click', closeAdjustDrawer);
+      adjustBackdrop.addEventListener('click', closeAdjustDrawer);
+
+      [adjProdSelect, adjTypeSelect, adjQtyInput].forEach((el) => el.addEventListener('input', updateAdjustmentPreview));
+      [adjProdSelect, adjTypeSelect].forEach((el) => el.addEventListener('change', updateAdjustmentPreview));
+
+      document.getElementById('adjust-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const item = inventory.find((i) => i.id === adjProdSelect.value);
+        if (!item) return;
+        const qty = Math.max(0, Number(adjQtyInput.value) || 0);
+        const type = adjTypeSelect.value;
+        let resulting = item.available;
+        if (type === 'increase') resulting = item.available + qty;
+        else if (type === 'decrease') resulting = item.available - qty;
+        else resulting = qty;
+
+        if (resulting < 0) {
+          document.getElementById('err-adj-qty').classList.remove('hidden');
+          return;
+        }
+        const delta = resulting - item.available;
+        const prev = item.available;
+        item.available = resulting;
+        item.updated = 'Apr 2, 2026';
+        item.updatedTs = Date.now();
+
+        movements.unshift({
+          id: `MOV-${9043 + movements.length}`,
+          product: item.name,
+          sku: item.sku,
+          type: delta > 0 && document.getElementById('adj-reason').value === 'New Stock Received' ? 'Stock In' : 'Adjustment',
+          qty: delta,
+          prev,
+          next: resulting,
+          reason: document.getElementById('adj-reason').value,
+          ref: `ADJ-${320 + movements.length}`,
+          by: 'Layla Al-Rashid',
+          date: 'Apr 2, 2026 · Just now'
+        });
+
+        closeAdjustDrawer();
+        renderTable();
+        renderMovements();
+        showToast(`Stock updated for ${item.name}: ${prev} → ${resulting} units.`);
+      });
+
+      // --- Delegated Clicks & Filters ---
+      document.addEventListener('click', (e) => {
+        const qa = e.target.closest('[data-quick-adjust]');
+        if (qa) openAdjustDrawer(qa.getAttribute('data-quick-adjust'));
+      });
+
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-inv-select]');
+        if (cb) {
+          const id = cb.getAttribute('data-inv-select');
+          if (cb.checked) selectedIds.add(id);
+          else selectedIds.delete(id);
+          updateBulkBar();
+        }
+      });
+
+      document.getElementById('inv-select-all').addEventListener('change', (e) => {
+        const list = getFilteredInventory();
+        if (e.target.checked) list.forEach((i) => selectedIds.add(i.id));
+        else selectedIds.clear();
+        renderTable();
+      });
+      document.getElementById('inv-bulk-clear').addEventListener('click', () => {
+        selectedIds.clear();
+        document.getElementById('inv-select-all').checked = false;
+        renderTable();
+      });
+
+      searchEl.addEventListener('input', () => {
+        clearSearchEl.classList.toggle('hidden', searchEl.value.trim() === '');
+        renderTable();
+      });
+      clearSearchEl.addEventListener('click', () => {
+        searchEl.value = '';
+        clearSearchEl.classList.add('hidden');
+        renderTable();
+      });
+      [filterStatusEl, filterCatEl, filterLocEl, sortEl].forEach((el) => el.addEventListener('change', renderTable));
+
+      function clearAllInvFilters() {
+        searchEl.value = '';
+        clearSearchEl.classList.add('hidden');
+        filterStatusEl.value = 'all';
+        filterCatEl.value = 'all';
+        filterLocEl.value = 'all';
+        sortEl.value = 'lowest';
+        renderTable();
+      }
+      document.getElementById('inv-clear-filters').addEventListener('click', clearAllInvFilters);
+      document.getElementById('inv-empty-clear-btn').addEventListener('click', clearAllInvFilters);
+
+      document.getElementById('mov-search').addEventListener('input', renderMovements);
+      document.getElementById('mov-filter-type').addEventListener('change', renderMovements);
+
+      // --- Bulk Modal ---
+      const bulkModal = document.getElementById('bulk-modal');
+      function openBulkModal(defaultOp) {
+        document.getElementById('bulk-op-type').value = defaultOp;
+        document.getElementById('bulk-modal-desc').textContent = `Applying update to ${selectedIds.size} selected products.`;
+        bulkModal.classList.remove('hidden');
+        bulkModal.classList.add('flex');
+      }
+      document.getElementById('bulk-adjust-btn').addEventListener('click', () => openBulkModal('increase'));
+      document.getElementById('bulk-reorder-btn').addEventListener('click', () => openBulkModal('reorder'));
+      document.getElementById('bulk-cancel-btn').addEventListener('click', () => {
+        bulkModal.classList.add('hidden');
+        bulkModal.classList.remove('flex');
+      });
+      document.getElementById('bulk-confirm-btn').addEventListener('click', () => {
+        const op = document.getElementById('bulk-op-type').value;
+        const qty = Math.max(1, Number(document.getElementById('bulk-op-qty').value) || 1);
+        inventory.forEach((item) => {
+          if (!selectedIds.has(item.id)) return;
+          if (op === 'increase') item.available += qty;
+          else item.reorder = qty;
+        });
+        bulkModal.classList.add('hidden');
+        bulkModal.classList.remove('flex');
+        showToast(`Updated ${selectedIds.size} selected inventory records.`);
+        renderTable();
+      });
+
+      document.getElementById('export-inventory-btn').addEventListener('click', () => {
+        showToast('Inventory snapshot prepared for export.');
+      });
+      document.getElementById('bulk-export-btn').addEventListener('click', () => {
+        showToast(`Prepared ${selectedIds.size} selected inventory records for export.`);
+      });
+
+      renderTable();
+      renderMovements();
+    })();
+  </script>
+
+
+</body></html>
