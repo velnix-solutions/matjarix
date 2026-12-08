@@ -1,0 +1,1284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Commerce Assistant — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <!-- Mobile Conversation History Drawer Overlay -->
+  <div id="history-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="../ui-013/MATJARIXPayments.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="../ui-014/MATJARIXShipping.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="../ui-015/MATJARIXMarketing.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <!-- Active: AI Assistant -->
+        <a href="MATJARIXAIAssistant.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search conversations, insights, prompts" placeholder="Search conversations, insights, prompts..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="Northside Flagship" selected>Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+            <option value="All Stores (4)">All Stores (4)</option>
+          </select>
+
+          <span class="hidden xl:inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+            <span>AI Ready</span>
+          </span>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-slate-warm" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-md">
+
+        <!-- Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">AI Commerce Assistant</h1>
+              <span id="active-store-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">storefront</span>
+                <span id="active-store-badge-text">Store: Northside Flagship</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Ask questions, analyze store performance, generate content, and get operational insights.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="mobile-history-btn" type="button" class="lg:hidden inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md">History</span>
+            </button>
+
+            <button id="mobile-context-btn" type="button" class="lg:hidden inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">Tools</span>
+            </button>
+
+            <button id="toggle-context-panel-btn" type="button" class="hidden lg:inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">right_panel_close</span>
+              <span id="toggle-context-label" data-design-text-token="label-md">Hide Context</span>
+            </button>
+
+            <button id="ai-settings-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings_suggest</span>
+              <span data-design-text-token="label-md">AI Settings</span>
+            </button>
+
+            <button id="new-conversation-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_comment</span>
+              <span data-design-text-token="label-md">New Conversation</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Workspace State Bar (Allows switching between Active Chat, Welcome, Thinking, Empty History, Error, Restricted) -->
+        <section aria-label="Workspace view states" class="bg-surface border border-border rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">layers</span>
+            <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Assistant State:</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="AI Assistant preview states">
+            <button type="button" data-state-btn="active" aria-selected="true" class="state-tab px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Active Chat</button>
+            <button type="button" data-state-btn="welcome" aria-selected="false" class="state-tab px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Welcome</button>
+            <button type="button" data-state-btn="thinking" aria-selected="false" class="state-tab px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Thinking</button>
+            <button type="button" data-state-btn="empty-history" aria-selected="false" class="state-tab px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Empty History</button>
+            <button type="button" data-state-btn="error" aria-selected="false" class="state-tab px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Service Error</button>
+            <button type="button" data-state-btn="restricted" aria-selected="false" class="state-tab px-sm py-xs rounded bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Restricted</button>
+          </div>
+        </section>
+
+        <!-- Three-Part AI Assistant Workspace -->
+        <section id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,1fr)_250px] xl:grid-cols-[240px_minmax(0,1fr)_280px] gap-md items-stretch">
+
+          <!-- 1. Left Panel: Conversation History (~22% desktop, drawer on <lg) -->
+          <aside id="history-panel" aria-label="Conversation History" class="fixed inset-y-0 left-0 z-50 w-72 bg-surface border-r border-border p-md flex flex-col gap-md transform -translate-x-full lg:translate-x-0 lg:static lg:w-auto lg:rounded-md lg:border lg:z-auto transition-transform duration-surface-enter">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Conversations</h2>
+              <button id="close-history-drawer-btn" type="button" aria-label="Close conversation history" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <button id="new-conversation-sidebar-btn" type="button" class="w-full inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">New Conversation</span>
+            </button>
+
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-slate-warm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="history-search-input" type="search" aria-label="Search conversations" placeholder="Search history..." class="w-full pl-9 pr-sm py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <!-- Conversation List -->
+            <div id="conversation-list" class="flex-1 overflow-y-auto flex flex-col gap-xs min-h-[280px]">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Empty History State -->
+            <div id="history-empty-state" class="hidden flex-1 flex-col items-center justify-center text-center py-xl px-sm gap-sm">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-subtle text-slate-warm">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+              </span>
+              <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">No conversations yet</p>
+              <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Start a new thread to analyze sales, stock risks, or product copy.</p>
+            </div>
+          </aside>
+
+          <!-- 2. Center Panel: AI Chat Workspace (~53%) -->
+          <div class="bg-surface border border-border rounded-md flex flex-col min-w-0 min-h-[640px]">
+
+            <!-- Chat Header Bar -->
+            <div class="px-md py-sm border-b border-border flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-accent text-on-accent shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                </span>
+                <div class="min-w-0">
+                  <p id="chat-thread-title" class="font-headline text-title-md text-dark-navy truncate" data-design-text-token="title-md">Q4 Revenue &amp; Low-Stock Risk</p>
+                  <p id="chat-thread-meta" class="font-body text-body-sm text-slate-warm truncate" data-design-text-token="body-sm">Northside Flagship · Orders &amp; Inventory connected</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-slate-warm font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">shield_person</span>
+                <span>Human Approval On</span>
+              </span>
+            </div>
+
+            <!-- Chat Body Container -->
+            <div id="chat-scroll-area" class="flex-1 overflow-y-auto p-md sm:p-lg flex flex-col gap-lg">
+
+              <!-- STATE A: Welcome State -->
+              <div id="welcome-state" class="hidden flex-col gap-lg my-auto py-md">
+                <div class="text-center max-w-xl mx-auto flex flex-col gap-sm">
+                  <span class="mx-auto inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent text-on-accent">
+                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-dark-navy text-balance" data-design-text-token="headline-sm">Your Commerce, With More Intelligence.</h2>
+                  <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Ask MATJARIX to inspect live store metrics, surface low-stock risks, draft product listings, or prepare campaign ideas for your approval.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                  <button type="button" data-prompt="Summarize Northside Flagship revenue, order volume, and conversion rate for the last 30 days." class="prompt-card text-left p-md rounded-md border border-border bg-background hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-xs cursor-pointer">
+                    <div class="flex items-center gap-xs text-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Store Performance</span>
+                    </div>
+                    <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">30-Day Store Health</p>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Revenue, AOV, and conversion trends compared to last month.</p>
+                  </button>
+
+                  <button type="button" data-prompt="Which categories and top-selling SKUs drove the highest margin growth this month?" class="prompt-card text-left p-md rounded-md border border-border bg-background hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-xs cursor-pointer">
+                    <div class="flex items-center gap-xs text-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Sales Analysis</span>
+                    </div>
+                    <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Top Margin Drivers</p>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Break down net sales and repeat purchase lift by category.</p>
+                  </button>
+
+                  <button type="button" data-prompt="Identify low-stock SKUs at risk of stockout within 7 days and recommend reorder quantities." class="prompt-card text-left p-md rounded-md border border-border bg-background hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-xs cursor-pointer">
+                    <div class="flex items-center gap-xs text-warning">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory</span>
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Inventory Insights</span>
+                    </div>
+                    <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Low-Stock Risk Audit</p>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Spot fast-moving items running low before fulfillment slows.</p>
+                  </button>
+
+                  <button type="button" data-open-content-gen="true" class="text-left p-md rounded-md border border-border bg-background hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-xs cursor-pointer">
+                    <div class="flex items-center gap-xs text-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Product Content</span>
+                    </div>
+                    <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Generate Product Copy</p>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Create SEO titles, descriptions, and bullet points for drafts.</p>
+                  </button>
+
+                  <button type="button" data-prompt="Show pending or delayed orders from the past 48 hours that need fulfillment attention." class="prompt-card text-left p-md rounded-md border border-border bg-background hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-xs cursor-pointer">
+                    <div class="flex items-center gap-xs text-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Order Insights</span>
+                    </div>
+                    <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Pending Order Triage</p>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Review unshipped orders and carrier SLA exceptions.</p>
+                  </button>
+
+                  <button type="button" data-prompt="Suggest a targeted weekend flash promotion for repeat customers without hurting gross margin." class="prompt-card text-left p-md rounded-md border border-border bg-background hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-xs cursor-pointer">
+                    <div class="flex items-center gap-xs text-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+                      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Marketing Ideas</span>
+                    </div>
+                    <p class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">VIP Retention Offer</p>
+                    <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Draft coupon rules and audience targeting for approval.</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STATE B: Active Conversation View -->
+              <div id="active-chat-state" class="flex flex-col gap-lg">
+
+                <!-- User Message -->
+                <div class="flex justify-end">
+                  <div class="max-w-xl rounded-md bg-dark-navy text-on-dark-navy px-md py-sm flex flex-col gap-xs">
+                    <p class="font-body text-body-sm" data-design-text-token="body-sm">Analyze Northside Flagship performance over the last 30 days and highlight any SKUs at risk of stockout this week.</p>
+                    <span class="font-label text-label-sm text-muted-text self-end tabular-nums" data-design-text-token="label-sm">10:18 AM</span>
+                  </div>
+                </div>
+
+                <!-- Structured AI Response -->
+                <article class="rounded-md border border-border bg-background p-md flex flex-col gap-md">
+                  <div class="flex flex-wrap items-center justify-between gap-sm">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>
+                        <span>MATJARIX AI</span>
+                      </span>
+                      <span class="px-sm py-xs rounded-full bg-surface border border-border text-slate-warm font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Orders + Inventory</span>
+                    </div>
+                    <span class="font-label text-label-sm text-slate-warm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">Nov 8 – Dec 8, 2026</span>
+                  </div>
+
+                  <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+                    <strong>Northside Flagship</strong> generated <strong>$84,210</strong> in net sales across <strong>711 orders</strong> over the last 30 days (+14.2% vs. prior period). While fulfillment speed improved, <strong>4 high-velocity SKUs</strong> have fewer than 6 days of cover remaining.
+                  </p>
+
+                  <!-- Inline Metrics -->
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+                    <div class="rounded border border-border bg-surface p-sm flex flex-col gap-xs">
+                      <span class="font-label text-label-sm text-slate-warm whitespace-nowrap" data-design-text-token="label-sm">Net Revenue (30d)</span>
+                      <div class="flex flex-wrap items-center justify-between gap-xs">
+                        <span class="font-headline text-title-md text-dark-navy tabular-nums whitespace-nowrap" data-design-text-token="title-md">$84,210</span>
+                        <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+14.2%</span>
+                      </div>
+                    </div>
+                    <div class="rounded border border-border bg-surface p-sm flex flex-col gap-xs">
+                      <span class="font-label text-label-sm text-slate-warm whitespace-nowrap" data-design-text-token="label-sm">Avg Order Value</span>
+                      <div class="flex flex-wrap items-center justify-between gap-xs">
+                        <span class="font-headline text-title-md text-dark-navy tabular-nums whitespace-nowrap" data-design-text-token="title-md">$118.40</span>
+                        <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+3.8%</span>
+                      </div>
+                    </div>
+                    <div class="rounded border border-border bg-surface p-sm flex flex-col gap-xs">
+                      <span class="font-label text-label-sm text-slate-warm whitespace-nowrap" data-design-text-token="label-sm">At-Risk SKUs (&lt;7d)</span>
+                      <div class="flex flex-wrap items-center justify-between gap-xs">
+                        <span class="font-headline text-title-md text-warning tabular-nums whitespace-nowrap" data-design-text-token="title-md">4 SKUs</span>
+                        <span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Action Needed</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Structured Data Table -->
+                  <div class="overflow-x-auto rounded border border-border bg-surface">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="border-b border-border bg-background">
+                          <th class="px-sm py-xs font-label text-label-sm text-slate-warm uppercase whitespace-nowrap" data-design-text-token="label-sm">SKU / Product</th>
+                          <th class="px-sm py-xs font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap" data-design-text-token="label-sm">On Hand</th>
+                          <th class="px-sm py-xs font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap" data-design-text-token="label-sm">Daily Rate</th>
+                          <th class="px-sm py-xs font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap" data-design-text-token="label-sm">Days Left</th>
+                          <th class="px-sm py-xs font-label text-label-sm text-slate-warm uppercase text-right whitespace-nowrap" data-design-text-token="label-sm">Reorder</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-border font-body text-body-sm">
+                        <tr>
+                          <td class="px-sm py-xs whitespace-nowrap">
+                            <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">AeroSound Pro Earbuds</p>
+                            <p class="font-mono text-mono-sm text-slate-warm" data-design-text-token="mono-sm">SKU-NF-1042</p>
+                          </td>
+                          <td class="px-sm py-xs text-right tabular-nums whitespace-nowrap">14</td>
+                          <td class="px-sm py-xs text-right tabular-nums whitespace-nowrap">4.5/day</td>
+                          <td class="px-sm py-xs text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm tabular-nums">3.1d</span></td>
+                          <td class="px-sm py-xs text-right font-label text-label-md tabular-nums whitespace-nowrap">90 units</td>
+                        </tr>
+                        <tr>
+                          <td class="px-sm py-xs whitespace-nowrap">
+                            <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Linen Travel Overshirt</p>
+                            <p class="font-mono text-mono-sm text-slate-warm" data-design-text-token="mono-sm">SKU-NF-2218</p>
+                          </td>
+                          <td class="px-sm py-xs text-right tabular-nums whitespace-nowrap">22</td>
+                          <td class="px-sm py-xs text-right tabular-nums whitespace-nowrap">5.0/day</td>
+                          <td class="px-sm py-xs text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">4.4d</span></td>
+                          <td class="px-sm py-xs text-right font-label text-label-md tabular-nums whitespace-nowrap">75 units</td>
+                        </tr>
+                        <tr>
+                          <td class="px-sm py-xs whitespace-nowrap">
+                            <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ceramic Pour-Over Set</p>
+                            <p class="font-mono text-mono-sm text-slate-warm" data-design-text-token="mono-sm">SKU-NF-3089</p>
+                          </td>
+                          <td class="px-sm py-xs text-right tabular-nums whitespace-nowrap">18</td>
+                          <td class="px-sm py-xs text-right tabular-nums whitespace-nowrap">3.2/day</td>
+                          <td class="px-sm py-xs text-right whitespace-nowrap"><span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">5.6d</span></td>
+                          <td class="px-sm py-xs text-right font-label text-label-md tabular-nums whitespace-nowrap">60 units</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Proposed Action Card (Requires Human Confirmation) -->
+                  <div class="rounded border border-border bg-accent-subtle p-sm flex flex-col gap-sm">
+                    <div class="flex items-start gap-sm min-w-0">
+                      <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">fact_check</span>
+                      <div class="min-w-0 flex-1">
+                        <p class="font-label text-label-md text-dark-navy text-balance" data-design-text-token="label-md">Proposed Action: Create Restock Draft PO</p>
+                        <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Prepares a draft purchase order for 225 units across 3 priority SKUs. Nothing is submitted until you confirm.</p>
+                      </div>
+                    </div>
+                    <div class="flex justify-end">
+                      <button type="button" data-confirm-action="restock-po" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer whitespace-nowrap">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="label-md">Review &amp; Confirm</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Message Actions -->
+                  <div class="flex flex-wrap items-center justify-between gap-sm pt-xs border-t border-border">
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <button type="button" class="copy-response-btn inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span>
+                        <span>Copy</span>
+                      </button>
+                      <button type="button" class="regenerate-btn inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">refresh</span>
+                        <span>Regenerate</span>
+                      </button>
+                      <button type="button" class="save-insight-btn inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">bookmark_add</span>
+                        <span>Save Insight</span>
+                      </button>
+                      <a href="../ui-009/MATJARIXInventory.html" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-surface text-primary hover:bg-surface-subtle font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+                        <span>Open Inventory</span>
+                      </a>
+                    </div>
+                    <div class="flex items-center gap-xs">
+                      <button type="button" aria-label="Helpful response" class="feedback-btn inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-slate-warm hover:text-primary hover:bg-surface-subtle cursor-pointer">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">thumb_up</span>
+                      </button>
+                      <button type="button" aria-label="Not helpful response" class="feedback-btn inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-slate-warm hover:text-error hover:bg-surface-subtle cursor-pointer">
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">thumb_down</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Dynamic Appended Messages Container -->
+                <div id="dynamic-messages" class="flex flex-col gap-md"></div>
+              </div>
+
+              <!-- STATE C: Thinking / Loading State -->
+              <div id="thinking-state" class="hidden flex-col gap-md">
+                <div class="flex justify-end">
+                  <div class="max-w-xl rounded-md bg-dark-navy text-on-dark-navy px-md py-sm">
+                    <p class="font-body text-body-sm" data-design-text-token="body-sm">Compare repeat customer conversion between Northside Flagship and GCC Online Store for November.</p>
+                  </div>
+                </div>
+                <div class="rounded-md border border-border bg-background p-md flex flex-col gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent">
+                      <span class="material-symbols-outlined text-title-md animate-spin" aria-hidden="true">progress_activity</span>
+                    </span>
+                    <p class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Analyzing authorized Orders &amp; Customers data...</p>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <div class="h-3 w-3/4 rounded bg-surface-subtle"></div>
+                    <div class="h-3 w-1/2 rounded bg-surface-subtle"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STATE D: AI Service Error State -->
+              <div id="error-state" class="hidden flex-col gap-md my-auto py-md">
+                <div class="rounded-md border border-error bg-error-container p-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+                  <div class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">cloud_off</span>
+                    <div class="flex flex-col gap-xs">
+                      <h3 class="font-headline text-title-md text-on-error-container" data-design-text-token="title-md">AI Assistant Temporarily Unavailable</h3>
+                      <p class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">We could not reach the analytics inference service for Northside Flagship. Your conversation history is safely saved.</p>
+                    </div>
+                  </div>
+                  <button id="retry-service-btn" type="button" class="shrink-0 inline-flex items-center gap-xs px-md py-sm rounded bg-error text-on-error hover:bg-dark-navy font-label text-label-md cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                    <span data-design-text-token="label-md">Retry Request</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STATE E: Permission Restricted State -->
+              <div id="restricted-state" class="hidden flex-col gap-md my-auto py-md">
+                <div class="rounded-md border border-warning bg-warning-container p-md flex flex-col gap-sm">
+                  <div class="flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">lock</span>
+                    <div class="flex flex-col gap-xs">
+                      <h3 class="font-headline text-title-md text-on-warning-container" data-design-text-token="title-md">Permission Restricted for Financial Payouts</h3>
+                      <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">Your current role can query Orders, Inventory, and Products, but Payment Settlement records require Finance Admin access.</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <button type="button" id="request-access-btn" class="inline-flex items-center gap-xs px-md py-xs rounded bg-warning text-on-warning font-label text-label-md cursor-pointer">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+                      <span>Request Access</span>
+                    </button>
+                    <button type="button" id="return-chat-btn" class="inline-flex items-center gap-xs px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">
+                      <span>Return to Active Chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Bottom Input Composer -->
+            <div class="border-t border-border p-md bg-background rounded-b-md flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Suggestions:</span>
+                <button type="button" data-quick-fill="Which products had the highest return rate this month?" class="quick-fill-chip px-sm py-xs rounded-full border border-border bg-surface hover:bg-surface-subtle font-label text-label-sm text-on-surface cursor-pointer">Highest return rate</button>
+                <button type="button" data-quick-fill="Draft a 15% VIP weekend campaign for Northside Flagship." class="quick-fill-chip px-sm py-xs rounded-full border border-border bg-surface hover:bg-surface-subtle font-label text-label-sm text-on-surface cursor-pointer">VIP weekend promo</button>
+                <button type="button" data-quick-fill="List unfulfilled orders older than 24 hours." class="quick-fill-chip px-sm py-xs rounded-full border border-border bg-surface hover:bg-surface-subtle font-label text-label-sm text-on-surface cursor-pointer">Delayed orders</button>
+              </div>
+
+              <div class="rounded-md border border-border bg-surface p-sm flex flex-col gap-sm">
+                <textarea id="chat-composer-input" rows="2" aria-label="Ask MATJARIX AI Assistant" placeholder="Ask MATJARIX about sales, inventory, orders, or product copy..." class="w-full border-0 bg-transparent p-xs text-on-surface placeholder:text-slate-warm font-body text-body-sm resize-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-sm pt-xs border-t border-border">
+                  <div class="flex items-center gap-xs">
+                    <button id="attach-context-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">attach_file</span>
+                      <span>Attach Store Data</span>
+                    </button>
+                    <button id="clear-composer-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-background text-slate-warm hover:text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">backspace</span>
+                      <span>Clear</span>
+                    </button>
+                  </div>
+                  <button id="send-message-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <span data-design-text-token="label-md">Send</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 3. Right Panel: Commerce Context & Tools (~25%, collapsible on desktop, drawer on <lg) -->
+          <aside id="context-panel" aria-label="Commerce Context and Tools" class="fixed inset-y-0 right-0 z-50 w-80 bg-surface border-l border-border p-md flex flex-col gap-md transform translate-x-full lg:translate-x-0 lg:static lg:w-auto lg:rounded-md lg:border lg:z-auto transition-transform duration-surface-enter overflow-y-auto">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Commerce Context</h2>
+              <button id="close-context-drawer-btn" type="button" aria-label="Close commerce context panel" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <!-- Active Store Card -->
+            <div class="rounded border border-border bg-background p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Active Store</span>
+                <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+              </div>
+              <p id="context-store-name" class="font-headline text-title-md text-dark-navy" data-design-text-token="title-md">Northside Flagship</p>
+              <p class="font-body text-body-sm text-slate-warm tabular-nums text-balance" data-design-text-token="body-sm">USD · 1,420 active SKUs · 711 orders (30d)</p>
+            </div>
+
+            <!-- Available Data Sources -->
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Available Data Sources</h3>
+              <ul class="divide-y divide-border rounded border border-border bg-surface">
+                <li class="px-sm py-xs flex items-center justify-between gap-xs">
+                  <span class="font-body text-body-sm text-on-surface">Orders</span>
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Connected</span>
+                </li>
+                <li class="px-sm py-xs flex items-center justify-between gap-xs">
+                  <span class="font-body text-body-sm text-on-surface">Inventory</span>
+                  <span class="px-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Connected</span>
+                </li>
+                <li class="px-sm py-xs flex items-center justify-between gap-xs">
+                  <span class="font-body text-body-sm text-on-surface">Products</span>
+                  <span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm whitespace-nowrap">Available</span>
+                </li>
+                <li class="px-sm py-xs flex items-center justify-between gap-xs">
+                  <span class="font-body text-body-sm text-on-surface">Marketing</span>
+                  <span class="px-xs py-0.5 rounded bg-accent text-on-accent font-label text-label-sm whitespace-nowrap">Available</span>
+                </li>
+                <li class="px-sm py-xs flex items-center justify-between gap-xs">
+                  <span class="font-body text-body-sm text-on-surface">EU Carrier</span>
+                  <span class="px-xs py-0.5 rounded bg-surface-subtle text-slate-warm font-label text-label-sm whitespace-nowrap">Unavailable</span>
+                </li>
+                <li class="px-sm py-xs flex items-center justify-between gap-xs">
+                  <span class="font-body text-body-sm text-on-surface">Payouts</span>
+                  <span class="px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Access Restricted</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Quick Actions (6 Actions) -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h3 class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Quick Actions</h3>
+                <button type="button" data-open-content-gen="true" class="font-label text-label-sm text-primary hover:underline cursor-pointer">Content Tool</button>
+              </div>
+              <div class="grid grid-cols-1 gap-xs">
+                <button type="button" data-quick-action="Analyze Weekly Sales" class="quick-action-btn text-left px-sm py-xs rounded border border-border bg-background hover:bg-surface-subtle flex items-center justify-between gap-xs cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Analyze Weekly Sales</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-quick-action="Find Low-Stock Risks" class="quick-action-btn text-left px-sm py-xs rounded border border-border bg-background hover:bg-surface-subtle flex items-center justify-between gap-xs cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Find Low-Stock Risks</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-open-content-gen="true" class="text-left px-sm py-xs rounded border border-border bg-background hover:bg-surface-subtle flex items-center justify-between gap-xs cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Draft Product Description</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">edit_note</span>
+                </button>
+                <button type="button" data-quick-action="Check Pending Orders" class="quick-action-btn text-left px-sm py-xs rounded border border-border bg-background hover:bg-surface-subtle flex items-center justify-between gap-xs cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Check Pending Orders</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-quick-action="Suggest Promo Campaign" class="quick-action-btn text-left px-sm py-xs rounded border border-border bg-background hover:bg-surface-subtle flex items-center justify-between gap-xs cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Suggest Promo Campaign</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-quick-action="Summarize Store KPIs" class="quick-action-btn text-left px-sm py-xs rounded border border-border bg-background hover:bg-surface-subtle flex items-center justify-between gap-xs cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Summarize Store KPIs</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Recent Insights -->
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Recent Insights</h3>
+              <ul id="recent-insights-list" class="flex flex-col gap-xs">
+                <li class="rounded border border-border bg-background p-sm">
+                  <p class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Earbuds Stockout Alert</p>
+                  <p class="font-body text-body-sm text-slate-warm text-balance" data-design-text-token="body-sm">3.1 days cover left at current run rate.</p>
+                </li>
+                <li class="rounded border border-border bg-background p-sm">
+                  <p class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">VIP Repeat Lift (+19%)</p>
+                  <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Bundle orders lifted AOV to $118.40.</p>
+                </li>
+              </ul>
+            </div>
+
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Action Confirmation Dialog -->
+  <div id="action-confirm-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+          </span>
+          <div>
+            <h2 id="confirm-modal-title" class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Confirm Draft Purchase Order</h2>
+            <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Review details before creating this draft in Inventory.</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="action-confirm-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-slate-warm hover:bg-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="rounded border border-border bg-background p-md flex flex-col gap-xs font-body text-body-sm">
+        <div class="flex justify-between"><span class="text-slate-warm">Target Store</span><span class="font-label text-on-surface">Northside Flagship</span></div>
+        <div class="flex justify-between"><span class="text-slate-warm">Included SKUs</span><span class="font-label text-on-surface tabular-nums">3 SKUs (225 units)</span></div>
+        <div class="flex justify-between"><span class="text-slate-warm">Draft Status</span><span class="font-label text-primary">Pending Manager Approval</span></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button type="button" data-close-modal="action-confirm-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-draft-action-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Confirm &amp; Create Draft</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Content Generator Modal -->
+  <div id="content-gen-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="content-gen-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-2xl w-full p-lg flex flex-col gap-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-sm">
+        <div>
+          <h2 id="content-gen-title" class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">Product Content Generator</h2>
+          <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Generate, edit, and save AI-drafted product copy to your catalog.</p>
+        </div>
+        <button type="button" data-close-modal="content-gen-modal" aria-label="Close product content generator" class="inline-flex items-center justify-center w-8 h-8 rounded text-slate-warm hover:bg-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="gen-product-name" class="font-label text-label-md text-on-surface">Product Name</label>
+          <input id="gen-product-name" type="text" value="AeroSound Pro Wireless Earbuds" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="gen-tone" class="font-label text-label-md text-on-surface">Brand Tone</label>
+          <select id="gen-tone" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="clean" selected>Clean &amp; Technical</option>
+            <option value="warm">Warm Lifestyle</option>
+            <option value="concise">Concise Marketplace</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="gen-seo-title" class="font-label text-label-md text-on-surface">Generated SEO Title (Editable)</label>
+        <input id="gen-seo-title" type="text" value="AeroSound Pro Wireless Earbuds — Active Noise Cancelling, 36h Battery" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="gen-description" class="font-label text-label-md text-on-surface">Generated Description (Editable)</label>
+        <textarea id="gen-description" rows="4" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Engineered for focused listening on the move, AeroSound Pro pairs adaptive noise cancellation with custom 11mm drivers and 36 hours of total battery life. Sweat-resistant IPX5 sealing and multipoint Bluetooth 5.3 keep calls crisp from desk to commute.</textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-sm pt-xs border-t border-border">
+        <button id="regenerate-copy-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span>Regenerate Copy</span>
+        </button>
+        <div class="flex items-center gap-sm">
+          <button type="button" data-close-modal="content-gen-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Close</button>
+          <button id="save-product-draft-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save to Product Draft</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Settings Modal -->
+  <div id="ai-settings-modal" class="hidden fixed inset-0 z-50 bg-dark-navy/60 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start justify-between gap-sm">
+        <div>
+          <h2 id="ai-settings-title" class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">AI Assistant Settings</h2>
+          <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Configure response style, language, and authorized store context.</p>
+        </div>
+        <button type="button" data-close-modal="ai-settings-modal" aria-label="Close AI settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-slate-warm hover:bg-surface-subtle cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="setting-language" class="font-label text-label-md text-on-surface">Response Language</label>
+          <select id="setting-language" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="English" selected>English</option>
+            <option value="Arabic">Arabic</option>
+            <option value="French">French</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="setting-style" class="font-label text-label-md text-on-surface">Response Style</label>
+          <select id="setting-style" class="px-sm py-xs rounded border border-border bg-background text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="executive" selected>Executive Concise (Metrics + Tables)</option>
+            <option value="detailed">Detailed Analytical</option>
+            <option value="operational">Operational Step-by-Step</option>
+          </select>
+        </div>
+        <label class="flex items-center justify-between gap-sm p-sm rounded border border-border bg-background cursor-pointer">
+          <span class="font-body text-body-sm text-on-surface">Require explicit confirmation before creating drafts</span>
+          <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button type="button" data-close-modal="ai-settings-modal" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="save-ai-settings-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg border border-dark-navy-muted flex items-center gap-sm">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      const conversations = [
+        { id: 'c1', title: 'Q4 Revenue & Low-Stock Risk', preview: 'Northside Flagship · 4 SKUs below 7d cover', updated: '10:18 AM' },
+        { id: 'c2', title: 'Holiday Bundle Campaign Copy', preview: 'Drafted 15% VIP weekend promotion rules', updated: 'Yesterday' },
+        { id: 'c3', title: 'VIP Repeat Purchase Lift', preview: 'Repeat buyer AOV rose +19% in November', updated: 'Dec 6' },
+        { id: 'c4', title: 'EU Direct Shipping Exceptions', preview: '3 delayed parcels flagged with DHL Express', updated: 'Dec 5' },
+        { id: 'c5', title: 'AeroSound Pro SEO Listing', preview: 'Generated title, bullets & meta tags', updated: 'Dec 3' }
+      ];
+      let activeConvId = 'c1';
+
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+
+      const historyPanel = document.getElementById('history-panel');
+      const historyOverlay = document.getElementById('history-drawer-overlay');
+      const mobileHistoryBtn = document.getElementById('mobile-history-btn');
+      const closeHistoryBtn = document.getElementById('close-history-drawer-btn');
+
+      const contextPanel = document.getElementById('context-panel');
+      const mobileContextBtn = document.getElementById('mobile-context-btn');
+      const closeContextBtn = document.getElementById('close-context-drawer-btn');
+      const toggleContextBtn = document.getElementById('toggle-context-panel-btn');
+      const toggleContextLabel = document.getElementById('toggle-context-label');
+      const workspaceGrid = document.getElementById('workspace-grid');
+
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      const convListEl = document.getElementById('conversation-list');
+      const historyEmptyEl = document.getElementById('history-empty-state');
+      const historySearchInput = document.getElementById('history-search-input');
+
+      const stateTabs = document.querySelectorAll('.state-tab');
+      const welcomeState = document.getElementById('welcome-state');
+      const activeChatState = document.getElementById('active-chat-state');
+      const thinkingState = document.getElementById('thinking-state');
+      const errorState = document.getElementById('error-state');
+      const restrictedState = document.getElementById('restricted-state');
+
+      const composerInput = document.getElementById('chat-composer-input');
+      const dynamicMessages = document.getElementById('dynamic-messages');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 3200);
+      }
+
+      // Sidebar mobile drawer
+      function openNavDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      }
+      function closeNavDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      mobileMenuBtn.addEventListener('click', openNavDrawer);
+      mobileCloseBtn.addEventListener('click', closeNavDrawer);
+      mobileOverlay.addEventListener('click', closeNavDrawer);
+
+      collapseBtn.addEventListener('click', () => {
+        const isCollapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+
+      // Mobile History & Context drawers
+      function closeSideDrawers() {
+        historyPanel.classList.add('-translate-x-full');
+        contextPanel.classList.add('translate-x-full');
+        historyOverlay.classList.add('hidden');
+      }
+      mobileHistoryBtn.addEventListener('click', () => {
+        historyPanel.classList.remove('-translate-x-full');
+        historyOverlay.classList.remove('hidden');
+      });
+      mobileContextBtn.addEventListener('click', () => {
+        contextPanel.classList.remove('translate-x-full');
+        historyOverlay.classList.remove('hidden');
+      });
+      closeHistoryBtn.addEventListener('click', closeSideDrawers);
+      closeContextBtn.addEventListener('click', closeSideDrawers);
+      historyOverlay.addEventListener('click', closeSideDrawers);
+
+      // Desktop context panel collapse
+      let contextVisible = true;
+      toggleContextBtn.addEventListener('click', () => {
+        contextVisible = !contextVisible;
+        contextPanel.classList.toggle('lg:hidden', !contextVisible);
+        workspaceGrid.classList.toggle('lg:grid-cols-[260px_minmax(0,1fr)_300px]', contextVisible);
+        workspaceGrid.classList.toggle('lg:grid-cols-[260px_minmax(0,1fr)]', !contextVisible);
+        toggleContextLabel.textContent = contextVisible ? 'Hide Context' : 'Show Context';
+      });
+
+      // Profile menu
+      profileBtn.addEventListener('click', () => profileMenu.classList.toggle('hidden'));
+      document.addEventListener('click', (e) => {
+        if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+          profileMenu.classList.add('hidden');
+        }
+      });
+
+      // Store selector sync
+      const topStoreSelect = document.getElementById('top-store-select');
+      const activeStoreBadgeText = document.getElementById('active-store-badge-text');
+      const contextStoreName = document.getElementById('context-store-name');
+      topStoreSelect.addEventListener('change', () => {
+        const val = topStoreSelect.value;
+        activeStoreBadgeText.textContent = 'Store: ' + val;
+        contextStoreName.textContent = val;
+        showToast('Switched AI store context to ' + val);
+      });
+
+      // Render Conversations
+      function renderConversations(forceEmpty = false) {
+        const q = (historySearchInput.value || '').trim().toLowerCase();
+        const filtered = forceEmpty ? [] : conversations.filter(c =>
+          c.title.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q)
+        );
+        convListEl.innerHTML = '';
+        if (filtered.length === 0) {
+          convListEl.classList.add('hidden');
+          historyEmptyEl.classList.remove('hidden');
+          historyEmptyEl.classList.add('flex');
+          return;
+        }
+        convListEl.classList.remove('hidden');
+        historyEmptyEl.classList.add('hidden');
+        historyEmptyEl.classList.remove('flex');
+
+        filtered.forEach(c => {
+          const isActive = c.id === activeConvId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-sm rounded border transition-colors cursor-pointer flex flex-col gap-xs ' +
+            (isActive ? 'border-primary bg-accent-subtle' : 'border-border bg-background hover:bg-surface-subtle');
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md text-dark-navy truncate">${c.title}</span>
+              <span class="font-label text-label-sm text-slate-warm shrink-0">${c.updated}</span>
+            </div>
+            <p class="font-body text-body-sm text-slate-warm truncate">${c.preview}</p>
+          `;
+          btn.addEventListener('click', () => {
+            activeConvId = c.id;
+            document.getElementById('chat-thread-title').textContent = c.title;
+            setViewState('active');
+            renderConversations();
+            closeSideDrawers();
+          });
+          convListEl.appendChild(btn);
+        });
+      }
+
+      historySearchInput.addEventListener('input', () => renderConversations(false));
+
+      // State Switcher
+      function setViewState(state) {
+        stateTabs.forEach(tab => {
+          const active = tab.dataset.stateBtn === state;
+          tab.setAttribute('aria-selected', String(active));
+          tab.className = 'state-tab px-sm py-xs rounded font-label text-label-sm cursor-pointer ' +
+            (active ? 'bg-primary text-on-primary' : 'bg-background text-on-surface hover:bg-surface-subtle');
+        });
+
+        [welcomeState, activeChatState, thinkingState, errorState, restrictedState].forEach(el => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+
+        if (state === 'welcome') {
+          welcomeState.classList.remove('hidden');
+          welcomeState.classList.add('flex');
+          renderConversations(false);
+        } else if (state === 'thinking') {
+          thinkingState.classList.remove('hidden');
+          thinkingState.classList.add('flex');
+          renderConversations(false);
+        } else if (state === 'error') {
+          errorState.classList.remove('hidden');
+          errorState.classList.add('flex');
+          renderConversations(false);
+        } else if (state === 'restricted') {
+          restrictedState.classList.remove('hidden');
+          restrictedState.classList.add('flex');
+          renderConversations(false);
+        } else if (state === 'empty-history') {
+          welcomeState.classList.remove('hidden');
+          welcomeState.classList.add('flex');
+          renderConversations(true);
+        } else {
+          activeChatState.classList.remove('hidden');
+          activeChatState.classList.add('flex');
+          renderConversations(false);
+        }
+      }
+
+      stateTabs.forEach(tab => {
+        tab.addEventListener('click', () => setViewState(tab.dataset.stateBtn));
+      });
+
+      // New Conversation triggers
+      function startNewConversation() {
+        document.getElementById('chat-thread-title').textContent = 'New Conversation';
+        setViewState('welcome');
+        composerInput.focus();
+      }
+      document.getElementById('new-conversation-header-btn').addEventListener('click', startNewConversation);
+      document.getElementById('new-conversation-sidebar-btn').addEventListener('click', () => {
+        startNewConversation();
+        closeSideDrawers();
+      });
+
+      // Send message / Prompt cards
+      function submitPrompt(text) {
+        const trimmed = (text || '').trim();
+        if (!trimmed) return;
+        setViewState('active');
+
+        const userBubble = document.createElement('div');
+        userBubble.className = 'flex justify-end';
+        userBubble.innerHTML = `<div class="max-w-xl rounded-md bg-dark-navy text-on-dark-navy px-md py-sm flex flex-col gap-xs"><p class="font-body text-body-sm">${trimmed}</p><span class="font-label text-label-sm text-muted-text self-end">Just now</span></div>`;
+        dynamicMessages.appendChild(userBubble);
+
+        const aiBubble = document.createElement('article');
+        aiBubble.className = 'rounded-md border border-border bg-background p-md flex flex-col gap-sm';
+        aiBubble.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm">MATJARIX AI</span>
+            <span class="font-label text-label-sm text-slate-warm">Source: ${topStoreSelect.value} · Live</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface">I analyzed <strong>${topStoreSelect.value}</strong> for your request. Key operational records are ready, and any catalog or campaign changes will require your confirmation before saving.</p>
+        `;
+        dynamicMessages.appendChild(aiBubble);
+        composerInput.value = '';
+        showToast('Response generated from store context');
+      }
+
+      document.getElementById('send-message-btn').addEventListener('click', () => submitPrompt(composerInput.value));
+      document.getElementById('clear-composer-btn').addEventListener('click', () => {
+        composerInput.value = '';
+        composerInput.focus();
+      });
+      document.querySelectorAll('.prompt-card').forEach(card => {
+        card.addEventListener('click', () => submitPrompt(card.dataset.prompt));
+      });
+      document.querySelectorAll('.quick-fill-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          composerInput.value = chip.dataset.quickFill;
+          composerInput.focus();
+        });
+      });
+      document.querySelectorAll('.quick-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          submitPrompt(btn.dataset.quickAction + ' for ' + topStoreSelect.value);
+          closeSideDrawers();
+        });
+      });
+
+      // Modals
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('[data-open-content-gen="true"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeSideDrawers();
+          openModal('content-gen-modal');
+        });
+      });
+      document.getElementById('ai-settings-btn').addEventListener('click', () => openModal('ai-settings-modal'));
+      document.querySelectorAll('[data-confirm-action]').forEach(btn => {
+        btn.addEventListener('click', () => openModal('action-confirm-modal'));
+      });
+
+      document.getElementById('confirm-draft-action-btn').addEventListener('click', () => {
+        closeModal('action-confirm-modal');
+        showToast('Draft purchase order created in Inventory');
+      });
+      document.getElementById('save-product-draft-btn').addEventListener('click', () => {
+        closeModal('content-gen-modal');
+        showToast('Product copy saved as draft in Products');
+      });
+      document.getElementById('save-ai-settings-btn').addEventListener('click', () => {
+        closeModal('ai-settings-modal');
+        showToast('AI Assistant preferences updated');
+      });
+      document.getElementById('retry-service-btn').addEventListener('click', () => {
+        setViewState('active');
+        showToast('Reconnected to MATJARIX AI service');
+      });
+      document.getElementById('return-chat-btn').addEventListener('click', () => setViewState('active'));
+      document.getElementById('request-access-btn').addEventListener('click', () => showToast('Access request sent to Workspace Owner'));
+      document.getElementById('attach-context-btn').addEventListener('click', () => showToast('Attached Northside Flagship 30-day metrics'));
+
+      document.querySelectorAll('.copy-response-btn').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Response copied to clipboard'));
+      });
+      document.querySelectorAll('.save-insight-btn').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Saved to Recent Insights'));
+      });
+
+      renderConversations(false);
+    })();
+  </script>
+
+
+</body></html>
