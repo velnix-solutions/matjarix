@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Panel: Brand & Security Presentation (~45% on Desktop) -->
+    <aside class="hidden lg:flex lg:col-span-5 bg-dark-navy text-on-dark-navy p-2xl flex-col justify-between lg:sticky lg:top-0 lg:min-h-[1024px] relative overflow-hidden" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <!-- Subtle Decorative Brand Shapes -->
+      <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-dark-navy-muted opacity-50 -translate-y-1/3 translate-x-1/3 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-dark-navy-muted opacity-40 translate-y-1/3 -translate-x-1/3 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Top Brand Identity -->
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-on-dark-navy tracking-tight" data-design-text-token="title-lg">MATJARIX</span>
+        </a>
+        <span class="px-sm py-xs rounded-full bg-dark-navy-muted border border-secondary-text font-label text-label-sm text-accent" data-design-text-token="label-sm">
+          Account Recovery
+        </span>
+      </div>
+
+      <!-- Center Headline + Minimal Security Visual -->
+      <div class="relative z-10 my-lg flex flex-col gap-xl">
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-md text-on-dark-navy text-balance" data-design-text-token="headline-md">
+            Your Business Workspace Is Always Within Reach.
+          </h1>
+          <p class="font-body text-body-md text-muted-text text-pretty" data-design-text-token="body-md">
+            Securely recover access to your MATJARIX account and get back to managing your commerce operations.
+          </p>
+        </div>
+
+        <!-- Minimal Security & Authentication Visual -->
+        <div class="bg-dark-navy-muted border border-secondary-text rounded-lg p-lg shadow-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-secondary-text pb-sm">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+              </span>
+              <span class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">Encrypted Recovery Protocol</span>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="bg-dark-navy border border-secondary-text rounded-md p-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-accent shrink-0" aria-hidden="true">mark_email_read</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">Single-Use Recovery Token</div>
+                <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Time-bound 15-minute verification link</div>
+              </div>
+            </div>
+
+            <div class="bg-dark-navy border border-secondary-text rounded-md p-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-accent shrink-0" aria-hidden="true">verified_user</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">Zero Account Enumeration</div>
+                <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Protected responses keep workspace identities private</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="relative z-10 border-t border-dark-navy-muted pt-md flex items-center justify-between">
+        <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">
+          Powered by Velnix Solutions.
+        </p>
+        <span class="font-mono text-mono-sm text-muted-text" data-design-text-token="mono-sm">SOC 2 · TLS 1.3</span>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Password Recovery Form (~55% on Desktop) -->
+    <main class="lg:col-span-7 min-w-0 bg-surface flex flex-col justify-between p-lg sm:p-2xl">
+      <!-- Compact Mobile/Tablet Brand Header -->
+      <div class="lg:hidden flex items-center justify-between pb-lg border-b border-border">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#101C2C"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">MATJARIX</span>
+        </a>
+        <a href="../ui-001/MATJARIXLogin.html" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Sign In</a>
+      </div>
+
+      <!-- Centered Recovery Container -->
+      <div class="w-full max-w-md mx-auto my-auto py-xl flex flex-col gap-lg">
+
+        <!-- Network Error / Retry Banner -->
+        <div id="network-error-banner" role="alert" aria-live="assertive" class="hidden rounded-md p-md border border-error bg-error-container text-on-error-container flex items-start justify-between gap-sm">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">wifi_off</span>
+            <div class="flex flex-col gap-xs">
+              <p class="font-label text-label-md" data-design-text-token="label-md">Unable to send recovery email</p>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">A temporary connection issue occurred. Please check your connection and try again.</p>
+            </div>
+          </div>
+          <button id="retry-btn" type="button" class="px-sm py-xs rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle font-label text-label-sm shrink-0 cursor-pointer">
+            <span data-design-text-token="label-sm">Retry</span>
+          </button>
+        </div>
+
+        <!-- VIEW 1: Password Recovery Form -->
+        <section id="recovery-view" aria-labelledby="recovery-heading" class="flex flex-col gap-lg">
+          <!-- Shield / Lock Icon + Heading -->
+          <div class="flex flex-col gap-md">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock_reset</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h2 id="recovery-heading" class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">
+                Forgot Your Password?
+              </h2>
+              <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                Don&#39;t worry. Enter the email address associated with your MATJARIX account, and we&#39;ll guide you through resetting your password.
+              </p>
+            </div>
+          </div>
+
+          <form id="forgot-password-form" novalidate class="flex flex-col gap-lg">
+            <!-- Field 01: Registered Email -->
+            <div class="flex flex-col gap-xs">
+              <label for="recovery-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Email Address
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="recovery-email" name="email" type="email" autocomplete="email" required placeholder="Enter your registered email address" aria-describedby="recovery-email-error" class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+              </div>
+              <p id="recovery-email-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span id="recovery-email-error-text">Please enter a valid email address.</span>
+              </p>
+            </div>
+
+            <!-- Primary CTA: Send Reset Link -->
+            <button id="send-reset-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              <span id="send-reset-spinner" class="hidden material-symbols-outlined text-title-md animate-spin-slow" aria-hidden="true">progress_activity</span>
+              <span id="send-reset-label" class="font-label text-label-lg" data-design-text-token="label-lg">Send Reset Link</span>
+            </button>
+          </form>
+
+          <!-- Secondary Navigation -->
+          <div class="pt-sm border-t border-border text-center">
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+              Remember your password?
+              <a href="../ui-001/MATJARIXLogin.html" class="font-label text-label-lg text-primary hover:text-primary-hover ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" data-design-text-token="label-lg">
+                Sign In
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Password Recovery Success State -->
+        <section id="confirmation-view" aria-labelledby="confirmation-heading" class="hidden flex-col gap-lg">
+          <div class="flex flex-col gap-md">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-success-container text-success">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h2 id="confirmation-heading" class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">
+                Check Your Email
+              </h2>
+              <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                If an account exists with the email address provided, you&#39;ll receive instructions to securely reset your password.
+              </p>
+            </div>
+          </div>
+
+          <!-- Masked Email & Security Guidance Panel -->
+          <div class="bg-background border border-border rounded-md p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm border-b border-border pb-sm">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">RECOVERY SENT TO</span>
+              <span id="masked-email-display" class="font-mono text-mono-sm text-dark-navy" data-design-text-token="mono-sm">m***@company.com</span>
+            </div>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-secondary-text">
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">inbox</span>
+                <span data-design-text-token="body-sm">Check your inbox for a message from MATJARIX Security.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="body-sm">If it doesn&#39;t appear within a minute, check your spam or junk folder.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-sm">For your security, reset links expire in 15 minutes and are single-use.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Resend Toast -->
+          <div id="resend-toast" role="status" aria-live="polite" class="hidden rounded-md p-sm bg-accent text-on-accent font-body text-body-sm items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">mark_email_read</span>
+            <span data-design-text-token="body-sm">A new reset link has been dispatched if the email is registered.</span>
+          </div>
+
+          <!-- Secondary Actions -->
+          <div class="flex flex-col gap-sm">
+            <button id="resend-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span id="resend-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Resend Reset Link</span>
+            </button>
+
+            <a href="../ui-001/MATJARIXLogin.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to Sign In</span>
+            </a>
+          </div>
+
+          <div class="text-center pt-xs">
+            <button id="change-email-btn" type="button" class="font-label text-label-md text-secondary-text hover:text-on-surface underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+              <span data-design-text-token="label-md">Use a different email address</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Mobile Footer -->
+      <div class="lg:hidden border-t border-border pt-md text-center">
+        <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+          Powered by Velnix Solutions.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('forgot-password-form');
+      const emailInput = document.getElementById('recovery-email');
+      const emailError = document.getElementById('recovery-email-error');
+      const emailErrorText = document.getElementById('recovery-email-error-text');
+      const sendBtn = document.getElementById('send-reset-btn');
+      const sendSpinner = document.getElementById('send-reset-spinner');
+      const sendLabel = document.getElementById('send-reset-label');
+
+      const recoveryView = document.getElementById('recovery-view');
+      const confirmationView = document.getElementById('confirmation-view');
+      const maskedEmailDisplay = document.getElementById('masked-email-display');
+      const networkErrorBanner = document.getElementById('network-error-banner');
+      const retryBtn = document.getElementById('retry-btn');
+
+      const resendBtn = document.getElementById('resend-btn');
+      const resendBtnLabel = document.getElementById('resend-btn-label');
+      const resendToast = document.getElementById('resend-toast');
+      const changeEmailBtn = document.getElementById('change-email-btn');
+
+      let cooldownTimer = null;
+      let submittedEmail = '';
+
+      function validateEmail(value) {
+        const trimmed = value.trim();
+        if (!trimmed) {
+          return 'Email address is required.';
+        }
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!re.test(trimmed)) {
+          return 'Please enter a valid email address.';
+        }
+        return '';
+      }
+
+      function setFieldError(message) {
+        if (message) {
+          emailErrorText.textContent = message;
+          emailError.classList.remove('hidden');
+          emailError.classList.add('flex');
+          emailInput.classList.add('border-error');
+          emailInput.classList.remove('border-border');
+          emailInput.setAttribute('aria-invalid', 'true');
+        } else {
+          emailError.classList.add('hidden');
+          emailError.classList.remove('flex');
+          emailInput.classList.remove('border-error');
+          emailInput.classList.add('border-border');
+          emailInput.removeAttribute('aria-invalid');
+        }
+      }
+
+      function maskEmail(email) {
+        const parts = email.split('@');
+        if (parts.length !== 2) return email;
+        const local = parts[0];
+        const domain = parts[1];
+        const visible = local.length > 2 ? local.slice(0, 2) : local.slice(0, 1);
+        return visible + '***@' + domain;
+      }
+
+      function setLoading(isLoading) {
+        sendBtn.disabled = isLoading;
+        if (isLoading) {
+          sendSpinner.classList.remove('hidden');
+          sendLabel.textContent = 'Sending Reset Link...';
+        } else {
+          sendSpinner.classList.add('hidden');
+          sendLabel.textContent = 'Send Reset Link';
+        }
+      }
+
+      function startResendCooldown(seconds) {
+        if (cooldownTimer) clearInterval(cooldownTimer);
+        let remaining = seconds;
+        resendBtn.disabled = true;
+        resendBtnLabel.textContent = 'Resend available in ' + remaining + 's';
+
+        cooldownTimer = setInterval(function () {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            resendBtn.disabled = false;
+            resendBtnLabel.textContent = 'Resend Reset Link';
+          } else {
+            resendBtnLabel.textContent = 'Resend available in ' + remaining + 's';
+          }
+        }, 1000);
+      }
+
+      function submitRecoveryRequest() {
+        const errorMsg = validateEmail(emailInput.value);
+        setFieldError(errorMsg);
+        if (errorMsg) {
+          emailInput.focus();
+          return;
+        }
+
+        networkErrorBanner.classList.add('hidden');
+        submittedEmail = emailInput.value.trim();
+        setLoading(true);
+
+        setTimeout(function () {
+          setLoading(false);
+          if (submittedEmail.toLowerCase().startsWith('offline@')) {
+            networkErrorBanner.classList.remove('hidden');
+            return;
+          }
+
+          maskedEmailDisplay.textContent = maskEmail(submittedEmail);
+          recoveryView.classList.add('hidden');
+          confirmationView.classList.remove('hidden');
+          confirmationView.classList.add('flex');
+          startResendCooldown(30);
+        }, 700);
+      }
+
+      emailInput.addEventListener('input', function () {
+        if (!emailError.classList.contains('hidden')) {
+          setFieldError(validateEmail(emailInput.value));
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitRecoveryRequest();
+      });
+
+      retryBtn.addEventListener('click', function () {
+        submitRecoveryRequest();
+      });
+
+      resendBtn.addEventListener('click', function () {
+        if (resendBtn.disabled) return;
+        resendToast.classList.remove('hidden');
+        resendToast.classList.add('flex');
+        startResendCooldown(30);
+      });
+
+      changeEmailBtn.addEventListener('click', function () {
+        if (cooldownTimer) {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+        }
+        resendBtn.disabled = false;
+        resendBtnLabel.textContent = 'Resend Reset Link';
+        resendToast.classList.add('hidden');
+        resendToast.classList.remove('flex');
+        confirmationView.classList.add('hidden');
+        confirmationView.classList.remove('flex');
+        recoveryView.classList.remove('hidden');
+        emailInput.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>
