@@ -1,0 +1,1914 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <!-- Active: Customers -->
+        <a href="MATJARIXCustomers.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="#payments" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search products, orders, customers" placeholder="Search products, orders, customers..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">Customers</h1>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Manage customer profiles, understand purchasing activity, and build stronger customer relationships.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="import-customers-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-md">Import Customers</span>
+            </button>
+            <button id="export-customers-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Customers</span>
+            </button>
+            <button id="add-customer-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-md">Add Customer</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Customer Summary Cards (4 KPIs) -->
+        <section aria-label="Customer Summary Metrics" class="flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Customer Overview · Illustrative Preview</span>
+            <div class="flex items-center gap-xs" role="group" aria-label="Preview view state">
+              <span class="font-label text-label-sm text-slate-warm hidden sm:inline" data-design-text-token="label-sm">View State:</span>
+              <select id="view-state-select" aria-label="Switch preview state" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="default">Active Data</option>
+                <option value="loading">Loading Skeleton</option>
+                <option value="empty">Empty State</option>
+                <option value="error">Server Error</option>
+                <option value="permission">Restricted Access</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active KPI Cards -->
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md items-stretch">
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Total Customers</span>
+                <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-total" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">1,284</span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+8.4%</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Registered records vs. prev. 30d</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">New Customers</span>
+                <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-new" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">142</span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+12.6%</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Acquired in last 30 days</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Returning Customers</span>
+                <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">repeat</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-returning" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">618</span>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">48.1%</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">2+ completed orders</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Customer Lifetime Value</span>
+                <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-clv" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$284.50</span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+4.2%</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Total net spend ÷ active buyers</p>
+            </article>
+          </div>
+
+          <!-- Loading Skeleton KPI Grid (Hidden by default) -->
+          <div id="kpi-skeleton" class="hidden grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse">
+              <div class="h-4 w-28 bg-surface-subtle rounded"></div>
+              <div class="h-7 w-20 bg-surface-subtle rounded"></div>
+              <div class="h-3 w-36 bg-surface-subtle rounded"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse">
+              <div class="h-4 w-28 bg-surface-subtle rounded"></div>
+              <div class="h-7 w-20 bg-surface-subtle rounded"></div>
+              <div class="h-3 w-36 bg-surface-subtle rounded"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse">
+              <div class="h-4 w-28 bg-surface-subtle rounded"></div>
+              <div class="h-7 w-20 bg-surface-subtle rounded"></div>
+              <div class="h-3 w-36 bg-surface-subtle rounded"></div>
+            </div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse">
+              <div class="h-4 w-28 bg-surface-subtle rounded"></div>
+              <div class="h-7 w-20 bg-surface-subtle rounded"></div>
+              <div class="h-3 w-36 bg-surface-subtle rounded"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Customer Segmentation & 12. Compact Customer Insights -->
+        <section id="segments-insights-section" class="grid grid-cols-1 xl:grid-cols-12 gap-md items-stretch">
+          <!-- Customer Segments (7 cols) -->
+          <div class="xl:col-span-7 bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-wrap items-baseline gap-x-sm gap-y-xs">
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Customer Segments</h2>
+                <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">· Calculated from order history</span>
+              </div>
+              <button id="create-segment-btn" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Create Segment</span>
+              </button>
+            </div>
+            <div id="segment-pills" class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Customer segments">
+              <!-- Populated dynamically from customer data -->
+            </div>
+          </div>
+
+          <!-- Compact Customer Insights (5 cols) -->
+          <div class="xl:col-span-5 bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Customer Insights</h2>
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">30-day window</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+              <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Avg. Order</span>
+                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">$118.40</span>
+              </div>
+              <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Frequency</span>
+                <span class="font-title text-title-md text-dark-navy tabular-nums" data-design-text-token="title-md">2.4 orders</span>
+              </div>
+              <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Retention</span>
+                <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">48.1%</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between font-label text-label-sm text-secondary-text">
+                <span>New vs. Returning Split</span>
+                <span class="tabular-nums">51.9% New · 48.1% Returning</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden flex" aria-label="New vs Returning customer ratio">
+                <div class="h-2 bg-dark-navy" style="width: 51.9%"></div>
+                <div class="h-2 bg-primary" style="width: 48.1%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Customer Search & Filters Toolbar + 10. Bulk Actions Bar -->
+        <section class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-sm">
+            <div class="relative flex-1 min-w-0">
+              <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="customer-search-input" type="search" aria-label="Search customers by name, email, phone, or ID" placeholder="Search by name, email, phone, or Customer ID..." class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm shrink-0">
+              <select id="filter-status" aria-label="Filter by customer status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Restricted">Restricted</option>
+              </select>
+
+              <select id="filter-type" aria-label="Filter by customer type" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="all">All Types</option>
+                <option value="Returning">Returning</option>
+                <option value="New">New</option>
+              </select>
+
+              <select id="sort-select" aria-label="Sort customers" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="recent">Recently Added</option>
+                <option value="oldest">Oldest Added</option>
+                <option value="spent">Highest Total Spent</option>
+                <option value="orders">Most Orders</option>
+                <option value="active">Last Active</option>
+              </select>
+
+              <button id="toggle-advanced-filters-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-xs px-sm py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-md">Filters</span>
+              </button>
+
+              <button id="clear-filters-btn" type="button" class="px-sm py-sm rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Clear</button>
+            </div>
+          </div>
+
+          <!-- Advanced Filters Panel (Hidden by default) -->
+          <div id="advanced-filters-panel" class="hidden pt-sm border-t border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+            <div class="flex flex-col gap-xs">
+              <label for="filter-store" class="font-label text-label-sm text-secondary-text">Store</label>
+              <select id="filter-store" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+                <option value="all">All Stores</option>
+                <option value="Northside Flagship">Northside Flagship</option>
+                <option value="GCC Online Store">GCC Online Store</option>
+                <option value="EU Direct">EU Direct</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="filter-orders-min" class="font-label text-label-sm text-secondary-text">Purchase History</label>
+              <select id="filter-orders-min" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+                <option value="all">Any order count</option>
+                <option value="0">0 orders (Leads)</option>
+                <option value="1">1+ orders</option>
+                <option value="3">3+ orders</option>
+                <option value="5">5+ orders (VIP)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="filter-reg-period" class="font-label text-label-sm text-secondary-text">Registration Date</label>
+              <select id="filter-reg-period" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+                <option value="all">All time</option>
+                <option value="30d">Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="2025">2025 or earlier</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="saved-filter-select" class="font-label text-label-sm text-secondary-text">Saved Filters</label>
+              <select id="saved-filter-select" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+                <option value>Select saved filter...</option>
+                <option value="vip-eu">EU High-Value Returning</option>
+                <option value="at-risk">Inactive 60+ Days</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Contextual Bulk Actions Bar (Shown when >= 1 customer selected) -->
+          <div id="bulk-actions-bar" class="hidden bg-accent-subtle border border-primary/30 rounded p-sm flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm tabular-nums" id="bulk-selected-count" data-design-text-token="label-sm">0 selected</span>
+              <span class="font-body text-body-sm text-dark-navy" data-design-text-token="body-sm">Bulk actions require confirmation before modifying records.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" data-bulk-action="add-tag" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Add Tag</button>
+              <button type="button" data-bulk-action="remove-tag" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Remove Tag</button>
+              <button type="button" data-bulk-action="add-segment" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Add to Segment</button>
+              <button type="button" data-bulk-action="update-status" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Update Status</button>
+              <button type="button" data-bulk-action="export" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-sm cursor-pointer">Export Selected</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Customer Data Table (Desktop/Tablet) & Mobile Cards + 15. States -->
+        <section id="customer-list-container" class="bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+
+          <!-- Desktop / Tablet Table -->
+          <div id="desktop-table-wrap" class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse" data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable">
+              <thead class="bg-background border-b border-border sticky top-0 z-10">
+                <tr>
+                  <th scope="col" class="w-10 px-md py-sm">
+                    <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible customers" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+                  </th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">
+                    <button type="button" data-sort-col="name" class="inline-flex items-center gap-xs hover:text-dark-navy cursor-pointer">Customer <span class="material-symbols-outlined text-label-md" aria-hidden="true">unfold_more</span></button>
+                  </th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Email</th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase hidden xl:table-cell">Phone</th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">
+                    <button type="button" data-sort-col="orders" class="inline-flex items-center gap-xs hover:text-dark-navy cursor-pointer">Orders <span class="material-symbols-outlined text-label-md" aria-hidden="true">unfold_more</span></button>
+                  </th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">
+                    <button type="button" data-sort-col="spent" class="inline-flex items-center gap-xs hover:text-dark-navy cursor-pointer">Total Spent <span class="material-symbols-outlined text-label-md" aria-hidden="true">unfold_more</span></button>
+                  </th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Last Order</th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase hidden xl:table-cell">Customer Since</th>
+                  <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customer-table-body" class="divide-y divide-border">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card List -->
+          <div id="mobile-cards-wrap" class="md:hidden divide-y divide-border">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Loading Table Skeleton -->
+          <div id="table-skeleton" class="hidden p-lg flex-col gap-md">
+            <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+            <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+            <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+            <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+          </div>
+
+          <!-- Empty / No Results / Error / Permission States -->
+          <div id="state-panel" class="hidden p-xl flex-col items-center justify-center text-center gap-md">
+            <span id="state-icon-wrap" class="w-12 h-12 rounded-full bg-background border border-border inline-flex items-center justify-center text-slate-warm">
+              <span id="state-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">group_off</span>
+            </span>
+            <div class="flex flex-col gap-xs max-w-md">
+              <h3 id="state-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">No customers yet</h3>
+              <p id="state-desc" class="font-body text-body-sm text-secondary-text text-pretty" data-design-text-token="body-sm">Customer profiles will appear here when people register or place orders.</p>
+            </div>
+            <div id="state-actions" class="flex flex-wrap items-center justify-center gap-sm"></div>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" class="px-md py-sm bg-background border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span id="pagination-summary" class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">Showing 1–6 of 6 customers</span>
+              <select id="page-size-select" aria-label="Rows per page" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm cursor-pointer">
+                <option value="6">6 / page</option>
+                <option value="10">10 / page</option>
+                <option value="25">25 / page</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button id="prev-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Previous</button>
+              <span id="page-indicator" class="px-sm py-xs font-label text-label-sm text-dark-navy tabular-nums">Page 1 of 1</span>
+              <button id="next-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Contextual Row Action Menu (Floating) -->
+  <div id="row-action-menu" role="menu" class="hidden fixed z-50 w-52 bg-surface border border-border rounded-md shadow-lg py-xs">
+    <button type="button" data-row-action="view" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">visibility</span> View Customer Profile</button>
+    <button type="button" data-row-action="edit" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">edit</span> Edit Customer</button>
+    <button type="button" data-row-action="orders" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">shopping_bag</span> View Orders</button>
+    <button type="button" data-row-action="note" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">sticky_note_2</span> Add Internal Note</button>
+    <button type="button" data-row-action="tag" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">label</span> Add Customer Tag</button>
+    <button type="button" data-row-action="export" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">download</span> Export Customer Data</button>
+    <div class="my-xs border-t border-border"></div>
+    <button type="button" data-row-action="delete" class="w-full text-left px-md py-xs font-body text-body-sm text-error hover:bg-error-container flex items-center gap-sm cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person_remove</span> Deactivate / Delete</button>
+  </div>
+
+  <!-- 8. Customer Profile Preview Side Drawer -->
+  <div id="profile-drawer-overlay" class="hidden fixed inset-0 z-50 bg-dark-navy/60 justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-customer-name">
+    <div class="bg-surface w-full max-w-md min-h-[1024px] border-l border-border shadow-xl flex flex-col overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm sticky top-0 bg-surface z-10">
+        <div class="flex items-center gap-sm min-w-0">
+          <div id="drawer-avatar" class="w-10 h-10 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-lg inline-flex items-center justify-center shrink-0">ER</div>
+          <div class="min-w-0">
+            <h2 id="drawer-customer-name" class="font-title text-title-md text-dark-navy truncate" data-design-text-token="title-md">Elena Rostova</h2>
+            <p id="drawer-customer-id" class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">CUST-2049</p>
+          </div>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close customer preview" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy hover:bg-surface-subtle inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-lg flex-1 flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="drawer-status-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+          <span id="drawer-reg-date" class="font-body text-body-sm text-secondary-text tabular-nums">Member since Jan 14, 2025</span>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-3 gap-sm">
+          <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-slate-warm">Orders</span>
+            <span id="drawer-orders" class="font-title text-title-md text-dark-navy tabular-nums">5</span>
+          </div>
+          <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-slate-warm">Total Spent</span>
+            <span id="drawer-spent" class="font-title text-title-md text-dark-navy tabular-nums">$842.50</span>
+          </div>
+          <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-slate-warm">Last Order</span>
+            <span id="drawer-last-order" class="font-label text-label-md text-dark-navy tabular-nums">Mar 29, 2026</span>
+          </div>
+        </div>
+
+        <!-- Contact & Addresses -->
+        <div class="border border-border rounded-md p-md flex flex-col gap-sm">
+          <h3 class="font-label text-label-md text-dark-navy">Contact &amp; Store</h3>
+          <div class="text-body-sm flex flex-col gap-xs">
+            <div class="flex justify-between gap-sm"><span class="text-secondary-text">Email</span><span id="drawer-email" class="text-on-surface truncate">e.rostova@nordictech.eu</span></div>
+            <div class="flex justify-between gap-sm"><span class="text-secondary-text">Phone</span><span id="drawer-phone" class="text-on-surface tabular-nums">+46 70 412 8890</span></div>
+            <div class="flex justify-between gap-sm"><span class="text-secondary-text">Primary Store</span><span id="drawer-store" class="text-on-surface">EU Direct</span></div>
+            <div class="flex justify-between gap-sm"><span class="text-secondary-text">Shipping</span><span id="drawer-address" class="text-on-surface text-right">Kungsgatan 18, Stockholm</span></div>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-md text-dark-navy">Customer Tags</h3>
+            <button id="drawer-add-tag-btn" type="button" class="font-label text-label-sm text-primary hover:underline cursor-pointer">+ Add Tag</button>
+          </div>
+          <div id="drawer-tags" class="flex flex-wrap gap-xs"></div>
+        </div>
+
+        <!-- 14. Customer Activity vs Internal Notes Tabs -->
+        <div class="border-t border-border pt-md flex flex-col gap-sm">
+          <div class="flex items-center gap-xs border-b border-border" role="tablist">
+            <button id="tab-activity-btn" type="button" role="tab" aria-selected="true" class="px-sm py-xs border-b-2 border-primary font-label text-label-md text-primary cursor-pointer">Customer Activity</button>
+            <button id="tab-notes-btn" type="button" role="tab" aria-selected="false" class="px-sm py-xs border-b-2 border-transparent font-label text-label-md text-secondary-text hover:text-dark-navy cursor-pointer">Internal Notes</button>
+          </div>
+
+          <ol id="drawer-activity-list" class="flex flex-col gap-sm"></ol>
+
+          <div id="drawer-notes-panel" class="hidden flex-col gap-sm">
+            <div id="drawer-notes-list" class="flex flex-col gap-xs"></div>
+            <div class="flex gap-xs">
+              <input id="drawer-note-input" type="text" placeholder="Add a private team note..." class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <button id="drawer-save-note-btn" type="button" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm cursor-pointer">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-lg py-md border-t border-border bg-background flex items-center justify-between gap-sm sticky bottom-0">
+        <button id="drawer-edit-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Edit Customer</button>
+        <button id="drawer-full-profile-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">View Full Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Add / Edit Customer Modal -->
+  <div id="customer-form-modal" role="dialog" aria-modal="true" aria-labelledby="customer-form-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md max-h-[1024px] overflow-y-auto" data-stitch-vh="max-h-[1024px]===max-h-screen">
+      <div class="flex items-center justify-between">
+        <h2 id="customer-form-title" class="font-title text-title-lg text-dark-navy">Add Customer</h2>
+        <button type="button" data-close-modal="customer-form-modal" aria-label="Close modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <form id="customer-form" class="flex flex-col gap-sm">
+        <input type="hidden" id="form-customer-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="form-first-name" class="font-label text-label-sm text-dark-navy">First Name</label>
+            <input id="form-first-name" type="text" required class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="form-last-name" class="font-label text-label-sm text-dark-navy">Last Name</label>
+            <input id="form-last-name" type="text" required class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="form-email" class="font-label text-label-sm text-dark-navy">Email Address</label>
+            <input id="form-email" type="email" required class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="form-phone" class="font-label text-label-sm text-dark-navy">Phone Number</label>
+            <input id="form-phone" type="tel" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="form-status" class="font-label text-label-sm text-dark-navy">Account Status</label>
+            <select id="form-status" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Restricted">Restricted</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="form-store" class="font-label text-label-sm text-dark-navy">Primary Store</label>
+            <select id="form-store" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option value="Northside Flagship">Northside Flagship</option>
+              <option value="GCC Online Store">GCC Online Store</option>
+              <option value="EU Direct">EU Direct</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="form-shipping-address" class="font-label text-label-sm text-dark-navy">Shipping Address</label>
+          <input id="form-shipping-address" type="text" placeholder="Street, City, Postal Code, Country" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="form-tags" class="font-label text-label-sm text-dark-navy">Customer Tags (comma separated)</label>
+          <input id="form-tags" type="text" placeholder="VIP, Corporate, Wholesale" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button type="button" data-close-modal="customer-form-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button type="submit" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 13. Import Customers Wizard Modal -->
+  <div id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="import-modal-title" class="font-title text-title-lg text-dark-navy">Import Customers (CSV)</h2>
+        <button type="button" data-close-modal="import-modal" aria-label="Close import modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <div class="flex items-center gap-xs font-label text-label-sm">
+        <span class="px-sm py-xs rounded bg-accent text-on-accent">1. Upload</span>
+        <span class="text-secondary-text">→</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">2. Map</span>
+        <span class="text-secondary-text">→</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">3. Validate</span>
+        <span class="text-secondary-text">→</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">4. Results</span>
+      </div>
+      <div class="border-2 border-dashed border-border-strong rounded-md p-lg text-center flex flex-col items-center gap-sm bg-background">
+        <span class="material-symbols-outlined text-headline-sm text-primary" aria-hidden="true">upload_file</span>
+        <p class="font-body text-body-sm text-on-surface">Drop a <strong>.csv</strong> file here or select from your computer (max 10 MB).</p>
+        <input id="import-file-input" type="file" accept=".csv" class="text-body-sm text-slate-warm">
+      </div>
+      <div id="import-validation-box" class="bg-warning-container/60 border border-warning/30 rounded p-sm flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-warning-container">Pre-flight Validation Preview</span>
+          <span class="font-mono text-mono-sm text-on-warning-container">24 valid · 2 duplicates</span>
+        </div>
+        <p class="font-body text-body-sm text-on-warning-container">Duplicate emails will be skipped to preserve existing order history.</p>
+        <button id="download-import-errors-btn" type="button" class="self-start font-label text-label-sm text-on-warning-container underline cursor-pointer">Download Error Report (CSV)</button>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" data-close-modal="import-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-import-btn" type="button" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Confirm Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. Export Customers Modal -->
+  <div id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="export-modal-title" class="font-title text-title-lg text-dark-navy">Export Customers</h2>
+        <button type="button" data-close-modal="export-modal" aria-label="Close export modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="export-scope" class="font-label text-label-sm text-dark-navy">Export Scope</label>
+          <select id="export-scope" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+            <option value="filtered">Current filtered results</option>
+            <option value="selected">Selected customers only</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="export-format" class="font-label text-label-sm text-dark-navy">File Format</label>
+          <select id="export-format" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+            <option value="csv">CSV (Comma-separated)</option>
+            <option value="json">JSON (Structured)</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-dark-navy">Included Fields</span>
+          <div class="grid grid-cols-2 gap-xs font-body text-body-sm text-on-surface">
+            <label class="inline-flex items-center gap-xs"><input type="checkbox" checked class="rounded text-primary"> Name &amp; ID</label>
+            <label class="inline-flex items-center gap-xs"><input type="checkbox" checked class="rounded text-primary"> Email &amp; Phone</label>
+            <label class="inline-flex items-center gap-xs"><input type="checkbox" checked class="rounded text-primary"> Orders &amp; Spend</label>
+            <label class="inline-flex items-center gap-xs"><input type="checkbox" class="rounded text-primary"> Shipping Address</label>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" data-close-modal="export-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-export-btn" type="button" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Confirm Export</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Create Segment Modal -->
+  <div id="segment-modal" role="dialog" aria-modal="true" aria-labelledby="segment-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="segment-modal-title" class="font-title text-title-lg text-dark-navy">Create Customer Segment</h2>
+        <button type="button" data-close-modal="segment-modal" aria-label="Close segment modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <form id="segment-form" class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="segment-name-input" class="font-label text-label-sm text-dark-navy">Segment Name</label>
+          <input id="segment-name-input" type="text" required placeholder="e.g. Repeat EU Buyers" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="segment-desc-input" class="font-label text-label-sm text-dark-navy">Description</label>
+          <input id="segment-desc-input" type="text" placeholder="Customers with 2+ orders in EU Direct" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="segment-min-orders" class="font-label text-label-sm text-dark-navy">Min Orders</label>
+            <input id="segment-min-orders" type="number" min="0" value="2" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="segment-min-spent" class="font-label text-label-sm text-dark-navy">Min Spent ($)</label>
+            <input id="segment-min-spent" type="number" min="0" value="250" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button type="button" data-close-modal="segment-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button type="submit" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save Segment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9 & 10. Confirmation Dialog (Bulk Actions & Delete/Deactivate) -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 id="confirm-modal-title" class="font-title text-title-lg text-dark-navy">Confirm Action</h2>
+          <p id="confirm-modal-desc" class="font-body text-body-sm text-secondary-text text-pretty"></p>
+        </div>
+      </div>
+      <div id="confirm-input-wrap" class="hidden flex-col gap-xs">
+        <label id="confirm-input-label" for="confirm-input-field" class="font-label text-label-sm text-dark-navy">Value</label>
+        <input id="confirm-input-field" type="text" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" data-close-modal="confirm-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-action-btn" type="button" class="px-md py-xs rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-md cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg items-center gap-sm border border-dark-navy-muted">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (() => {
+      // --- Illustrative Customer Dataset ---
+      const customers = [
+        {
+          id: 'CUST-2049',
+          firstName: 'Elena',
+          lastName: 'Rostova',
+          email: 'e.rostova@nordictech.eu',
+          phone: '+46 70 412 8890',
+          orders: 5,
+          spent: 842.50,
+          lastOrder: '2026-03-29',
+          lastOrderLabel: 'Mar 29, 2026',
+          since: '2025-01-14',
+          sinceLabel: 'Jan 14, 2025',
+          status: 'Active',
+          store: 'EU Direct',
+          address: 'Kungsgatan 18, Stockholm 111 35, Sweden',
+          tags: ['VIP', 'Corporate'],
+          activity: [
+            { type: 'Order Placed', desc: 'Placed order #ORD-88413 ($357.50)', time: 'Mar 29, 2026 · 12:18' },
+            { type: 'Payment Completed', desc: 'Visa •••• 4821 authorized ($357.50)', time: 'Mar 29, 2026 · 12:19' },
+            { type: 'Customer Registration', desc: 'Registered on EU Direct storefront', time: 'Jan 14, 2025 · 09:42' }
+          ],
+          notes: [
+            { author: 'Layla Al-Rashid', time: 'Mar 29, 2026', text: 'Prefers discreet packaging for corporate orders.' }
+          ]
+        },
+        {
+          id: 'CUST-2048',
+          firstName: 'Tariq',
+          lastName: 'Al-Mansoor',
+          email: 'tariq.mansoor@gulfretail.ae',
+          phone: '+971 50 384 1120',
+          orders: 8,
+          spent: 1640.00,
+          lastOrder: '2026-03-27',
+          lastOrderLabel: 'Mar 27, 2026',
+          since: '2024-11-03',
+          sinceLabel: 'Nov 3, 2024',
+          status: 'Active',
+          store: 'GCC Online Store',
+          address: 'Al Wasl Rd 42, Dubai, UAE',
+          tags: ['High-Value', 'Wholesale'],
+          activity: [
+            { type: 'Order Delivered', desc: 'Order #ORD-88390 delivered via Aramex', time: 'Mar 28, 2026 · 15:10' },
+            { type: 'Order Placed', desc: 'Placed order #ORD-88390 ($410.00)', time: 'Mar 27, 2026 · 10:05' }
+          ],
+          notes: []
+        },
+        {
+          id: 'CUST-2047',
+          firstName: 'Marcus',
+          lastName: 'Vance',
+          email: 'm.vance@northsidestudio.com',
+          phone: '+1 415 890 2311',
+          orders: 1,
+          spent: 149.00,
+          lastOrder: '2026-03-25',
+          lastOrderLabel: 'Mar 25, 2026',
+          since: '2026-03-24',
+          sinceLabel: 'Mar 24, 2026',
+          status: 'Active',
+          store: 'Northside Flagship',
+          address: '742 Howard St, San Francisco, CA',
+          tags: ['New'],
+          activity: [
+            { type: 'Order Placed', desc: 'Placed first order #ORD-88361 ($149.00)', time: 'Mar 25, 2026 · 16:40' },
+            { type: 'Customer Registration', desc: 'Registered via web checkout', time: 'Mar 24, 2026 · 16:38' }
+          ],
+          notes: []
+        },
+        {
+          id: 'CUST-2046',
+          firstName: 'Nadia',
+          lastName: 'Khoury',
+          email: 'nadia.k@levantdesign.jo',
+          phone: '+962 79 512 4409',
+          orders: 3,
+          spent: 428.75,
+          lastOrder: '2026-03-19',
+          lastOrderLabel: 'Mar 19, 2026',
+          since: '2025-07-11',
+          sinceLabel: 'Jul 11, 2025',
+          status: 'Active',
+          store: 'GCC Online Store',
+          address: 'Abdoun Circle, Amman, Jordan',
+          tags: ['Returning'],
+          activity: [
+            { type: 'Profile Updated', desc: 'Updated default shipping address', time: 'Mar 19, 2026 · 11:22' },
+            { type: 'Order Placed', desc: 'Placed order #ORD-88295 ($162.75)', time: 'Mar 19, 2026 · 11:25' }
+          ],
+          notes: []
+        },
+        {
+          id: 'CUST-2045',
+          firstName: 'Henrik',
+          lastName: 'Lindqvist',
+          email: 'henrik@lindqvist-home.se',
+          phone: '+46 73 998 1044',
+          orders: 2,
+          spent: 195.00,
+          lastOrder: '2025-11-12',
+          lastOrderLabel: 'Nov 12, 2025',
+          since: '2025-06-08',
+          sinceLabel: 'Jun 8, 2025',
+          status: 'Inactive',
+          store: 'EU Direct',
+          address: 'Avenyn 21, Gothenburg, Sweden',
+          tags: ['Win-Back'],
+          activity: [
+            { type: 'Order Delivered', desc: 'Order #ORD-84102 delivered', time: 'Nov 15, 2025 · 14:00' }
+          ],
+          notes: [
+            { author: 'Layla Al-Rashid', time: 'Feb 10, 2026', text: 'No orders in 90+ days; eligible for seasonal re-engagement.' }
+          ]
+        },
+        {
+          id: 'CUST-2044',
+          firstName: 'Devon',
+          lastName: 'Brooks',
+          email: 'd.brooks@metro-logistics.us',
+          phone: '+1 312 604 7781',
+          orders: 1,
+          spent: 89.00,
+          lastOrder: '2026-01-18',
+          lastOrderLabel: 'Jan 18, 2026',
+          since: '2026-01-18',
+          sinceLabel: 'Jan 18, 2026',
+          status: 'Restricted',
+          store: 'Northside Flagship',
+          address: '210 N Michigan Ave, Chicago, IL',
+          tags: ['Review'],
+          activity: [
+            { type: 'Order Placed', desc: 'Placed order #ORD-86910 ($89.00)', time: 'Jan 18, 2026 · 09:12' }
+          ],
+          notes: [
+            { author: 'Compliance Team', time: 'Feb 02, 2026', text: 'Account restricted pending chargeback verification.' }
+          ]
+        }
+      ];
+
+      const customSegments = [];
+
+      let state = {
+        search: '',
+        status: 'all',
+        type: 'all',
+        store: 'all',
+        ordersMin: 'all',
+        regPeriod: 'all',
+        sort: 'recent',
+        segment: 'all',
+        page: 1,
+        pageSize: 6,
+        selectedIds: new Set(),
+        activeDrawerId: null,
+        activeMenuId: null,
+        viewState: 'default'
+      };
+
+      // --- Helpers ---
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        document.getElementById('toast-message').textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 3200);
+      }
+
+      function initials(c) {
+        return `${(c.firstName[0] || '').toUpperCase()}${(c.lastName[0] || '').toUpperCase()}`;
+      }
+
+      function statusBadgeClasses(status) {
+        if (status === 'Active') return 'bg-success-container text-on-success-container';
+        if (status === 'Inactive') return 'bg-warning-container text-on-warning-container';
+        return 'bg-error-container text-on-error-container';
+      }
+
+      function matchesSegment(c, segId) {
+        if (segId === 'all') return true;
+        if (segId === 'new') return c.orders <= 1 && c.since >= '2026-01-01';
+        if (segId === 'returning') return c.orders > 1;
+        if (segId === 'high-value') return c.spent >= 400;
+        if (segId === 'inactive') return c.status === 'Inactive' || c.lastOrder < '2026-01-01';
+        if (segId === 'recent') return c.lastOrder >= '2026-03-01';
+        const custom = customSegments.find(s => s.id === segId);
+        if (custom) return c.orders >= custom.minOrders && c.spent >= custom.minSpent;
+        return true;
+      }
+
+      function getFilteredCustomers() {
+        let list = customers.filter(c => {
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            const full = `${c.firstName} ${c.lastName}`.toLowerCase();
+            if (!full.includes(q) && !c.email.toLowerCase().includes(q) && !c.phone.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) {
+              return false;
+            }
+          }
+          if (state.status !== 'all' && c.status !== state.status) return false;
+          if (state.type === 'Returning' && c.orders <= 1) return false;
+          if (state.type === 'New' && c.orders > 1) return false;
+          if (state.store !== 'all' && c.store !== state.store) return false;
+          if (state.ordersMin !== 'all' && c.orders < Number(state.ordersMin)) return false;
+          if (state.regPeriod === '30d' && c.since < '2026-03-01') return false;
+          if (state.regPeriod === '90d' && c.since < '2026-01-01') return false;
+          if (state.regPeriod === '2025' && c.since >= '2026-01-01') return false;
+          if (!matchesSegment(c, state.segment)) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sort === 'recent') return b.since.localeCompare(a.since);
+          if (state.sort === 'oldest') return a.since.localeCompare(b.since);
+          if (state.sort === 'spent') return b.spent - a.spent;
+          if (state.sort === 'orders') return b.orders - a.orders;
+          if (state.sort === 'active') return b.lastOrder.localeCompare(a.lastOrder);
+          if (state.sort === 'name') return a.firstName.localeCompare(b.firstName);
+          return 0;
+        });
+
+        return list;
+      }
+
+      function renderSegments() {
+        const builtIn = [
+          { id: 'all', label: 'All Customers' },
+          { id: 'new', label: 'New Customers' },
+          { id: 'returning', label: 'Returning Customers' },
+          { id: 'high-value', label: 'High-Value Customers' },
+          { id: 'inactive', label: 'Inactive Customers' },
+          { id: 'recent', label: 'Recent Buyers' },
+          ...customSegments
+        ];
+        const wrap = document.getElementById('segment-pills');
+        wrap.innerHTML = '';
+        builtIn.forEach(seg => {
+          const count = customers.filter(c => matchesSegment(c, seg.id)).length;
+          const active = state.segment === seg.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer'
+            : 'inline-flex items-center gap-xs px-sm py-xs rounded-full border border-border bg-background text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer';
+          btn.innerHTML = `<span>${seg.label}</span><span class="tabular-nums">(${count})</span>`;
+          btn.addEventListener('click', () => {
+            state.segment = seg.id;
+            state.page = 1;
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderBulkBar() {
+        const bar = document.getElementById('bulk-actions-bar');
+        const count = state.selectedIds.size;
+        if (count > 0 && state.viewState === 'default') {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          document.getElementById('bulk-selected-count').textContent = `${count} selected`;
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('flex');
+        }
+      }
+
+      function renderStatePanel(mode, filteredCount) {
+        const desktopWrap = document.getElementById('desktop-table-wrap');
+        const mobileWrap = document.getElementById('mobile-cards-wrap');
+        const tableSkeleton = document.getElementById('table-skeleton');
+        const statePanel = document.getElementById('state-panel');
+        const paginationBar = document.getElementById('pagination-bar');
+        const kpiGrid = document.getElementById('kpi-grid');
+        const kpiSkeleton = document.getElementById('kpi-skeleton');
+
+        // Reset visibilities
+        kpiGrid.classList.remove('hidden');
+        kpiSkeleton.classList.add('hidden');
+        kpiSkeleton.classList.remove('grid');
+        tableSkeleton.classList.add('hidden');
+        tableSkeleton.classList.remove('flex');
+        statePanel.classList.add('hidden');
+        statePanel.classList.remove('flex');
+
+        if (mode === 'loading') {
+          kpiGrid.classList.add('hidden');
+          kpiSkeleton.classList.remove('hidden');
+          kpiSkeleton.classList.add('grid');
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          tableSkeleton.classList.remove('hidden');
+          tableSkeleton.classList.add('flex');
+          return false;
+        }
+
+        const icon = document.getElementById('state-icon');
+        const title = document.getElementById('state-title');
+        const desc = document.getElementById('state-desc');
+        const actions = document.getElementById('state-actions');
+        actions.innerHTML = '';
+
+        if (mode === 'empty' || (mode === 'default' && customers.length === 0)) {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'group';
+          title.textContent = 'No customers yet';
+          desc.textContent = 'Customer profiles will appear here when people register or place orders.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded bg-primary text-on-primary font-label text-label-md cursor-pointer';
+          btn.textContent = 'Add Customer';
+          btn.addEventListener('click', () => openCustomerModal(null));
+          actions.appendChild(btn);
+          return false;
+        }
+
+        if (mode === 'error') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'cloud_off';
+          title.textContent = 'Unable to load customer records';
+          desc.textContent = 'A temporary server error occurred while fetching customer data. Your filters have been preserved.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded bg-primary text-on-primary font-label text-label-md cursor-pointer';
+          btn.textContent = 'Retry';
+          btn.addEventListener('click', () => {
+            document.getElementById('view-state-select').value = 'default';
+            state.viewState = 'default';
+            renderAll();
+          });
+          actions.appendChild(btn);
+          return false;
+        }
+
+        if (mode === 'permission') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'lock';
+          title.textContent = 'Restricted customer access';
+          desc.textContent = 'Your current role does not have permission to view or export full customer records. Contact your workspace owner.';
+          return false;
+        }
+
+        if (filteredCount === 0) {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'search_off';
+          title.textContent = 'No matching customers';
+          desc.textContent = 'Try adjusting your search or filters.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer';
+          btn.textContent = 'Clear Filters';
+          btn.addEventListener('click', clearAllFilters);
+          actions.appendChild(btn);
+          return false;
+        }
+
+        // Normal active data
+        desktopWrap.classList.add('hidden', 'md:block');
+        mobileWrap.classList.remove('hidden');
+        paginationBar.classList.remove('hidden');
+        return true;
+      }
+
+      function renderAll() {
+        renderSegments();
+        const filtered = getFilteredCustomers();
+        const shouldRenderRows = renderStatePanel(state.viewState, filtered.length);
+        renderBulkBar();
+
+        if (!shouldRenderRows) return;
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * state.pageSize;
+        const pageItems = filtered.slice(start, start + state.pageSize);
+
+        // Desktop table rows
+        const tbody = document.getElementById('customer-table-body');
+        tbody.innerHTML = '';
+        pageItems.forEach(c => {
+          const checked = state.selectedIds.has(c.id);
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/70 transition-colors cursor-pointer';
+          tr.innerHTML = `
+            <td class="px-md py-sm" onclick="event.stopPropagation()">
+              <input type="checkbox" ${checked ? 'checked' : ''} data-select-id="${c.id}" aria-label="Select ${c.firstName} ${c.lastName}" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+            </td>
+            <td class="px-sm py-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm inline-flex items-center justify-center shrink-0">${initials(c)}</span>
+                <div class="min-w-0">
+                  <p class="font-label text-label-md text-dark-navy truncate">${c.firstName} ${c.lastName}</p>
+                  <p class="font-mono text-mono-sm text-secondary-text">${c.id}</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-sm py-sm font-body text-body-sm text-on-surface">${c.email}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap hidden xl:table-cell">${c.phone}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums">${c.orders}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">$${c.spent.toFixed(2)}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${c.lastOrderLabel}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap hidden xl:table-cell">${c.sinceLabel}</td>
+            <td class="px-sm py-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClasses(c.status)}">${c.status}</span>
+            </td>
+            <td class="px-md py-sm text-right" onclick="event.stopPropagation()">
+              <button type="button" data-menu-id="${c.id}" aria-label="Actions for ${c.firstName} ${c.lastName}" class="w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-dark-navy hover:bg-surface-subtle inline-flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </td>
+          `;
+          tr.addEventListener('click', () => openDrawer(c.id));
+          tbody.appendChild(tr);
+        });
+
+        // Mobile customer cards
+        const mobileWrap = document.getElementById('mobile-cards-wrap');
+        mobileWrap.innerHTML = '';
+        pageItems.forEach(c => {
+          const checked = state.selectedIds.has(c.id);
+          const card = document.createElement('div');
+          card.className = 'p-md flex flex-col gap-sm cursor-pointer hover:bg-background/60';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <input type="checkbox" ${checked ? 'checked' : ''} data-select-id="${c.id}" aria-label="Select ${c.firstName} ${c.lastName}" onclick="event.stopPropagation()" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+                <span class="w-9 h-9 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm inline-flex items-center justify-center shrink-0">${initials(c)}</span>
+                <div class="min-w-0">
+                  <p class="font-label text-label-md text-dark-navy truncate">${c.firstName} ${c.lastName}</p>
+                  <p class="font-body text-body-sm text-secondary-text truncate">${c.email}</p>
+                </div>
+              </div>
+              <button type="button" data-menu-id="${c.id}" onclick="event.stopPropagation()" aria-label="Actions for ${c.firstName} ${c.lastName}" class="w-8 h-8 rounded border border-border bg-surface text-secondary-text inline-flex items-center justify-center shrink-0 cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-border text-body-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ${statusBadgeClasses(c.status)}">${c.status}</span>
+              <span class="font-label text-label-md text-dark-navy tabular-nums">${c.orders} orders · $${c.spent.toFixed(2)}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openDrawer(c.id));
+          mobileWrap.appendChild(card);
+        });
+
+        // Wire checkboxes & action menu triggers
+        document.querySelectorAll('[data-select-id]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-select-id');
+            if (e.target.checked) state.selectedIds.add(id);
+            else state.selectedIds.delete(id);
+            renderBulkBar();
+            updateSelectAllCheckbox(pageItems);
+          });
+        });
+
+        document.querySelectorAll('[data-menu-id]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-menu-id');
+            openRowActionMenu(id, btn);
+          });
+        });
+
+        updateSelectAllCheckbox(pageItems);
+
+        // Pagination summary
+        const end = Math.min(start + state.pageSize, filtered.length);
+        document.getElementById('pagination-summary').textContent = `Showing ${start + 1}–${end} of ${filtered.length} customers`;
+        document.getElementById('page-indicator').textContent = `Page ${state.page} of ${totalPages}`;
+        document.getElementById('prev-page-btn').disabled = state.page <= 1;
+        document.getElementById('next-page-btn').disabled = state.page >= totalPages;
+      }
+
+      function updateSelectAllCheckbox(pageItems) {
+        const selectAll = document.getElementById('select-all-checkbox');
+        if (!pageItems.length) {
+          selectAll.checked = false;
+          return;
+        }
+        selectAll.checked = pageItems.every(c => state.selectedIds.has(c.id));
+      }
+
+      // --- Row Action Menu ---
+      function openRowActionMenu(id, anchorEl) {
+        state.activeMenuId = id;
+        const menu = document.getElementById('row-action-menu');
+        const rect = anchorEl.getBoundingClientRect();
+        menu.style.top = `${Math.min(rect.bottom + 4, window.innerHeight - 260)}px`;
+        menu.style.left = `${Math.max(12, rect.right - 208)}px`;
+        menu.classList.remove('hidden');
+      }
+
+      document.addEventListener('click', () => {
+        document.getElementById('row-action-menu').classList.add('hidden');
+      });
+
+      document.querySelectorAll('[data-row-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const action = btn.getAttribute('data-row-action');
+          const c = customers.find(x => x.id === state.activeMenuId);
+          document.getElementById('row-action-menu').classList.add('hidden');
+          if (!c) return;
+
+          if (action === 'view') openDrawer(c.id);
+          else if (action === 'edit') openCustomerModal(c);
+          else if (action === 'orders') showToast(`Filtering orders for ${c.firstName} ${c.lastName} (${c.orders} orders)`);
+          else if (action === 'note') {
+            openDrawer(c.id);
+            document.getElementById('tab-notes-btn').click();
+            document.getElementById('drawer-note-input').focus();
+          } else if (action === 'tag') {
+            openConfirmDialog({
+              title: 'Add Customer Tag',
+              desc: `Add a tag to ${c.firstName} ${c.lastName} (${c.id}).`,
+              inputLabel: 'Tag Name',
+              onConfirm: (val) => {
+                if (val && !c.tags.includes(val)) {
+                  c.tags.push(val);
+                  c.activity.unshift({ type: 'Customer Tag Added', desc: `Tag "${val}" added`, time: 'Just now' });
+                  showToast(`Added tag "${val}" to ${c.firstName} ${c.lastName}`);
+                  if (state.activeDrawerId === c.id) openDrawer(c.id);
+                }
+              }
+            });
+          } else if (action === 'export') {
+            showToast(`Exported customer record ${c.id} (CSV)`);
+          } else if (action === 'delete') {
+            openConfirmDialog({
+              title: 'Deactivate or Delete Customer',
+              desc: `${c.firstName} ${c.lastName} has ${c.orders} completed orders. To comply with order-history retention requirements, deactivating or anonymizing the record is recommended over permanent deletion.`,
+              confirmLabel: 'Deactivate Record',
+              onConfirm: () => {
+                c.status = 'Inactive';
+                renderAll();
+                showToast(`${c.firstName} ${c.lastName} deactivated`);
+              }
+            });
+          }
+        });
+      });
+
+      // --- Profile Preview Drawer ---
+      function openDrawer(id) {
+        const c = customers.find(x => x.id === id);
+        if (!c) return;
+        state.activeDrawerId = id;
+        document.getElementById('drawer-avatar').textContent = initials(c);
+        document.getElementById('drawer-customer-name').textContent = `${c.firstName} ${c.lastName}`;
+        document.getElementById('drawer-customer-id').textContent = c.id;
+        const badge = document.getElementById('drawer-status-badge');
+        badge.textContent = c.status;
+        badge.className = `inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ${statusBadgeClasses(c.status)}`;
+        document.getElementById('drawer-reg-date').textContent = `Member since ${c.sinceLabel}`;
+        document.getElementById('drawer-orders').textContent = c.orders;
+        document.getElementById('drawer-spent').textContent = `$${c.spent.toFixed(2)}`;
+        document.getElementById('drawer-last-order').textContent = c.lastOrderLabel;
+        document.getElementById('drawer-email').textContent = c.email;
+        document.getElementById('drawer-phone').textContent = c.phone;
+        document.getElementById('drawer-store').textContent = c.store;
+        document.getElementById('drawer-address').textContent = c.address;
+
+        const tagsWrap = document.getElementById('drawer-tags');
+        tagsWrap.innerHTML = c.tags.length
+          ? c.tags.map(t => `<span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm">${t}</span>`).join('')
+          : '<span class="font-body text-body-sm text-secondary-text">No tags assigned</span>';
+
+        const actList = document.getElementById('drawer-activity-list');
+        actList.innerHTML = c.activity.map(a => `
+          <li class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-dark-navy">${a.type}</span>
+              <span class="font-mono text-mono-sm text-slate-warm tabular-nums">${a.time}</span>
+            </div>
+            <p class="font-body text-body-sm text-slate-warm">${a.desc}</p>
+          </li>
+        `).join('');
+
+        const notesList = document.getElementById('drawer-notes-list');
+        notesList.innerHTML = c.notes.length
+          ? c.notes.map(n => `
+            <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-label text-label-sm text-dark-navy">${n.author}</span>
+                <span class="font-mono text-mono-sm text-slate-warm tabular-nums">${n.time}</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface">${n.text}</p>
+            </div>
+          `).join('')
+          : '<p class="font-body text-body-sm text-secondary-text">No internal notes yet.</p>';
+
+        const overlay = document.getElementById('profile-drawer-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      function closeDrawer() {
+        const overlay = document.getElementById('profile-drawer-overlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        state.activeDrawerId = null;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('profile-drawer-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'profile-drawer-overlay') closeDrawer();
+      });
+
+      document.getElementById('tab-activity-btn').addEventListener('click', () => {
+        document.getElementById('drawer-activity-list').classList.remove('hidden');
+        document.getElementById('drawer-notes-panel').classList.add('hidden');
+        document.getElementById('drawer-notes-panel').classList.remove('flex');
+        document.getElementById('tab-activity-btn').className = 'px-sm py-xs border-b-2 border-primary font-label text-label-md text-primary cursor-pointer';
+        document.getElementById('tab-notes-btn').className = 'px-sm py-xs border-b-2 border-transparent font-label text-label-md text-secondary-text hover:text-dark-navy cursor-pointer';
+      });
+
+      document.getElementById('tab-notes-btn').addEventListener('click', () => {
+        document.getElementById('drawer-activity-list').classList.add('hidden');
+        document.getElementById('drawer-notes-panel').classList.remove('hidden');
+        document.getElementById('drawer-notes-panel').classList.add('flex');
+        document.getElementById('tab-notes-btn').className = 'px-sm py-xs border-b-2 border-primary font-label text-label-md text-primary cursor-pointer';
+        document.getElementById('tab-activity-btn').className = 'px-sm py-xs border-b-2 border-transparent font-label text-label-md text-secondary-text hover:text-dark-navy cursor-pointer';
+      });
+
+      document.getElementById('drawer-save-note-btn').addEventListener('click', () => {
+        const input = document.getElementById('drawer-note-input');
+        const text = input.value.trim();
+        const c = customers.find(x => x.id === state.activeDrawerId);
+        if (!text || !c) return;
+        c.notes.unshift({ author: 'Layla Al-Rashid', time: 'Just now', text });
+        input.value = '';
+        openDrawer(c.id);
+        document.getElementById('tab-notes-btn').click();
+        showToast('Internal note saved');
+      });
+
+      document.getElementById('drawer-edit-btn').addEventListener('click', () => {
+        const c = customers.find(x => x.id === state.activeDrawerId);
+        if (c) openCustomerModal(c);
+      });
+
+      document.getElementById('drawer-full-profile-btn').addEventListener('click', () => {
+        showToast('Opening full customer profile view...');
+      });
+
+      document.getElementById('drawer-add-tag-btn').addEventListener('click', () => {
+        const c = customers.find(x => x.id === state.activeDrawerId);
+        if (!c) return;
+        openConfirmDialog({
+          title: 'Add Customer Tag',
+          desc: `Assign a tag to ${c.firstName} ${c.lastName}.`,
+          inputLabel: 'Tag Name',
+          onConfirm: (val) => {
+            if (val && !c.tags.includes(val)) {
+              c.tags.push(val);
+              openDrawer(c.id);
+              showToast(`Added tag "${val}"`);
+            }
+          }
+        });
+      });
+
+      // --- Modals ---
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      function openCustomerModal(customer) {
+        document.getElementById('customer-form-title').textContent = customer ? 'Edit Customer' : 'Add Customer';
+        document.getElementById('form-customer-id').value = customer ? customer.id : '';
+        document.getElementById('form-first-name').value = customer ? customer.firstName : '';
+        document.getElementById('form-last-name').value = customer ? customer.lastName : '';
+        document.getElementById('form-email').value = customer ? customer.email : '';
+        document.getElementById('form-phone').value = customer ? customer.phone : '';
+        document.getElementById('form-status').value = customer ? customer.status : 'Active';
+        document.getElementById('form-store').value = customer ? customer.store : 'Northside Flagship';
+        document.getElementById('form-shipping-address').value = customer ? customer.address : '';
+        document.getElementById('form-tags').value = customer ? customer.tags.join(', ') : '';
+        openModal('customer-form-modal');
+      }
+
+      document.getElementById('add-customer-btn').addEventListener('click', () => openCustomerModal(null));
+      document.getElementById('import-customers-btn').addEventListener('click', () => openModal('import-modal'));
+      document.getElementById('export-customers-btn').addEventListener('click', () => openModal('export-modal'));
+      document.getElementById('create-segment-btn').addEventListener('click', () => openModal('segment-modal'));
+
+      document.getElementById('customer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const existingId = document.getElementById('form-customer-id').value;
+        const payload = {
+          firstName: document.getElementById('form-first-name').value.trim(),
+          lastName: document.getElementById('form-last-name').value.trim(),
+          email: document.getElementById('form-email').value.trim(),
+          phone: document.getElementById('form-phone').value.trim() || '—',
+          status: document.getElementById('form-status').value,
+          store: document.getElementById('form-store').value,
+          address: document.getElementById('form-shipping-address').value.trim() || '—',
+          tags: document.getElementById('form-tags').value.split(',').map(s => s.trim()).filter(Boolean)
+        };
+        if (existingId) {
+          const c = customers.find(x => x.id === existingId);
+          if (c) Object.assign(c, payload);
+          showToast(`Updated ${payload.firstName} ${payload.lastName}`);
+        } else {
+          const newId = `CUST-${2050 + customers.length}`;
+          customers.unshift({
+            id: newId,
+            ...payload,
+            orders: 0,
+            spent: 0,
+            lastOrder: '—',
+            lastOrderLabel: '—',
+            since: '2026-03-30',
+            sinceLabel: 'Mar 30, 2026',
+            activity: [{ type: 'Customer Registration', desc: 'Created manually by workspace team', time: 'Just now' }],
+            notes: []
+          });
+          showToast(`Added ${payload.firstName} ${payload.lastName} (${newId})`);
+        }
+        closeModal('customer-form-modal');
+        renderAll();
+      });
+
+      document.getElementById('segment-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('segment-name-input').value.trim();
+        if (!name) return;
+        customSegments.push({
+          id: `seg-${Date.now()}`,
+          label: name,
+          minOrders: Number(document.getElementById('segment-min-orders').value || 0),
+          minSpent: Number(document.getElementById('segment-min-spent').value || 0)
+        });
+        document.getElementById('segment-name-input').value = '';
+        closeModal('segment-modal');
+        renderAll();
+        showToast(`Created segment "${name}"`);
+      });
+
+      document.getElementById('confirm-import-btn').addEventListener('click', () => {
+        closeModal('import-modal');
+        showToast('Imported 24 customer records (2 duplicates skipped)');
+      });
+      document.getElementById('download-import-errors-btn').addEventListener('click', () => {
+        showToast('Downloaded import error report (2 duplicate rows)');
+      });
+      document.getElementById('confirm-export-btn').addEventListener('click', () => {
+        const format = document.getElementById('export-format').value.toUpperCase();
+        closeModal('export-modal');
+        showToast(`Customer export (${format}) ready`);
+      });
+
+      // --- Confirmation Dialog ---
+      let activeConfirmHandler = null;
+      function openConfirmDialog({ title, desc, inputLabel, confirmLabel, onConfirm }) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-desc').textContent = desc;
+        document.getElementById('confirm-action-btn').textContent = confirmLabel || 'Confirm';
+        const inputWrap = document.getElementById('confirm-input-wrap');
+        const inputField = document.getElementById('confirm-input-field');
+        if (inputLabel) {
+          document.getElementById('confirm-input-label').textContent = inputLabel;
+          inputField.value = '';
+          inputWrap.classList.remove('hidden');
+          inputWrap.classList.add('flex');
+        } else {
+          inputWrap.classList.add('hidden');
+          inputWrap.classList.remove('flex');
+        }
+        activeConfirmHandler = onConfirm;
+        openModal('confirm-modal');
+      }
+
+      document.getElementById('confirm-action-btn').addEventListener('click', () => {
+        const val = document.getElementById('confirm-input-field').value.trim();
+        closeModal('confirm-modal');
+        if (activeConfirmHandler) activeConfirmHandler(val);
+      });
+
+      // Bulk actions
+      document.querySelectorAll('[data-bulk-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-bulk-action');
+          const count = state.selectedIds.size;
+          if (!count) return;
+          if (action === 'export') {
+            openModal('export-modal');
+            return;
+          }
+          const labels = {
+            'add-tag': { title: `Add Tag to ${count} Customers`, desc: `Apply a tag to all ${count} selected customer records.`, input: 'Tag Name' },
+            'remove-tag': { title: `Remove Tag from ${count} Customers`, desc: `Remove a tag from ${count} selected customer records.`, input: 'Tag Name' },
+            'add-segment': { title: `Add ${count} Customers to Segment`, desc: `Assign ${count} selected customers to a segment.`, input: 'Segment Name' },
+            'update-status': { title: `Update Status for ${count} Customers`, desc: `Set status (Active, Inactive, or Restricted) for ${count} selected records.`, input: 'New Status' }
+          };
+          const cfg = labels[action];
+          openConfirmDialog({
+            title: cfg.title,
+            desc: cfg.desc,
+            inputLabel: cfg.input,
+            onConfirm: (val) => {
+              state.selectedIds.clear();
+              renderAll();
+              showToast(`Updated ${count} customer records${val ? ` (${val})` : ''}`);
+            }
+          });
+        });
+      });
+
+      // --- Search, Filters, Sort, Pagination ---
+      function clearAllFilters() {
+        state.search = '';
+        state.status = 'all';
+        state.type = 'all';
+        state.store = 'all';
+        state.ordersMin = 'all';
+        state.regPeriod = 'all';
+        state.segment = 'all';
+        state.page = 1;
+        document.getElementById('customer-search-input').value = '';
+        document.getElementById('filter-status').value = 'all';
+        document.getElementById('filter-type').value = 'all';
+        document.getElementById('filter-store').value = 'all';
+        document.getElementById('filter-orders-min').value = 'all';
+        document.getElementById('filter-reg-period').value = 'all';
+        document.getElementById('saved-filter-select').value = '';
+        renderAll();
+      }
+
+      document.getElementById('customer-search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        renderAll();
+      });
+      document.getElementById('global-search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        document.getElementById('customer-search-input').value = e.target.value;
+        state.page = 1;
+        renderAll();
+      });
+      document.getElementById('filter-status').addEventListener('change', (e) => { state.status = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-type').addEventListener('change', (e) => { state.type = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-store').addEventListener('change', (e) => { state.store = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('top-store-select').addEventListener('change', (e) => {
+        state.store = e.target.value;
+        document.getElementById('filter-store').value = e.target.value;
+        state.page = 1;
+        renderAll();
+      });
+      document.getElementById('filter-orders-min').addEventListener('change', (e) => { state.ordersMin = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-reg-period').addEventListener('change', (e) => { state.regPeriod = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderAll(); });
+      document.getElementById('clear-filters-btn').addEventListener('click', clearAllFilters);
+
+      document.getElementById('saved-filter-select').addEventListener('change', (e) => {
+        if (e.target.value === 'vip-eu') {
+          state.store = 'EU Direct';
+          state.type = 'Returning';
+          document.getElementById('filter-store').value = 'EU Direct';
+          document.getElementById('filter-type').value = 'Returning';
+        } else if (e.target.value === 'at-risk') {
+          state.status = 'Inactive';
+          document.getElementById('filter-status').value = 'Inactive';
+        }
+        state.page = 1;
+        renderAll();
+      });
+
+      document.getElementById('toggle-advanced-filters-btn').addEventListener('click', (e) => {
+        const panel = document.getElementById('advanced-filters-panel');
+        const expanded = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        e.currentTarget.setAttribute('aria-expanded', String(!expanded));
+      });
+
+      document.querySelectorAll('[data-sort-col]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sort = btn.getAttribute('data-sort-col');
+          renderAll();
+        });
+      });
+
+      document.getElementById('select-all-checkbox').addEventListener('change', (e) => {
+        const filtered = getFilteredCustomers();
+        const start = (state.page - 1) * state.pageSize;
+        const pageItems = filtered.slice(start, start + state.pageSize);
+        pageItems.forEach(c => {
+          if (e.target.checked) state.selectedIds.add(c.id);
+          else state.selectedIds.delete(c.id);
+        });
+        renderAll();
+      });
+
+      document.getElementById('page-size-select').addEventListener('change', (e) => {
+        state.pageSize = Number(e.target.value);
+        state.page = 1;
+        renderAll();
+      });
+      document.getElementById('prev-page-btn').addEventListener('click', () => { if (state.page > 1) { state.page--; renderAll(); } });
+      document.getElementById('next-page-btn').addEventListener('click', () => { state.page++; renderAll(); });
+
+      document.getElementById('view-state-select').addEventListener('change', (e) => {
+        state.viewState = e.target.value;
+        renderAll();
+      });
+
+      // --- Shared Shell Controls (Sidebar & Profile Menu) ---
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      });
+      function closeMobileNav() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      document.getElementById('mobile-close-btn').addEventListener('click', closeMobileNav);
+      mobileOverlay.addEventListener('click', closeMobileNav);
+
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', (e) => {
+        const collapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !collapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', collapsed));
+        e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      document.getElementById('profile-menu-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('profile-menu').classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        document.getElementById('profile-menu').classList.add('hidden');
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
