@@ -1,0 +1,1564 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATJARIX — AI-Powered Commerce Management Platform | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 3. Navigation Header -->
+    <header id="site-header" class="sticky top-0 z-50 bg-surface border-b border-border transition-colors duration-state-change">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
+        <!-- Left: Logo & Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#101C2C"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-dark-navy tracking-tight" data-design-text-token="title-lg">MATJARIX</span>
+        </a>
+
+        <!-- Center Navigation (Desktop) -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-xs">
+          <!-- Platform Dropdown -->
+          <div class="relative" data-dropdown>
+            <button type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-trigger class="inline-flex items-center gap-xs px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Platform</span>
+              <span class="material-symbols-outlined text-body-md text-slate-warm transition-transform duration-state-change" data-dropdown-icon aria-hidden="true">expand_more</span>
+            </button>
+            <div data-dropdown-menu class="hidden absolute left-0 top-full mt-sm w-64 bg-surface border border-border rounded-md shadow-lg p-sm z-50">
+              <a href="#platform" class="flex items-start gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">dashboard</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Unified Workspace</div>
+                  <div class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Centralized commerce control</div>
+                </div>
+              </a>
+              <a href="#ai-intelligence" class="flex items-start gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">auto_awesome</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">AI Commerce Assistant</div>
+                  <div class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Content &amp; decision support</div>
+                </div>
+              </a>
+              <a href="#how-it-works" class="flex items-start gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">route</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">How It Works</div>
+                  <div class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Four-step onboarding flow</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="#features" class="px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Features</span>
+          </a>
+
+          <!-- Solutions Dropdown -->
+          <div class="relative" data-dropdown>
+            <button type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-trigger class="inline-flex items-center gap-xs px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Solutions</span>
+              <span class="material-symbols-outlined text-body-md text-slate-warm transition-transform duration-state-change" data-dropdown-icon aria-hidden="true">expand_more</span>
+            </button>
+            <div data-dropdown-menu class="hidden absolute left-0 top-full mt-sm w-64 bg-surface border border-border rounded-md shadow-lg p-sm z-50">
+              <a href="#platform" class="flex items-start gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">storefront</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Multi-Store Operations</div>
+                  <div class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Run multiple storefronts</div>
+                </div>
+              </a>
+              <a href="#benefits" class="flex items-start gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">inventory_2</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Inventory &amp; Fulfillment</div>
+                  <div class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Real-time stock &amp; orders</div>
+                </div>
+              </a>
+              <a href="#benefits" class="flex items-start gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">monitoring</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Business Analytics</div>
+                  <div class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Revenue &amp; margin visibility</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="#integrations" class="px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Integrations</span>
+          </a>
+
+          <a href="#pricing" class="px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pricing</span>
+          </a>
+
+          <!-- Resources Dropdown -->
+          <div class="relative" data-dropdown>
+            <button type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-trigger class="inline-flex items-center gap-xs px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Resources</span>
+              <span class="material-symbols-outlined text-body-md text-slate-warm transition-transform duration-state-change" data-dropdown-icon aria-hidden="true">expand_more</span>
+            </button>
+            <div data-dropdown-menu class="hidden absolute left-0 top-full mt-sm w-56 bg-surface border border-border rounded-md shadow-lg p-sm z-50">
+              <a href="#faq" class="flex items-center gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">help</span>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">FAQs</span>
+              </a>
+              <a href="#footer" class="flex items-center gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">menu_book</span>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Documentation</span>
+              </a>
+              <a href="#cta-final" class="flex items-center gap-sm p-sm rounded hover:bg-surface-subtle transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">support_agent</span>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Help Center &amp; Contact</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Right: Auth & CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-tertiary -->
+          <a href="#cta-final" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center px-md py-sm rounded text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#pricing" data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md sm:px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+          </a>
+
+          <!-- Mobile Drawer Toggle -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="hidden lg:hidden bg-surface border-t border-border px-md py-lg shadow-lg">
+        <nav aria-label="Mobile" class="flex flex-col gap-xs">
+          <a href="#platform" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Platform</a>
+          <a href="#features" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Features</a>
+          <a href="#ai-intelligence" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">AI Assistant</a>
+          <a href="#benefits" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Solutions</a>
+          <a href="#integrations" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Integrations</a>
+          <a href="#pricing" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Pricing</a>
+          <a href="#faq" class="mobile-nav-link px-md py-sm rounded text-on-surface hover:bg-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Resources &amp; FAQs</a>
+          <div class="pt-md mt-sm border-t border-border flex flex-col gap-sm">
+            <a href="#cta-final" class="mobile-nav-link w-full inline-flex items-center justify-center px-lg py-sm rounded bg-surface text-on-surface border border-border font-label text-label-lg" data-design-text-token="label-lg">Sign In</a>
+            <a href="#pricing" class="mobile-nav-link w-full inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 4. Hero Section -->
+      <section class="pt-2xl pb-3xl lg:pt-3xl lg:pb-section bg-background border-b border-border">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-lg">
+            <!-- Eyebrow -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent text-on-accent">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">AI-POWERED COMMERCE MANAGEMENT PLATFORM</span>
+            </span>
+
+            <!-- Headline -->
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-navy text-balance" data-design-text-token="display-lg">
+              Everything Your Commerce Business Needs. One Intelligent Platform.
+            </h1>
+
+            <!-- Supporting Description -->
+            <p class="font-body text-body-md lg:text-body-lg text-slate-warm max-w-2xl text-pretty" data-design-text-token="body-lg">
+              Manage your stores, products, inventory, orders, customers, and business operations from one centralized platform — powered by intelligent automation and AI.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-md w-full sm:w-auto pt-xs">
+              <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#platform" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Platform</span>
+              </a>
+            </div>
+
+            <!-- Trust Statement -->
+            <p class="font-label text-label-md text-slate-warm flex items-center justify-center gap-sm pt-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified</span>
+              <span>One platform. Smarter operations. Better business visibility.</span>
+            </p>
+          </div>
+
+          <!-- Hero Product Dashboard Mockup -->
+          <div class="mt-2xl lg:mt-3xl relative">
+            <!-- Subtle Floating Card Left (Desktop) -->
+            <div class="hidden xl:flex items-center gap-sm bg-surface border border-border rounded-md p-md shadow-lg absolute -left-6 top-24 z-20 max-w-xs transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync_alt</span>
+              </span>
+              <div>
+                <div class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Multi-Store Sync Active</div>
+                <div class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">4 storefronts updated 2m ago</div>
+              </div>
+            </div>
+
+            <!-- Subtle Floating Card Right (Desktop) -->
+            <div class="hidden xl:flex items-center gap-sm bg-surface border border-border rounded-md p-md shadow-lg absolute -right-6 bottom-20 z-20 max-w-xs transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div>
+                <div class="font-label text-label-md text-on-surface" data-design-text-token="label-md">AI Restock Suggestion</div>
+                <div class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">3 SKUs flagged for reorder</div>
+              </div>
+            </div>
+
+            <!-- Browser Frame -->
+            <div class="bg-surface border border-border rounded-lg shadow-xl overflow-hidden">
+              <!-- Browser Top Chrome -->
+              <div class="bg-surface-subtle border-b border-border px-md py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-xs" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+                </div>
+                <div class="bg-surface border border-border rounded px-md py-xs flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-sm text-slate-warm" aria-hidden="true">lock</span>
+                  <span class="font-mono text-mono-sm text-slate-warm" data-design-text-token="mono-sm">workspace.matjarix.com/overview</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-xs">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Live Workspace</span>
+                </div>
+              </div>
+
+              <!-- Dashboard Shell -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 bg-background">
+                <!-- App Sidebar (Desktop) -->
+                <aside class="hidden lg:flex lg:col-span-2 bg-surface border-r border-border p-md flex-col justify-between gap-lg">
+                  <div class="flex flex-col gap-xs">
+                    <div class="px-sm py-xs font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Workspace</div>
+                    <div class="flex items-center gap-sm px-sm py-sm rounded bg-accent text-on-accent">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-sm py-sm rounded text-slate-warm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Stores</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-sm py-sm rounded text-slate-warm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Products</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-sm py-sm rounded text-slate-warm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Orders</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-sm py-sm rounded text-slate-warm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Customers</span>
+                    </div>
+                    <div class="flex items-center gap-sm px-sm py-sm rounded text-slate-warm">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">AI Assistant</span>
+                    </div>
+                  </div>
+                  <div class="p-sm rounded bg-surface-subtle border border-border">
+                    <div class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Active Stores</div>
+                    <div class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">4 Connected</div>
+                  </div>
+                </aside>
+
+                <!-- Main Dashboard Content -->
+                <div class="lg:col-span-10 p-md sm:p-lg flex flex-col gap-lg">
+                  <!-- Dashboard Top Bar -->
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                    <div>
+                      <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Commerce Operations Overview</h2>
+                      <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Unified metrics across 4 active storefronts — Last 30 days</p>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                      <span class="px-sm py-xs rounded bg-surface border border-border font-label text-label-sm text-on-surface" data-design-text-token="label-sm">All Channels</span>
+                      <span class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">+ Add Product</span>
+                    </div>
+                  </div>
+
+                  <!-- KPI Row + AI Insight Card -->
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                    <!-- Total Sales Metric -->
+                    <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Total Sales</span>
+                        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">payments</span>
+                      </div>
+                      <div class="flex items-baseline justify-between gap-sm">
+                        <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$148,920</span>
+                        <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+18.4%</span>
+                      </div>
+                      <span class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">vs. $125,775 previous period</span>
+                    </div>
+
+                    <!-- Total Orders Metric -->
+                    <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-xs">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-md text-slate-warm" data-design-text-token="label-md">Total Orders</span>
+                        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">local_shipping</span>
+                      </div>
+                      <div class="flex items-baseline justify-between gap-sm">
+                        <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">3,412</span>
+                        <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+12.1%</span>
+                      </div>
+                      <span class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">98.4% on-time fulfillment rate</span>
+                    </div>
+
+                    <!-- AI-Generated Business Insight -->
+                    <div class="bg-surface border border-primary rounded-md p-md flex flex-col gap-xs">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-xs font-label text-label-md text-primary" data-design-text-token="label-md">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                          <span>AI Business Insight</span>
+                        </span>
+                        <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+                      </div>
+                      <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                        Ceramic Pour-Over Kit demand rose 24% this week. Restock 120 units before Friday to avoid stockout.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Chart & Product Performance + Inventory Alerts -->
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+                    <!-- Revenue Performance Chart -->
+                    <div class="lg:col-span-7 bg-surface border border-border rounded-md p-md flex flex-col gap-md">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Revenue Performance</h3>
+                          <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Gross merchandise value across connected stores</p>
+                        </div>
+                        <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+$23,145 MoM</span>
+                      </div>
+                      <div class="w-full h-44">
+                        <svg viewBox="0 0 520 150" class="w-full h-full" role="img" aria-label="Revenue performance area chart showing steady upward growth">
+                          <defs>
+                            <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#087F6A" stop-opacity="0.22"></stop>
+                              <stop offset="100%" stop-color="#087F6A" stop-opacity="0.0"></stop>
+                            </linearGradient>
+                          </defs>
+                          <line x1="0" y1="30" x2="520" y2="30" stroke="#E5E9E7" stroke-dasharray="4 4"></line>
+                          <line x1="0" y1="75" x2="520" y2="75" stroke="#E5E9E7" stroke-dasharray="4 4"></line>
+                          <line x1="0" y1="120" x2="520" y2="120" stroke="#E5E9E7"></line>
+                          <path d="M 10 112 L 85 98 L 160 104 L 235 76 L 310 64 L 385 46 L 460 32 L 510 22 L 510 120 L 10 120 Z" fill="url(#revGrad)"></path>
+                          <path d="M 10 112 L 85 98 L 160 104 L 235 76 L 310 64 L 385 46 L 460 32 L 510 22" fill="none" stroke="#087F6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <circle cx="385" cy="46" r="4" fill="#087F6A"></circle>
+                          <circle cx="510" cy="22" r="4.5" fill="#087F6A" stroke="#FFFFFF" stroke-width="2"></circle>
+                          <text x="10" y="142" fill="#64748B" font-size="11" font-family="Inter, sans-serif">Week 1</text>
+                          <text x="160" y="142" fill="#64748B" font-size="11" font-family="Inter, sans-serif">Week 2</text>
+                          <text x="310" y="142" fill="#64748B" font-size="11" font-family="Inter, sans-serif">Week 3</text>
+                          <text x="465" y="142" fill="#64748B" font-size="11" font-family="Inter, sans-serif">Week 4</text>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Product Performance & Inventory Alerts -->
+                    <div class="lg:col-span-5 flex flex-col gap-md">
+                      <!-- Product Performance -->
+                      <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm">
+                        <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Top Product Performance</h3>
+                        <div class="flex flex-col gap-xs">
+                          <div class="flex items-center justify-between py-xs border-b border-border">
+                            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Ceramic Pour-Over Kit</span>
+                            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">418 sold · $28,424</span>
+                          </div>
+                          <div class="flex items-center justify-between py-xs">
+                            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Merino Travel Hoodie</span>
+                            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">294 sold · $22,050</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Inventory Alerts -->
+                      <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm">
+                        <div class="flex items-center justify-between">
+                          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Inventory Alerts</h3>
+                          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 Alerts</span>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                          <div class="flex items-center justify-between">
+                            <span class="font-mono text-mono-sm text-slate-warm tabular-nums" data-design-text-token="mono-sm">SKU-2041 · Pour-Over Kit</span>
+                            <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14 left</span>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <span class="font-mono text-mono-sm text-slate-warm tabular-nums" data-design-text-token="mono-sm">SKU-1189 · Linen Tote</span>
+                            <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3 left</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Recent Orders Table -->
+                  <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-md overflow-hidden">
+                    <div class="px-md py-sm border-b border-border flex items-center justify-between">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Orders</h3>
+                      <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">View all orders</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-left border-collapse">
+                        <thead class="bg-surface-subtle border-b border-border">
+                          <tr>
+                            <th scope="col" class="px-md py-sm">
+                              <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Order ID</span>
+                            </th>
+                            <th scope="col" class="px-md py-sm">
+                              <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Customer</span>
+                            </th>
+                            <th scope="col" class="px-md py-sm">
+                              <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Store</span>
+                            </th>
+                            <th scope="col" class="px-md py-sm">
+                              <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Status</span>
+                            </th>
+                            <th scope="col" class="px-md py-sm text-right">
+                              <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Total</span>
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                          <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                            <td class="px-md py-sm">
+                              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">#MJX-4821</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nadia Al-Mansoor</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Flagship EU</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Fulfilled</span>
+                            </td>
+                            <td class="px-md py-sm text-right">
+                              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">$428.00</span>
+                            </td>
+                          </tr>
+                          <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                            <td class="px-md py-sm">
+                              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">#MJX-4820</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Tariq Haddad</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">MENA Direct</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Processing</span>
+                            </td>
+                            <td class="px-md py-sm text-right">
+                              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">$194.50</span>
+                            </td>
+                          </tr>
+                          <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                            <td class="px-md py-sm">
+                              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">#MJX-4819</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Claire Bennett</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">US Wholesale</span>
+                            </td>
+                            <td class="px-md py-sm">
+                              <span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Awaiting Stock</span>
+                            </td>
+                            <td class="px-md py-sm text-right">
+                              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">$860.00</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Platform Overview Section -->
+      <section id="platform" class="py-2xl lg:py-section bg-surface border-b border-border">
+        <div id="features" class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mb-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance mb-md" data-design-text-token="headline-lg">
+              Your Entire Commerce Operation, Connected.
+            </h2>
+            <p class="font-body text-body-md lg:text-body-lg text-slate-warm text-pretty" data-design-text-token="body-lg">
+              Replace disconnected tools and manual processes with a unified commerce management experience.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <!-- 1. Store Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Store Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Manage multiple stores and centralized configurations.</p>
+              </div>
+            </article>
+
+            <!-- 2. Product Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Product Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Organize products, categories, pricing, and variants.</p>
+              </div>
+            </article>
+
+            <!-- 3. Inventory Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Inventory Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Monitor stock levels and manage inventory movements.</p>
+              </div>
+            </article>
+
+            <!-- 4. Order Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Order Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Track and process orders through their lifecycle.</p>
+              </div>
+            </article>
+
+            <!-- 5. Customer Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Customer Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Centralize customer information and activity.</p>
+              </div>
+            </article>
+
+            <!-- 6. Payment Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Payment Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Monitor payment transactions and statuses.</p>
+              </div>
+            </article>
+
+            <!-- 7. Marketing Management -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-border rounded-md p-lg hover:border-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Marketing Management</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Manage coupons, promotions, and campaigns.</p>
+              </div>
+            </article>
+
+            <!-- 8. AI Commerce Assistant -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-background border border-primary rounded-md p-lg hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI Commerce Assistant</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Use AI-powered tools for content generation and business insights.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI Intelligence Section -->
+      <section id="ai-intelligence" class="py-2xl lg:py-section bg-dark-navy text-on-dark-navy border-b border-dark-navy-muted">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <!-- Left: Copy & 3 Capabilities -->
+            <div class="lg:col-span-5 flex flex-col gap-lg">
+              <div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent text-on-accent font-label text-label-sm uppercase mb-md" data-design-text-token="label-sm">
+                  INTELLIGENCE BUILT INTO COMMERCE
+                </span>
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-navy text-balance mb-md" data-design-text-token="headline-lg">
+                  Move Beyond Manual Commerce Management.
+                </h2>
+                <p class="font-body text-body-md lg:text-body-lg text-accent text-pretty" data-design-text-token="body-lg">
+                  Bring AI-assisted intelligence into everyday business workflows, helping your team work more efficiently and make informed decisions.
+                </p>
+              </div>
+
+              <!-- 3 Interactive AI Capability Selectors -->
+              <div class="flex flex-col gap-sm" role="tablist" aria-label="AI Capabilities">
+                <button type="button" role="tab" aria-selected="true" data-ai-tab="content" class="ai-tab text-left p-md rounded-md bg-dark-navy-muted border border-primary shadow-sm flex items-start gap-md transition-all duration-state-change cursor-pointer">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-md text-on-dark-navy" data-design-text-token="title-md">AI Product Content Generation</div>
+                    <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Draft structured titles, product descriptions, and SEO metadata for team review.</div>
+                  </div>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-ai-tab="insights" class="ai-tab text-left p-md rounded-md bg-dark-navy-muted border border-secondary-text hover:border-accent flex items-start gap-md transition-all duration-state-change cursor-pointer">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-md text-on-dark-navy" data-design-text-token="title-md">Intelligent Commerce Insights</div>
+                    <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Surface sales trends, category velocity, and margin shifts in plain language.</div>
+                  </div>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-ai-tab="recommendations" class="ai-tab text-left p-md rounded-md bg-dark-navy-muted border border-secondary-text hover:border-accent flex items-start gap-md transition-all duration-state-change cursor-pointer">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-accent text-on-accent shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">recommend</span>
+                  </span>
+                  <div>
+                    <div class="font-title text-title-md text-on-dark-navy" data-design-text-token="title-md">AI-Assisted Business Recommendations</div>
+                    <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Review suggested restock quantities and promotional bundles before applying.</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Realistic Dark AI Assistant Interface -->
+            <div class="lg:col-span-7">
+              <div class="bg-dark-navy-muted border border-secondary-text rounded-lg shadow-xl overflow-hidden">
+                <!-- Assistant Header -->
+                <div class="px-lg py-md border-b border-secondary-text bg-dark-navy flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                    </span>
+                    <div>
+                      <div class="font-title text-title-md text-on-dark-navy" data-design-text-token="title-md">MATJARIX AI Assistant</div>
+                      <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Human-reviewed suggestions · Workspace connected</div>
+                    </div>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Draft Mode</span>
+                </div>
+
+                <!-- Conversation & Generated Output -->
+                <div class="p-lg flex flex-col gap-lg">
+                  <!-- User Prompt Bubble -->
+                  <div class="flex justify-end">
+                    <div class="bg-primary text-on-primary rounded-md px-md py-sm max-w-md">
+                      <p id="ai-prompt-text" class="font-body text-body-sm" data-design-text-token="body-sm">
+                        Generate a clear product description and highlight key specs for our Ceramic Pour-Over Kit (SKU-2041).
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Assistant Response Card -->
+                  <div class="bg-dark-navy border border-secondary-text rounded-md p-md flex flex-col gap-md">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span id="ai-output-badge" class="font-label text-label-sm text-accent uppercase" data-design-text-token="label-sm">Generated Product Content</span>
+                      <span class="font-mono text-mono-sm text-muted-text whitespace-nowrap shrink-0" data-design-text-token="mono-sm">SKU-2041</span>
+                    </div>
+
+                    <div id="ai-output-body" class="flex flex-col gap-sm">
+                      <div class="font-title text-title-md text-on-dark-navy text-balance" data-design-text-token="title-md">Artisan Ceramic Pour-Over Coffee Kit</div>
+                      <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">
+                        Hand-glazed stoneware dripper paired with a 600ml borosilicate carafe. Engineered for even thermal retention and clean extraction across single-origin roasts.
+                      </p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">
+                        <div class="bg-dark-navy-muted border border-secondary-text rounded p-sm">
+                          <div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Suggested Category</div>
+                          <div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">Brewing Equipment</div>
+                        </div>
+                        <div class="bg-dark-navy-muted border border-secondary-text rounded p-sm">
+                          <div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">SEO Keywords</div>
+                          <div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">ceramic dripper, pour over</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Suggested Actions (Human-in-the-loop) -->
+                    <div class="pt-sm border-t border-secondary-text flex flex-wrap items-center justify-between gap-sm">
+                      <div class="flex flex-wrap items-center gap-xs">
+                        <span class="px-sm py-xs rounded bg-dark-navy-muted border border-secondary-text font-label text-label-sm text-on-dark-navy" data-design-text-token="label-sm">Refine tone</span>
+                        <span class="px-sm py-xs rounded bg-dark-navy-muted border border-secondary-text font-label text-label-sm text-on-dark-navy" data-design-text-token="label-sm">Translate to Arabic</span>
+                      </div>
+                      <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm transition-colors duration-state-change cursor-pointer" data-design-text-token="label-sm">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                        <span>Review &amp; Apply</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. How It Works -->
+      <section id="how-it-works" class="py-2xl lg:py-section bg-background border-b border-border">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mb-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance" data-design-text-token="headline-lg">
+              From Setup to Smarter Commerce Operations.
+            </h2>
+          </div>
+
+          <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <!-- Step 01 -->
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center px-sm py-xs rounded bg-accent text-on-accent font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">01</span>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">workspaces</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Create Your Workspace</h3>
+              <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Set up your MATJARIX account and business environment.</p>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center px-sm py-xs rounded bg-accent text-on-accent font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">02</span>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">link</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Connect Your Store</h3>
+              <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Configure your store and relevant commerce integrations.</p>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center px-sm py-xs rounded bg-accent text-on-accent font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">03</span>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">tune</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Manage Your Operations</h3>
+              <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Control products, inventory, orders, and customers.</p>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center px-sm py-xs rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">04</span>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">trending_up</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Grow with Intelligence</h3>
+              <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Use analytics, automation, and AI-assisted capabilities.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Business Benefits Section -->
+      <section id="benefits" class="py-2xl lg:py-section bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mb-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance" data-design-text-token="headline-lg">
+              Built to Simplify the Way You Run Commerce.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <!-- Outcome 1 -->
+            <div class="bg-background border border-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Centralized Management</h3>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Manage essential operations in one workspace.</p>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">hub</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">4 Storefronts · 1 Unified Catalog</span>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Synced</span>
+              </div>
+            </div>
+
+            <!-- Outcome 2 -->
+            <div class="bg-background border border-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Operational Efficiency</h3>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Reduce repetitive administrative work.</p>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">bolt</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Order Routing &amp; Stock Updates</span>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Automated</span>
+              </div>
+            </div>
+
+            <!-- Outcome 3 -->
+            <div class="bg-background border border-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Business Visibility</h3>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Access meaningful operational and sales information.</p>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">monitoring</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Net Margin · 34.2% Across Channels</span>
+                </div>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Live</span>
+              </div>
+            </div>
+
+            <!-- Outcome 4 -->
+            <div class="bg-background border border-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Intelligent Workflows</h3>
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Introduce AI assistance into relevant processes.</p>
+              </div>
+              <div class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">AI Copy &amp; Demand Forecasts</span>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Assisted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Integrations Section -->
+      <section id="integrations" class="py-2xl lg:py-section bg-background border-b border-border">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mx-auto text-center mb-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance mb-md" data-design-text-token="headline-lg">
+              Connect Your Commerce Ecosystem.
+            </h2>
+            <p class="font-body text-body-md lg:text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+              Integrate payment, shipping, storefront, and analytics services into one synchronized MATJARIX operational hub.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <div class="bg-surface border border-border rounded-md p-lg flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Payment Gateways</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Connect supported payment processors to reconcile settlements and transaction statuses.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-lg flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Shipping Providers</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Sync carrier tracking, fulfillment milestones, and regional delivery workflows.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-lg flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Marketing Platforms</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Coordinate promotional campaigns, discount codes, and customer lifecycle outreach.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-lg flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Storefront Platforms</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Unify product catalogs, inventory counts, and incoming orders across sales channels.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-lg flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Analytics Tools</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Streamline reporting with unified revenue, conversion, and cohort performance data.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-border rounded-md p-lg flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apps</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Business Applications</h3>
+                <p class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Connect accounting, ERP, and back-office tools to keep operational records aligned.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Pricing Section -->
+      <section id="pricing" class="py-2xl lg:py-section bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mx-auto text-center mb-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance mb-md" data-design-text-token="headline-lg">
+              Plans That Grow With Your Business.
+            </h2>
+            <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+              Flexible tiers structured for emerging merchants, multi-store brands, and enterprise commerce teams.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Starter -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-background border border-border rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Starter</h3>
+                  <p class="font-body text-body-sm text-slate-warm mt-xs" data-design-text-token="body-sm">Essential workspace for single-store teams launching structured operations.</p>
+                </div>
+                <div class="py-md border-y border-border">
+                  <div class="font-headline text-headline-md text-dark-navy tabular-nums" data-design-text-token="headline-md">$[Price] <span class="font-body text-body-sm text-slate-warm">/ month</span></div>
+                  <div class="font-label text-label-sm text-slate-warm mt-xs" data-design-text-token="label-sm">Pricing placeholder — pending approval</div>
+                </div>
+                <ul class="flex flex-col gap-sm">
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Store limits: [X Stores]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>User limits: [X Team Users]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>AI usage allowance: [Starter AI Quota]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Support level: Standard Email Support</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Core product, inventory &amp; order management</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#cta-final" class="w-full inline-flex items-center justify-center px-lg py-md rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle hover:border-border-strong font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                  Get Started
+                </a>
+              </footer>
+            </article>
+
+            <!-- Professional (Highlighted) -->
+            <article data-component-id="card-action-featured" data-component-type="card" data-component-variant="action" class="h-full bg-surface border-2 border-primary rounded-lg p-xl shadow-md flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <div>
+                  <div class="flex items-center justify-between gap-sm">
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Professional</h3>
+                    <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Recommended</span>
+                  </div>
+                  <p class="font-body text-body-sm text-slate-warm mt-xs" data-design-text-token="body-sm">Complete multi-store operations with expanded AI-assisted workflows.</p>
+                </div>
+                <div class="py-md border-y border-border">
+                  <div class="font-headline text-headline-md text-dark-navy tabular-nums" data-design-text-token="headline-md">$[Price] <span class="font-body text-body-sm text-slate-warm">/ month</span></div>
+                  <div class="font-label text-label-sm text-slate-warm mt-xs" data-design-text-token="label-sm">Pricing placeholder — pending approval</div>
+                </div>
+                <ul class="flex flex-col gap-sm">
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Store limits: [Y Stores]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>User limits: [Y Team Users]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>AI usage allowance: [Expanded AI Quota]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Support level: Priority Support</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Marketing campaigns, analytics &amp; integrations</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#cta-final" class="w-full inline-flex items-center justify-center px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change shadow-sm" data-design-text-token="label-lg">
+                  Get Started
+                </a>
+              </footer>
+            </article>
+
+            <!-- Enterprise -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-background border border-border rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Enterprise</h3>
+                  <p class="font-body text-body-sm text-on-surface mt-xs" data-design-text-token="body-sm">Tailored scale, governance, and dedicated onboarding for high-volume organizations.</p>
+                </div>
+                <div class="py-md border-y border-border">
+                  <div class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">Custom</div>
+                  <div class="font-label text-label-sm text-on-surface mt-xs" data-design-text-token="label-sm">Custom quote placeholder — pending approval</div>
+                </div>
+                <ul class="flex flex-col gap-sm">
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Store limits: [Custom Store Allocation]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>User limits: [Custom Seat Allocation]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>AI usage allowance: [Custom AI Allowance]</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Support level: Dedicated Account Support</span>
+                  </li>
+                  <li class="flex items-center gap-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                    <span>Custom integrations &amp; workspace onboarding</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#cta-final" class="w-full inline-flex items-center justify-center px-lg py-md rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle hover:border-border-strong font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                  Get Started
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. FAQ Section -->
+      <section id="faq" class="py-2xl lg:py-section bg-background border-b border-border">
+        <div class="max-w-3xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="text-center mb-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance mb-sm" data-design-text-token="headline-lg">
+              Frequently Asked Questions
+            </h2>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              Clear answers about MATJARIX capabilities, multi-store operations, and getting started.
+            </p>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-md">
+            <details name="faq-group" open class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What is MATJARIX?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  MATJARIX is an AI-powered e-commerce management platform developed by Velnix Solutions that centralizes stores, products, inventory, orders, customers, payments, marketing, and business analytics in one workspace.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Who can use MATJARIX?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  MATJARIX is designed for e-commerce businesses, multi-store operators, retail teams, and growing brands that want to replace fragmented tools with one centralized commerce workspace.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Can I manage multiple stores?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  Yes. MATJARIX supports centralized multi-store management, allowing your team to configure storefronts, products, inventory, and orders from a single workspace.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Does MATJARIX support inventory management?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  Yes. You can monitor stock levels, receive low-stock alerts, and track inventory movements across your connected products and variants.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What AI features are available?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  MATJARIX includes an AI Commerce Assistant for AI product content generation, intelligent commerce insights, and AI-assisted business recommendations that your team can review and apply.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Can I integrate payment and shipping services?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  Yes. MATJARIX connects with supported payment gateways, shipping providers, storefront platforms, marketing tools, and analytics services.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Is MATJARIX suitable for growing businesses?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  Yes. MATJARIX scales cleanly from a single storefront to multi-store operations with structured plans tailored for growing teams and enterprise requirements.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group bg-surface border border-border open:border-primary rounded-md overflow-hidden transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-md p-lg cursor-pointer list-none select-none hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How can I get started?</span>
+                <span class="material-symbols-outlined text-slate-warm group-open:text-primary transition-transform duration-surface-enter group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-lg pb-lg pt-sm border-t border-border bg-surface">
+                <p class="font-body text-body-md text-slate-warm" data-design-text-token="body-md">
+                  Select a plan to create your MATJARIX workspace, connect your first store, and start managing products, inventory, and orders in minutes.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Final Conversion Section -->
+      <section id="cta-final" class="py-2xl lg:py-section bg-dark-navy text-on-dark-navy">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-lg">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-navy text-balance" data-design-text-token="headline-lg">
+                Bring Your Commerce Operations Together.
+              </h2>
+              <p class="font-body text-body-md lg:text-body-lg text-accent max-w-xl text-pretty" data-design-text-token="body-lg">
+                Build a more organized, intelligent, and efficient way to manage your e-commerce business with MATJARIX.
+              </p>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-md pt-xs">
+                <a href="#pricing" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#footer" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-dark-navy-muted text-on-dark-navy border border-secondary-text hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact Sales</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Polished Product-Focused Visual -->
+            <div class="lg:col-span-5">
+              <div class="bg-dark-navy-muted border border-secondary-text rounded-lg p-lg flex flex-col gap-md">
+                <div class="flex items-center justify-between border-b border-secondary-text pb-sm">
+                  <span class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">MATJARIX Workspace Readiness</span>
+                  <span class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Enterprise Ready</span>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                  <div class="bg-dark-navy rounded p-md">
+                    <div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Catalog Sync</div>
+                    <div class="font-title text-title-lg text-on-dark-navy mt-xs tabular-nums" data-design-text-token="title-lg">Unified</div>
+                  </div>
+                  <div class="bg-dark-navy rounded p-md">
+                    <div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Order Lifecycle</div>
+                    <div class="font-title text-title-lg text-on-dark-navy mt-xs tabular-nums" data-design-text-token="title-lg">Real-Time</div>
+                  </div>
+                  <div class="bg-dark-navy rounded p-md">
+                    <div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Inventory Control</div>
+                    <div class="font-title text-title-lg text-on-dark-navy mt-xs tabular-nums" data-design-text-token="title-lg">Tracked</div>
+                  </div>
+                  <div class="bg-dark-navy rounded p-md">
+                    <div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">AI Assistant</div>
+                    <div class="font-title text-title-lg text-on-dark-navy mt-xs tabular-nums" data-design-text-token="title-lg">Built-In</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 13. Footer -->
+    <footer id="footer" class="bg-dark-navy-muted text-on-dark-navy border-t border-secondary-text pt-2xl pb-xl">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-xl pb-2xl border-b border-secondary-text">
+          <!-- Brand Column -->
+          <div class="sm:col-span-2 flex flex-col gap-md">
+            <a href="#top" class="inline-flex items-center gap-sm">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+                <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+              </svg>
+              <span class="font-headline text-title-lg text-on-dark-navy" data-design-text-token="title-lg">MATJARIX</span>
+            </a>
+            <p class="font-body text-body-sm text-muted-text max-w-xs" data-design-text-token="body-sm">
+              An intelligent platform for modern commerce management.
+            </p>
+          </div>
+
+          <!-- Platform -->
+          <div class="flex flex-col gap-sm">
+            <h3 class="font-label text-label-sm text-on-dark-navy uppercase" data-design-text-token="label-sm">Platform</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#platform" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Overview</a></li>
+              <li><a href="#features" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Features</a></li>
+              <li><a href="#ai-intelligence" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">AI Assistant</a></li>
+              <li><a href="#integrations" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Integrations</a></li>
+              <li><a href="#pricing" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Pricing</a></li>
+            </ul>
+          </div>
+
+          <!-- Solutions -->
+          <div class="flex flex-col gap-sm">
+            <h3 class="font-label text-label-sm text-on-dark-navy uppercase" data-design-text-token="label-sm">Solutions</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#platform" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Store Management</a></li>
+              <li><a href="#platform" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Product Management</a></li>
+              <li><a href="#platform" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Inventory Management</a></li>
+              <li><a href="#platform" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Order Management</a></li>
+              <li><a href="#benefits" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Business Analytics</a></li>
+            </ul>
+          </div>
+
+          <!-- Resources -->
+          <div class="flex flex-col gap-sm">
+            <h3 class="font-label text-label-sm text-on-dark-navy uppercase" data-design-text-token="label-sm">Resources</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#how-it-works" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Documentation</a></li>
+              <li><a href="#faq" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Help Center</a></li>
+              <li><a href="#cta-final" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Contact</a></li>
+              <li><a href="#faq" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">FAQs</a></li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div class="flex flex-col gap-sm">
+            <h3 class="font-label text-label-sm text-on-dark-navy uppercase" data-design-text-token="label-sm">Company</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#top" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">About Velnix Solutions</a></li>
+              <li><a href="#footer" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Privacy Policy</a></li>
+              <li><a href="#footer" class="font-body text-body-sm text-muted-text hover:text-accent transition-colors" data-design-text-token="body-sm">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-lg flex flex-col sm:flex-row items-center justify-between gap-sm">
+          <p class="font-body text-body-sm text-muted-text text-center sm:text-left" data-design-text-token="body-sm">
+            © 2026 MATJARIX. Developed by Velnix Solutions. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Desktop Dropdowns
+      var dropdowns = document.querySelectorAll('[data-dropdown]');
+      function closeAllDropdowns() {
+        dropdowns.forEach(function (dd) {
+          var trigger = dd.querySelector('[data-dropdown-trigger]');
+          var menu = dd.querySelector('[data-dropdown-menu]');
+          var icon = dd.querySelector('[data-dropdown-icon]');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          if (menu) menu.classList.add('hidden');
+          if (icon) icon.style.transform = '';
+        });
+      }
+
+      dropdowns.forEach(function (dd) {
+        var trigger = dd.querySelector('[data-dropdown-trigger]');
+        var menu = dd.querySelector('[data-dropdown-menu]');
+        var icon = dd.querySelector('[data-dropdown-icon]');
+        if (!trigger || !menu) return;
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = !menu.classList.contains('hidden');
+          closeAllDropdowns();
+          if (!isOpen) {
+            menu.classList.remove('hidden');
+            trigger.setAttribute('aria-expanded', 'true');
+            if (icon) icon.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+
+      document.addEventListener('click', closeAllDropdowns);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllDropdowns();
+          closeMobileDrawer();
+        }
+      });
+
+      // Mobile Navigation Drawer
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+
+      function closeMobileDrawer() {
+        if (!mobileDrawer || !mobileBtn) return;
+        mobileDrawer.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        if (mobileIcon) mobileIcon.textContent = 'menu';
+      }
+
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileDrawer.classList.contains('hidden');
+          if (isHidden) {
+            mobileDrawer.classList.remove('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            if (mobileIcon) mobileIcon.textContent = 'close';
+          } else {
+            closeMobileDrawer();
+          }
+        });
+
+        mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', closeMobileDrawer);
+        });
+      }
+
+      // AI Assistant Capability Tabs
+      var aiTabs = document.querySelectorAll('[data-ai-tab]');
+      var aiPrompt = document.getElementById('ai-prompt-text');
+      var aiBadge = document.getElementById('ai-output-badge');
+      var aiBody = document.getElementById('ai-output-body');
+
+      var aiContent = {
+        content: {
+          prompt: 'Generate a clear product description and highlight key specs for our Ceramic Pour-Over Kit (SKU-2041).',
+          badge: 'Generated Product Content',
+          html: '<div class="font-title text-title-md text-on-dark-navy text-balance" data-design-text-token="title-md">Artisan Ceramic Pour-Over Coffee Kit</div>' +
+                '<p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Hand-glazed stoneware dripper paired with a 600ml borosilicate carafe. Engineered for even thermal retention and clean extraction across single-origin roasts.</p>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">' +
+                '<div class="bg-dark-navy-muted border border-secondary-text rounded p-sm"><div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Suggested Category</div><div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">Brewing Equipment</div></div>' +
+                '<div class="bg-dark-navy-muted border border-secondary-text rounded p-sm"><div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">SEO Keywords</div><div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">ceramic dripper, pour over</div></div>' +
+                '</div>'
+        },
+        insights: {
+          prompt: 'Summarize top revenue drivers and category velocity across all connected stores for the past 30 days.',
+          badge: 'Intelligent Commerce Insights',
+          html: '<div class="font-title text-title-md text-on-dark-navy text-balance" data-design-text-token="title-md">30-Day Channel &amp; Category Summary</div>' +
+                '<p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Flagship EU grew 21.4% month-over-month, led by Brewing Equipment. Average order value increased from $74.20 to $81.60 following bundle promotions.</p>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">' +
+                '<div class="bg-dark-navy-muted border border-secondary-text rounded p-sm"><div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Top Growth Channel</div><div class="font-label text-label-md text-on-dark-navy tabular-nums" data-design-text-token="label-md">Flagship EU (+21.4%)</div></div>' +
+                '<div class="bg-dark-navy-muted border border-secondary-text rounded p-sm"><div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Avg. Order Value</div><div class="font-label text-label-md text-on-dark-navy tabular-nums" data-design-text-token="label-md">$81.60 (+9.9%)</div></div>' +
+                '</div>'
+        },
+        recommendations: {
+          prompt: 'Which SKUs need attention this week based on current stock levels and order velocity?',
+          badge: 'AI-Assisted Business Recommendations',
+          html: '<div class="font-title text-title-md text-on-dark-navy text-balance" data-design-text-token="title-md">Prioritized Restock &amp; Bundle Actions</div>' +
+                '<p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Two high-velocity SKUs are projected to reach zero stock within 6 days. Review suggested purchase order quantities before approving.</p>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">' +
+                '<div class="bg-dark-navy-muted border border-secondary-text rounded p-sm"><div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">SKU-2041 (14 left)</div><div class="font-label text-label-md text-on-dark-navy tabular-nums" data-design-text-token="label-md">Suggest reorder: 120 units</div></div>' +
+                '<div class="bg-dark-navy-muted border border-secondary-text rounded p-sm"><div class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">SKU-1189 (3 left)</div><div class="font-label text-label-md text-on-dark-navy tabular-nums" data-design-text-token="label-md">Suggest reorder: 80 units</div></div>' +
+                '</div>'
+        }
+      };
+
+      aiTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-ai-tab');
+          var data = aiContent[key];
+          if (!data) return;
+
+          aiTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary', 'shadow-sm');
+            t.classList.add('border-secondary-text');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('border-secondary-text');
+          tab.classList.add('border-primary', 'shadow-sm');
+
+          if (aiPrompt) aiPrompt.textContent = data.prompt;
+          if (aiBadge) aiBadge.textContent = data.badge;
+          if (aiBody) aiBody.innerHTML = data.html;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
