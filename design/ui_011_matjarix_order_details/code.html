@@ -1,0 +1,901 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order #ORD-88413 — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <!-- Active: Orders -->
+        <a href="../ui-010/MATJARIXOrders.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="#customers" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="#payments" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search products, orders, customers" placeholder="Search products, orders, customers..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="northside">Northside Flagship</option>
+            <option value="gcc">GCC Online Store</option>
+            <option value="eu" selected>EU Direct</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-lg">
+
+        <!-- Toast Notification -->
+        <div id="details-toast" role="status" aria-live="polite" class="hidden rounded-md p-md border border-primary bg-accent text-on-accent items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <p id="details-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Order updated.</p>
+          </div>
+          <button id="details-toast-close" type="button" aria-label="Dismiss notification" class="text-on-accent hover:text-dark-navy cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-xs font-label text-label-sm text-slate-warm">
+              <a href="../ui-004/MATJARIXDashboard.html" class="hover:text-primary" data-design-text-token="label-sm">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <a href="../ui-010/MATJARIXOrders.html" class="hover:text-primary" data-design-text-token="label-sm">Orders</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-background" data-design-text-token="label-sm">Order Details</span>
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-navy tabular-nums" data-design-text-token="headline-lg">Order #ORD-88413</h1>
+              <span id="header-order-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">autorenew</span>
+                <span>Processing</span>
+              </span>
+            </div>
+
+            <p class="font-body text-body-sm text-slate-warm tabular-nums text-balance" data-design-text-token="body-sm">
+              Mar 29, 2026 · 12:18  ·  Elena Rostova  ·  Store: EU Direct
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <a href="../ui-010/MATJARIXOrders.html" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to Orders</span>
+            </a>
+
+            <button id="print-invoice-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+              <span data-design-text-token="label-md">Print Invoice</span>
+            </button>
+
+            <div class="relative">
+              <button id="header-more-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-xs px-md py-sm rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-md whitespace-nowrap cursor-pointer">
+                <span data-design-text-token="label-md">More Actions</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="header-more-menu" class="hidden absolute right-0 mt-2 w-48 bg-surface border border-border rounded-md shadow-lg py-xs z-40">
+                <button type="button" id="menu-duplicate-btn" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle cursor-pointer">Duplicate Order</button>
+                <button type="button" id="menu-export-btn" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle cursor-pointer">Export Order Details</button>
+                <div class="border-t border-border my-xs"></div>
+                <button type="button" id="menu-refund-btn" class="w-full text-left px-md py-xs font-body text-body-sm text-warning hover:bg-warning-container cursor-pointer">Process Refund</button>
+                <button type="button" id="menu-cancel-btn" class="w-full text-left px-md py-xs font-body text-body-sm text-error hover:bg-error-container cursor-pointer">Cancel Order</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. Two-Column Layout (~68% Main Content / ~32% Right Sidebar) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- Left Main Column (8 cols) -->
+          <div class="lg:col-span-8 min-w-0 flex flex-col gap-lg">
+
+            <!-- 4. Order Overview -->
+            <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <h2 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Order Overview</h2>
+                <span class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">Channel: Web Storefront</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Order Status</span>
+                  <div id="ov-order-badge" class="flex items-center">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">autorenew</span>Processing
+                    </span>
+                  </div>
+                  <span class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">Updated Mar 29 · 12:30</span>
+                </div>
+
+                <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Payment Status</span>
+                  <div id="ov-payment-badge" class="flex items-center">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>Paid
+                    </span>
+                  </div>
+                  <span class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">Confirmed Mar 29 · 12:19</span>
+                </div>
+
+                <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Fulfillment Status</span>
+                  <div id="ov-fulfill-badge" class="flex items-center">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">pending_actions</span>Part. Fulfilled
+                    </span>
+                  </div>
+                  <span id="ov-fulfill-time" class="font-body text-body-sm text-slate-warm tabular-nums" data-design-text-token="body-sm">1 of 2 items packed</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 6. Order Items -->
+            <section class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+              <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm">
+                <h2 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Order Items</h2>
+                <span class="font-label text-label-md text-secondary-text tabular-nums" data-design-text-token="label-md">2 line items · 3 units</span>
+              </div>
+
+              <!-- Desktop/Tablet Items Table -->
+              <div class="hidden md:block w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-subtle border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Product</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">SKU</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Variant</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Unit Price</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Qty</th>
+                      <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border">
+                    <tr>
+                      <td class="px-md py-sm">
+                        <div class="flex items-center gap-sm">
+                          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-background border border-border text-dark-navy shrink-0">
+                            <span class="material-symbols-outlined text-body-md" aria-hidden="true">headphones</span>
+                          </span>
+                          <span class="font-label text-label-md text-dark-navy whitespace-nowrap" data-design-text-token="label-md">AeroPulse ANC Headphones</span>
+                        </div>
+                      </td>
+                      <td class="px-sm py-sm font-mono text-mono-sm text-secondary-text whitespace-nowrap" data-design-text-token="mono-sm">AUD-ANC-401</td>
+                      <td class="px-sm py-sm font-body text-body-sm text-secondary-text whitespace-nowrap" data-design-text-token="body-sm">Matte Black</td>
+                      <td class="px-sm py-sm font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">$249.00</td>
+                      <td class="px-sm py-sm font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">1</td>
+                      <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap" data-design-text-token="label-md">$249.00</td>
+                    </tr>
+                    <tr>
+                      <td class="px-md py-sm">
+                        <div class="flex items-center gap-sm">
+                          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-background border border-border text-dark-navy shrink-0">
+                            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cable</span>
+                          </span>
+                          <span class="font-label text-label-md text-dark-navy whitespace-nowrap" data-design-text-token="label-md">Nomad USB-C Hub 8-in-1</span>
+                        </div>
+                      </td>
+                      <td class="px-sm py-sm font-mono text-mono-sm text-secondary-text whitespace-nowrap" data-design-text-token="mono-sm">ACC-HUB-118</td>
+                      <td class="px-sm py-sm font-body text-body-sm text-secondary-text whitespace-nowrap" data-design-text-token="body-sm">Space Gray</td>
+                      <td class="px-sm py-sm font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">$34.75</td>
+                      <td class="px-sm py-sm font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">2</td>
+                      <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap" data-design-text-token="label-md">$69.50</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Mobile Items Cards -->
+              <div class="md:hidden divide-y divide-border">
+                <div class="p-md flex items-center justify-between gap-sm">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">AeroPulse ANC Headphones</p>
+                    <p class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">AUD-ANC-401 · Matte Black · Qty 1</p>
+                  </div>
+                  <span class="font-label text-label-md text-dark-navy tabular-nums shrink-0">$249.00</span>
+                </div>
+                <div class="p-md flex items-center justify-between gap-sm">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">Nomad USB-C Hub 8-in-1</p>
+                    <p class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">ACC-HUB-118 · Space Gray · Qty 2</p>
+                  </div>
+                  <span class="font-label text-label-md text-dark-navy tabular-nums shrink-0">$69.50</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 10. Billing and Shipping Addresses -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-md items-stretch">
+              <div class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-sm h-full">
+                <div class="flex items-center gap-sm border-b border-border pb-sm">
+                  <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">receipt</span>
+                  <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Billing Address</h2>
+                </div>
+                <div class="font-body text-body-sm text-on-surface flex flex-col gap-xs" data-design-text-token="body-sm">
+                  <p class="font-label text-label-md text-dark-navy">Elena Rostova</p>
+                  <p>Sveavägen 44, Floor 3</p>
+                  <p>Stockholm, 111 34</p>
+                  <p>Sweden</p>
+                  <p class="text-secondary-text tabular-nums">+46 70 412 8890</p>
+                </div>
+              </div>
+
+              <div class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-sm h-full">
+                <div class="flex items-center justify-between gap-sm border-b border-border pb-sm">
+                  <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">local_shipping</span>
+                    <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Shipping Address</h2>
+                  </div>
+                  <button id="edit-shipping-addr-btn" type="button" class="font-label text-label-sm text-primary hover:text-primary-hover cursor-pointer" data-design-text-token="label-sm">Edit</button>
+                </div>
+                <div class="font-body text-body-sm text-on-surface flex flex-col gap-xs" data-design-text-token="body-sm">
+                  <p class="font-label text-label-md text-dark-navy">Elena Rostova (NordicTech AB)</p>
+                  <p>Kungsgatan 18, Suite 402</p>
+                  <p>Stockholm, 111 35</p>
+                  <p>Sweden</p>
+                  <p class="text-secondary-text tabular-nums">+46 70 412 8890</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 11. Order Activity Timeline -->
+            <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+              <h2 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Order Activity Timeline</h2>
+              <ol id="activity-timeline" class="flex flex-col gap-md border-l-2 border-border pl-md ml-xs"></ol>
+            </section>
+
+            <!-- 12. Internal Notes & 13. Customer Communication -->
+            <div class="flex flex-col gap-md">
+              <!-- Internal Notes -->
+              <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Internal Notes</h2>
+                  <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Team Only</span>
+                </div>
+                <div id="internal-notes-list" class="flex flex-col gap-sm"></div>
+                <div class="flex flex-col gap-xs pt-xs border-t border-border">
+                  <label for="new-note-input" class="sr-only">Add internal note</label>
+                  <textarea id="new-note-input" rows="2" placeholder="Add a private note for your team..." class="w-full px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary"></textarea>
+                  <button id="add-note-btn" type="button" class="self-end px-md py-xs rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-sm cursor-pointer">Add Note</button>
+                </div>
+              </section>
+
+              <!-- Customer Communication -->
+              <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Customer Communication</h2>
+                  <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Email Active</span>
+                </div>
+                <div id="comm-history" class="flex flex-col gap-sm">
+                  <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-xs">
+                      <span class="font-label text-label-sm text-dark-navy">Order Confirmation</span>
+                      <span class="font-label text-label-sm text-success">Delivered</span>
+                    </div>
+                    <p class="font-body text-body-sm text-slate-warm text-balance">Sent to e.rostova@nordictech.eu · Mar 29, 12:19</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-xs pt-xs border-t border-border">
+                  <button id="send-shipping-email-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Send Shipping Update</button>
+                  <button id="send-delivery-email-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Send Delivery Notice</button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Right Sidebar (4 cols ~32%) -->
+          <aside class="lg:col-span-4 min-w-0 flex flex-col gap-lg">
+
+            <!-- 7. Pricing & Order Summary -->
+            <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-sm">
+              <h2 class="font-title text-title-md text-dark-navy border-b border-border pb-sm" data-design-text-token="title-md">Order Summary</h2>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="text-secondary-text">Subtotal (3 items)</span>
+                <span class="font-body text-on-surface tabular-nums">$318.50</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="text-secondary-text">Discount</span>
+                <span class="font-body text-on-surface tabular-nums">—</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="text-secondary-text">Shipping (DHL Express)</span>
+                <span class="font-body text-on-surface tabular-nums">$15.00</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="text-secondary-text">VAT / Tax</span>
+                <span class="font-body text-on-surface tabular-nums">$24.00</span>
+              </div>
+              <div class="border-t border-border pt-sm mt-xs flex items-center justify-between">
+                <span class="font-label text-label-lg text-dark-navy">Total Amount</span>
+                <span class="font-title text-title-lg text-dark-navy tabular-nums">$357.50</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm pt-xs">
+                <span class="text-secondary-text">Amount Paid</span>
+                <span id="summary-paid" class="font-label text-label-md text-success tabular-nums">$357.50</span>
+              </div>
+              <div id="summary-refunded-row" class="hidden items-center justify-between text-body-sm">
+                <span class="text-secondary-text">Refunded</span>
+                <span id="summary-refunded" class="font-label text-label-md text-error tabular-nums">$0.00</span>
+              </div>
+            </section>
+
+            <!-- 5. Customer Information -->
+            <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Customer</h2>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Returning</span>
+              </div>
+              <div>
+                <p class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Elena Rostova</p>
+                <p class="font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">CUST-2049 · 4 previous orders</p>
+              </div>
+              <div class="text-body-sm text-secondary-text flex flex-col gap-xs pt-xs border-t border-border">
+                <span>e.rostova@nordictech.eu</span>
+                <span class="tabular-nums">+46 70 412 8890</span>
+              </div>
+              <button id="view-customer-btn" type="button" class="mt-xs w-full px-md py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">View Customer Profile</button>
+            </section>
+
+            <!-- 8. Payment Information -->
+            <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Payment</h2>
+                <span id="pay-card-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+              </div>
+              <div class="text-body-sm flex flex-col gap-xs">
+                <div class="flex justify-between"><span class="text-secondary-text">Method</span><span class="font-label text-on-surface">Visa •••• 4821</span></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Transaction ID</span><span class="font-mono text-mono-sm text-on-surface">TXN-9948210</span></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Date</span><span class="text-on-surface tabular-nums">Mar 29, 12:19</span></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-xs pt-sm border-t border-border">
+                <button id="view-txn-btn" type="button" class="w-full px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">View Transaction</button>
+                <button id="open-refund-btn" type="button" class="w-full px-sm py-xs rounded border border-border bg-surface text-warning hover:bg-warning-container font-label text-label-sm cursor-pointer">Process Refund</button>
+              </div>
+            </section>
+
+            <!-- 9. Shipping & Fulfillment -->
+            <section class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col gap-sm">
+              <div class="flex flex-col items-start gap-xs">
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Shipping &amp; Fulfillment</h2>
+                <span id="ship-card-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Part. Fulfilled</span>
+              </div>
+              <div class="text-body-sm flex flex-col gap-xs">
+                <div class="flex justify-between"><span class="text-secondary-text">Carrier</span><span class="font-label text-on-surface">DHL Express</span></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Tracking</span><a id="tracking-link" href="#tracking" class="font-mono text-mono-sm text-primary hover:underline">DHL-774920184</a></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Est. Delivery</span><span class="text-on-surface tabular-nums">Apr 2, 2026</span></div>
+              </div>
+              <div class="flex flex-col gap-xs pt-sm border-t border-border">
+                <button id="fulfill-primary-btn" type="button" class="w-full px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Create Shipment</button>
+                <button id="mark-delivered-btn" type="button" class="hidden w-full px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Confirm Delivery &amp; Complete</button>
+              </div>
+            </section>
+
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Refund Dialog -->
+  <div id="refund-modal" role="dialog" aria-modal="true" aria-labelledby="refund-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div>
+        <h2 id="refund-modal-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Process Refund</h2>
+        <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Maximum refundable amount for #ORD-88413 is $357.50.</p>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="refund-amount-input" class="font-label text-label-md text-on-surface">Refund Amount (USD)</label>
+        <input id="refund-amount-input" type="number" step="0.01" min="0.01" max="357.50" value="69.50" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+      </div>
+      <div class="flex flex-col gap-xs">
+        <label for="refund-reason-select" class="font-label text-label-md text-on-surface">Reason</label>
+        <select id="refund-reason-select" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+          <option value="Partial item return">Partial item return</option>
+          <option value="Damaged in transit">Damaged in transit</option>
+          <option value="Customer requested cancellation">Customer requested cancellation</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button id="refund-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="refund-confirm-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">Confirm Refund</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Order Confirmation Dialog -->
+  <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-container text-on-error-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div>
+          <h2 id="cancel-modal-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Cancel Order #ORD-88413</h2>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Cancelling this order stops fulfillment. Any payment refund must be processed separately.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button id="cancel-keep-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Keep Order</button>
+        <button id="cancel-confirm-btn" type="button" class="px-md py-sm rounded bg-error text-on-error hover:opacity-90 font-label text-label-lg cursor-pointer">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- Shared App Shell ---
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileDrawerOverlay.classList.remove('hidden');
+      });
+      function closeMobileDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileDrawerOverlay.classList.add('hidden');
+      }
+      mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      mobileDrawerOverlay.addEventListener('click', closeMobileDrawer);
+
+      let isCollapsed = false;
+      collapseBtn.addEventListener('click', () => {
+        isCollapsed = !isCollapsed;
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        sidebar.classList.toggle('w-20', isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', isCollapsed));
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+      });
+
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+      });
+
+      const headerMoreBtn = document.getElementById('header-more-btn');
+      const headerMoreMenu = document.getElementById('header-more-menu');
+      headerMoreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        headerMoreMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#header-more-menu') && !e.target.closest('#header-more-btn')) headerMoreMenu.classList.add('hidden');
+        if (!e.target.closest('#profile-menu') && !e.target.closest('#profile-menu-btn')) profileMenu.classList.add('hidden');
+      });
+
+      function showToast(msg) {
+        document.getElementById('details-toast-text').textContent = msg;
+        const t = document.getElementById('details-toast');
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+      }
+      document.getElementById('details-toast-close').addEventListener('click', () => {
+        const t = document.getElementById('details-toast');
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      });
+
+      // --- Activity Timeline ---
+      const events = [
+        { title: 'Order Processing Started', time: 'Mar 29, 2026 · 12:30', desc: 'Warehouse team began packing 2 line items at EU Direct.', by: 'Layla Al-Rashid' },
+        { title: 'Order Confirmed', time: 'Mar 29, 2026 · 12:20', desc: 'Order automatically confirmed after payment authorization.', by: 'System' },
+        { title: 'Payment Confirmed', time: 'Mar 29, 2026 · 12:19', desc: '$357.50 captured via Visa •••• 4821 (TXN-9948210).', by: 'Stripe Gateway' },
+        { title: 'Order Created', time: 'Mar 29, 2026 · 12:18', desc: 'Customer Elena Rostova placed order #ORD-88413.', by: 'Web Storefront' }
+      ];
+
+      function renderTimeline() {
+        const ol = document.getElementById('activity-timeline');
+        ol.innerHTML = '';
+        events.forEach((ev, idx) => {
+          const li = document.createElement('li');
+          li.className = 'relative pl-sm';
+          li.innerHTML = `
+            <span class="absolute -left-6 top-1 w-3 h-3 rounded-full ${idx === 0 ? 'bg-primary' : 'bg-border-strong'} border-2 border-surface"></span>
+            <div class="flex flex-wrap items-center justify-between gap-xs">
+              <p class="font-label text-label-md text-dark-navy">${ev.title}</p>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums">${ev.time}</span>
+            </div>
+            <p class="font-body text-body-sm text-secondary-text">${ev.desc}</p>
+            <p class="font-label text-label-sm text-slate-warm">${ev.by}</p>
+          `;
+          ol.appendChild(li);
+        });
+      }
+
+      // --- Internal Notes ---
+      const notes = [
+        { id: 1, author: 'Layla Al-Rashid', time: 'Mar 29 · 12:35', text: 'Customer requested discreet packaging for corporate gift delivery.' }
+      ];
+      function renderNotes() {
+        const list = document.getElementById('internal-notes-list');
+        list.innerHTML = '';
+        notes.forEach((n) => {
+          const div = document.createElement('div');
+          div.className = 'bg-background border border-border rounded p-sm flex flex-col gap-xs';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-dark-navy">${n.author}</span>
+              <span class="font-mono text-mono-sm text-slate-warm tabular-nums">${n.time}</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface">${n.text}</p>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      document.getElementById('add-note-btn').addEventListener('click', () => {
+        const input = document.getElementById('new-note-input');
+        const text = input.value.trim();
+        if (!text) return;
+        notes.unshift({ id: Date.now(), author: 'Layla Al-Rashid', time: 'Just now', text });
+        input.value = '';
+        renderNotes();
+        showToast('Internal note added (visible to team only).');
+      });
+
+      // --- Fulfillment Transitions ---
+      const fulfillPrimaryBtn = document.getElementById('fulfill-primary-btn');
+      const markDeliveredBtn = document.getElementById('mark-delivered-btn');
+
+      fulfillPrimaryBtn.addEventListener('click', () => {
+        document.getElementById('ov-fulfill-badge').innerHTML = '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_shipping</span>Shipped</span>';
+        document.getElementById('ship-card-badge').textContent = 'Shipped';
+        document.getElementById('ship-card-badge').className = 'inline-flex items-center px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm';
+        document.getElementById('ov-fulfill-time').textContent = 'Dispatched via DHL Express';
+        fulfillPrimaryBtn.classList.add('hidden');
+        markDeliveredBtn.classList.remove('hidden');
+        events.unshift({ title: 'Order Shipped', time: 'Apr 2, 2026 · Just now', desc: 'Shipment created with DHL Express (DHL-774920184).', by: 'Layla Al-Rashid' });
+        renderTimeline();
+        showToast('Shipment created and order marked as Shipped.');
+      });
+
+      markDeliveredBtn.addEventListener('click', () => {
+        document.getElementById('ov-fulfill-badge').innerHTML = '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">inventory</span>Delivered</span>';
+        document.getElementById('ov-order-badge').innerHTML = '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">task_alt</span>Completed</span>';
+        document.getElementById('header-order-badge').innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">task_alt</span><span>Completed</span>';
+        document.getElementById('header-order-badge').className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap';
+        document.getElementById('ship-card-badge').textContent = 'Delivered';
+        document.getElementById('ship-card-badge').className = 'inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        markDeliveredBtn.classList.add('hidden');
+        events.unshift({ title: 'Order Completed', time: 'Apr 2, 2026 · Just now', desc: 'Delivery confirmed; order marked Completed.', by: 'Layla Al-Rashid' });
+        renderTimeline();
+        showToast('Delivery confirmed and order marked Completed.');
+      });
+
+      // --- Refund Modal ---
+      const refundModal = document.getElementById('refund-modal');
+      document.getElementById('open-refund-btn').addEventListener('click', () => {
+        refundModal.classList.remove('hidden');
+        refundModal.classList.add('flex');
+      });
+      document.getElementById('menu-refund-btn').addEventListener('click', () => {
+        headerMoreMenu.classList.add('hidden');
+        refundModal.classList.remove('hidden');
+        refundModal.classList.add('flex');
+      });
+      document.getElementById('refund-cancel-btn').addEventListener('click', () => {
+        refundModal.classList.add('hidden');
+        refundModal.classList.remove('flex');
+      });
+      document.getElementById('refund-confirm-btn').addEventListener('click', () => {
+        const amt = Math.min(357.5, Math.max(0.01, Number(document.getElementById('refund-amount-input').value) || 0));
+        const isFull = amt >= 357.5;
+        const label = isFull ? 'Refunded' : 'Part. Refunded';
+        document.getElementById('ov-payment-badge').innerHTML = `<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">replay</span>${label}</span>`;
+        document.getElementById('pay-card-badge').textContent = label;
+        document.getElementById('pay-card-badge').className = 'inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+        document.getElementById('summary-refunded-row').classList.remove('hidden');
+        document.getElementById('summary-refunded-row').classList.add('flex');
+        document.getElementById('summary-refunded').textContent = `-$${amt.toFixed(2)}`;
+        refundModal.classList.add('hidden');
+        refundModal.classList.remove('flex');
+        events.unshift({ title: 'Refund Completed', time: 'Apr 2, 2026 · Just now', desc: `Refunded $${amt.toFixed(2)} (${document.getElementById('refund-reason-select').value}).`, by: 'Layla Al-Rashid' });
+        renderTimeline();
+        showToast(`Refund of $${amt.toFixed(2)} confirmed.`);
+      });
+
+      // --- Cancel Modal ---
+      const cancelModal = document.getElementById('cancel-modal');
+      document.getElementById('menu-cancel-btn').addEventListener('click', () => {
+        headerMoreMenu.classList.add('hidden');
+        cancelModal.classList.remove('hidden');
+        cancelModal.classList.add('flex');
+      });
+      document.getElementById('cancel-keep-btn').addEventListener('click', () => {
+        cancelModal.classList.add('hidden');
+        cancelModal.classList.remove('flex');
+      });
+      document.getElementById('cancel-confirm-btn').addEventListener('click', () => {
+        document.getElementById('ov-order-badge').innerHTML = '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">cancel</span>Cancelled</span>';
+        document.getElementById('header-order-badge').innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">cancel</span><span>Cancelled</span>';
+        document.getElementById('header-order-badge').className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap';
+        cancelModal.classList.add('hidden');
+        cancelModal.classList.remove('flex');
+        events.unshift({ title: 'Order Cancelled', time: 'Apr 2, 2026 · Just now', desc: 'Order #ORD-88413 cancelled by store team.', by: 'Layla Al-Rashid' });
+        renderTimeline();
+        showToast('Order #ORD-88413 has been cancelled.');
+      });
+
+      // --- Other Actions ---
+      document.getElementById('print-invoice-btn').addEventListener('click', () => showToast('Invoice for #ORD-88413 prepared.'));
+      document.getElementById('menu-duplicate-btn').addEventListener('click', () => { headerMoreMenu.classList.add('hidden'); showToast('Draft order duplicated from #ORD-88413.'); });
+      document.getElementById('menu-export-btn').addEventListener('click', () => { headerMoreMenu.classList.add('hidden'); showToast('Order #ORD-88413 details exported.'); });
+      document.getElementById('view-customer-btn').addEventListener('click', () => showToast('Navigating to UI-012 Customer Profile for Elena Rostova.'));
+      document.getElementById('view-txn-btn').addEventListener('click', () => showToast('Transaction TXN-9948210 verified via Stripe Gateway.'));
+      document.getElementById('edit-shipping-addr-btn').addEventListener('click', () => showToast('Shipping address edit mode ready.'));
+      document.getElementById('send-shipping-email-btn').addEventListener('click', () => showToast('Shipping update email queued for e.rostova@nordictech.eu.'));
+      document.getElementById('send-delivery-email-btn').addEventListener('click', () => showToast('Delivery notice queued for e.rostova@nordictech.eu.'));
+
+      renderTimeline();
+      renderNotes();
+    })();
+  </script>
+
+
+</body></html>
