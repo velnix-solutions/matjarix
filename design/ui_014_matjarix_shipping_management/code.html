@@ -1,0 +1,1287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping &amp; Fulfillment — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="../ui-013/MATJARIXPayments.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <!-- Active: Shipping -->
+        <a href="MATJARIXShipping.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search shipments, orders, tracking numbers" placeholder="Search shipments, orders, tracking..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <select id="top-date-select" aria-label="Select date range" class="hidden xl:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="30d">Last 30 Days</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="today">Today</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">Shipping &amp; Fulfillment</h1>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Manage shipments, track deliveries, and coordinate order fulfillment across your stores.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="manage-providers-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md">Manage Providers</span>
+            </button>
+            <button id="add-tracking-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-md">Add Tracking</span>
+            </button>
+            <button id="create-shipment-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_box</span>
+              <span data-design-text-token="label-md">Create Shipment</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Five Shipping Summary Cards -->
+        <section aria-label="Shipping Summary Metrics" class="flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Fulfillment Overview · Last 30 Days (Illustrative Preview)</span>
+            <div class="flex items-center gap-xs">
+              <span class="font-label text-label-sm text-slate-warm hidden sm:inline" data-design-text-token="label-sm">View State:</span>
+              <select id="view-state-select" aria-label="Switch preview state" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="default">Active Data</option>
+                <option value="loading">Loading Skeleton</option>
+                <option value="empty">Empty State</option>
+                <option value="error">Provider Error</option>
+                <option value="permission">Restricted Access</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-sm items-stretch">
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+10.5%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Total Shipments</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">348</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Created in last 30 days</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Dispatch</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Ready to Ship</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">16</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Prepared, awaiting pickup</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Active</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">In Transit</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">54</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Moving via carrier network</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">97.4%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Delivered</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">271</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Confirmed carrier deliveries</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">report_problem</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Attention</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Delivery Exceptions</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">7</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Reported delivery issues</p>
+            </article>
+          </div>
+
+          <!-- Loading Skeleton KPI Grid -->
+          <div id="kpi-skeleton" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-sm">
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+          </div>
+        </section>
+
+        <!-- 16. Compact Shipping Analytics -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-md items-stretch">
+          <div class="xl:col-span-7 bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-wrap items-baseline gap-x-sm gap-y-xs">
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Delivery Performance</h2>
+                <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">· Confirmed carrier timestamps (30d)</span>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums whitespace-nowrap">94.2% On-Time</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+              <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm">Avg. Transit Time</span>
+                <span class="font-title text-title-md text-dark-navy tabular-nums">2.6 days</span>
+              </div>
+              <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm">Exception Rate</span>
+                <span class="font-title text-title-md text-error tabular-nums">2.0%</span>
+              </div>
+              <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-warm">On-Time Delivery</span>
+                <span class="font-title text-title-md text-primary tabular-nums">94.2%</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden flex" aria-label="Shipment status distribution">
+              <div class="h-2.5 bg-success" style="width: 77.9%"></div>
+              <div class="h-2.5 bg-primary" style="width: 15.5%"></div>
+              <div class="h-2.5 bg-warning" style="width: 4.6%"></div>
+              <div class="h-2.5 bg-error" style="width: 2.0%"></div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-5 bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Shipping Cost Overview</h2>
+              <span class="font-label text-label-sm text-secondary-text">30d carrier charges</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-headline text-headline-sm text-dark-navy tabular-nums">$4,812.00</span>
+              <span class="font-body text-body-sm text-secondary-text tabular-nums">Avg. $13.83 / shipment</span>
+            </div>
+            <div class="flex flex-col gap-xs font-body text-body-sm text-on-surface border-t border-border pt-sm">
+              <div class="flex justify-between"><span>DHL Express</span><span class="font-label tabular-nums">$2,640.00</span></div>
+              <div class="flex justify-between"><span>Aramex Priority</span><span class="font-label tabular-nums">$1,420.00</span></div>
+              <div class="flex justify-between"><span>FedEx International</span><span class="font-label tabular-nums">$752.00</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Secondary Navigation Tabs -->
+        <section class="flex flex-col gap-md">
+          <div id="shipping-tabs" class="border-b border-border flex items-center gap-xs overflow-x-auto" role="tablist" aria-label="Shipping views">
+            <button type="button" data-ship-tab="all" role="tab" aria-selected="true" class="px-md py-sm border-b-2 border-primary font-label text-label-md text-primary whitespace-nowrap cursor-pointer">All Shipments (6)</button>
+            <button type="button" data-ship-tab="Ready to Ship" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Ready to Ship (1)</button>
+            <button type="button" data-ship-tab="In Transit" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">In Transit (2)</button>
+            <button type="button" data-ship-tab="Delivered" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Delivered (1)</button>
+            <button type="button" data-ship-tab="exceptions" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Delivery Exceptions (1)</button>
+            <button type="button" data-ship-tab="providers" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Shipping Providers (3)</button>
+          </div>
+
+          <!-- Shipments List Panel -->
+          <div id="shipments-panel" class="flex flex-col gap-md">
+            <!-- 6. Search, Filters & Bulk Actions -->
+            <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-sm">
+                <div class="relative flex-1 min-w-0">
+                  <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="ship-search-input" type="search" aria-label="Search by Shipment ID, Order ID, tracking number, or customer" placeholder="Search Shipment ID, Order ID, tracking, or customer..." class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="flex flex-wrap items-center gap-sm shrink-0">
+                  <select id="filter-status" aria-label="Filter by shipment status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Statuses</option>
+                    <option value="Ready to Ship">Ready to Ship</option>
+                    <option value="Label Created">Label Created</option>
+                    <option value="In Transit">In Transit</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Delivery Failed">Delivery Failed</option>
+                    <option value="Returned">Returned</option>
+                  </select>
+                  <select id="filter-provider" aria-label="Filter by shipping provider" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Providers</option>
+                    <option value="DHL Express">DHL Express</option>
+                    <option value="Aramex">Aramex</option>
+                    <option value="FedEx">FedEx</option>
+                  </select>
+                  <select id="sort-select" aria-label="Sort shipments" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="newest">Newest Shipments</option>
+                    <option value="oldest">Oldest Shipments</option>
+                    <option value="eta">Estimated Delivery</option>
+                  </select>
+                  <button id="clear-filters-btn" type="button" class="px-sm py-sm rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Clear</button>
+                </div>
+              </div>
+
+              <!-- Bulk Actions Bar -->
+              <div id="bulk-actions-bar" class="hidden bg-accent-subtle border border-primary/30 rounded p-sm flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span id="bulk-selected-count" class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm tabular-nums">0 selected</span>
+                  <span class="font-body text-body-sm text-dark-navy">Bulk label printing validates carrier eligibility before processing.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <button type="button" id="bulk-print-labels-btn" class="px-sm py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm cursor-pointer">Print Selected Labels</button>
+                  <button type="button" id="bulk-export-btn" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-sm cursor-pointer">Export Selected</button>
+                  <button type="button" id="bulk-tracking-btn" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Tracking Report</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. Shipment Table & Mobile Cards -->
+            <div class="bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+              <div id="desktop-table-wrap" class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse" data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable">
+                  <thead class="bg-background border-b border-border sticky top-0 z-10">
+                    <tr>
+                      <th scope="col" class="w-10 px-md py-sm">
+                        <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible shipments" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+                      </th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Shipment ID</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Order ID</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Customer</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase hidden xl:table-cell">Destination</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Provider &amp; Tracking</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Est. Delivery</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                      <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ship-table-body" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+
+              <div id="mobile-cards-wrap" class="md:hidden divide-y divide-border"></div>
+
+              <div id="table-skeleton" class="hidden p-lg flex-col gap-md">
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+              </div>
+
+              <div id="state-panel" class="hidden p-xl flex-col items-center justify-center text-center gap-md">
+                <span class="w-12 h-12 rounded-full bg-background border border-border inline-flex items-center justify-center text-slate-warm">
+                  <span id="state-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">local_shipping</span>
+                </span>
+                <div class="flex flex-col gap-xs max-w-md">
+                  <h3 id="state-title" class="font-title text-title-lg text-dark-navy">No shipments yet</h3>
+                  <p id="state-desc" class="font-body text-body-sm text-secondary-text text-pretty">Shipments will appear here when orders are prepared for delivery.</p>
+                </div>
+                <div id="state-actions" class="flex flex-wrap items-center justify-center gap-sm"></div>
+              </div>
+
+              <div id="pagination-bar" class="px-md py-sm bg-background border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span id="pagination-summary" class="font-body text-body-sm text-slate-warm tabular-nums">Showing 1–6 of 6 shipments</span>
+                  <select id="page-size-select" aria-label="Rows per page" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm cursor-pointer">
+                    <option value="6">6 / page</option>
+                    <option value="10">10 / page</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button id="prev-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Previous</button>
+                  <span id="page-indicator" class="px-sm py-xs font-label text-label-sm text-dark-navy tabular-nums">Page 1 of 1</span>
+                  <button id="next-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13. Shipping Providers Panel -->
+          <div id="providers-panel" class="hidden grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-navy">DHL Express</h3>
+                  <p class="font-body text-body-sm text-secondary-text">Express Worldwide · EU &amp; Global</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+              </div>
+              <div class="text-body-sm flex flex-col gap-xs border-t border-border pt-sm">
+                <div class="flex justify-between"><span class="text-secondary-text">30d Shipments</span><span class="font-label tabular-nums">192</span></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Last Sync</span><span class="text-on-surface">8 mins ago</span></div>
+              </div>
+              <div class="flex items-center gap-xs pt-sm border-t border-border">
+                <button type="button" class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer" onclick="window.testProvider(&#39;DHL Express&#39;)">Test Connection</button>
+                <a href="#settings-shipping" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm">Settings</a>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-navy">Aramex</h3>
+                  <p class="font-body text-body-sm text-secondary-text">Priority Parcel · GCC Region</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+              </div>
+              <div class="text-body-sm flex flex-col gap-xs border-t border-border pt-sm">
+                <div class="flex justify-between"><span class="text-secondary-text">30d Shipments</span><span class="font-label tabular-nums">108</span></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Last Sync</span><span class="text-on-surface">22 mins ago</span></div>
+              </div>
+              <div class="flex items-center gap-xs pt-sm border-t border-border">
+                <button type="button" class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer" onclick="window.testProvider(&#39;Aramex&#39;)">Test Connection</button>
+                <a href="#settings-shipping" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm">Settings</a>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-navy">FedEx</h3>
+                  <p class="font-body text-body-sm text-secondary-text">International Priority · US &amp; CA</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+              </div>
+              <div class="text-body-sm flex flex-col gap-xs border-t border-border pt-sm">
+                <div class="flex justify-between"><span class="text-secondary-text">30d Shipments</span><span class="font-label tabular-nums">48</span></div>
+                <div class="flex justify-between"><span class="text-secondary-text">Last Sync</span><span class="text-on-surface">1 hour ago</span></div>
+              </div>
+              <div class="flex items-center gap-xs pt-sm border-t border-border">
+                <button type="button" class="flex-1 px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer" onclick="window.testProvider(&#39;FedEx&#39;)">Test Connection</button>
+                <a href="#settings-shipping" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm">Settings</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 9 & 12. Shipment Details & Tracking Timeline Side Drawer -->
+  <div id="ship-drawer-overlay" class="hidden fixed inset-0 z-50 bg-dark-navy/60 justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-ship-id">
+    <div class="bg-surface w-full max-w-md min-h-[1024px] border-l border-border shadow-xl flex flex-col overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm sticky top-0 bg-surface z-10">
+        <div class="min-w-0">
+          <h2 id="drawer-ship-id" class="font-mono text-title-md text-dark-navy truncate">SHP-44910</h2>
+          <p id="drawer-ship-date" class="font-body text-body-sm text-secondary-text tabular-nums">Created Mar 29, 2026</p>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close shipment details" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy hover:bg-surface-subtle inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-lg flex-1 flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="drawer-status-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm">In Transit</span>
+          <a href="../ui-011/MATJARIXOrderDetails.html" id="drawer-order-link" class="font-mono text-mono-sm text-primary hover:underline">#ORD-88413 →</a>
+        </div>
+
+        <div class="border border-border rounded-md p-md flex flex-col gap-xs text-body-sm">
+          <h3 class="font-label text-label-md text-dark-navy pb-xs border-b border-border">Recipient &amp; Carrier</h3>
+          <div class="flex justify-between"><span class="text-secondary-text">Recipient</span><span id="drawer-customer" class="font-label text-on-surface">Elena Rostova</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Destination</span><span id="drawer-dest" class="text-on-surface text-right">Stockholm, Sweden</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Carrier</span><span id="drawer-provider" class="text-on-surface">DHL Express</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Tracking #</span><span id="drawer-tracking" class="font-mono text-mono-sm text-primary">DHL-774920184</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Est. Delivery</span><span id="drawer-eta" class="text-on-surface tabular-nums">Apr 2, 2026</span></div>
+        </div>
+
+        <!-- 11. Label Management -->
+        <div class="bg-background border border-border rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-md text-dark-navy">Shipping Label</h3>
+            <span id="drawer-label-state" class="font-label text-label-sm text-success">Generated</span>
+          </div>
+          <div class="flex flex-wrap gap-xs">
+            <button id="preview-label-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Preview Label</button>
+            <button id="download-label-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Download PDF</button>
+          </div>
+        </div>
+
+        <!-- 12. Tracking Timeline -->
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-label text-label-md text-dark-navy">Tracking Timeline</h3>
+          <ol id="drawer-tracking-timeline" class="flex flex-col gap-sm border-l-2 border-border pl-md ml-xs"></ol>
+        </div>
+      </div>
+
+      <div class="px-lg py-md border-t border-border bg-background flex items-center justify-between gap-sm sticky bottom-0">
+        <a href="../ui-011/MATJARIXOrderDetails.html" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">View Full Order</a>
+        <button id="drawer-update-tracking-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Sync Tracking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Create Shipment Guided Modal -->
+  <div id="create-shipment-modal" role="dialog" aria-modal="true" aria-labelledby="create-ship-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-lg w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="create-ship-title" class="font-title text-title-lg text-dark-navy">Create Shipment</h2>
+        <button type="button" data-close-modal="create-shipment-modal" aria-label="Close modal" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <div class="flex items-center gap-xs font-label text-label-sm flex-wrap">
+        <span class="px-sm py-xs rounded bg-accent text-on-accent">1. Order</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">2. Address</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">3. Package</span>
+        <span class="px-sm py-xs rounded bg-background text-slate-warm">4. Carrier</span>
+      </div>
+      <form id="create-shipment-form" class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <label for="cs-order" class="font-label text-label-sm text-dark-navy">Eligible Order</label>
+          <select id="cs-order" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+            <option value="#ORD-88419|#ORD-88419 — Nadia Khoury (Amman, JO)">#ORD-88419 — Nadia Khoury (Amman, JO · Paid)</option>
+            <option value="#ORD-88422|#ORD-88422 — Marcus Vance (San Francisco, US)">#ORD-88422 — Marcus Vance (San Francisco, US · Paid)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="cs-weight" class="font-label text-label-sm text-dark-navy">Package Weight (kg)</label>
+            <input id="cs-weight" type="number" step="0.1" min="0.1" value="1.4" required class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="cs-carrier" class="font-label text-label-sm text-dark-navy">Carrier &amp; Service</label>
+            <select id="cs-carrier" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option value="DHL Express">DHL Express Worldwide</option>
+              <option value="Aramex">Aramex Priority</option>
+              <option value="FedEx">FedEx International</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button type="button" data-close-modal="create-shipment-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button type="submit" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Confirm &amp; Create Shipment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. Shipping Label Preview Modal -->
+  <div id="label-preview-modal" role="dialog" aria-modal="true" aria-labelledby="label-preview-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="label-preview-title" class="font-title text-title-lg text-dark-navy">Shipping Label Preview</h2>
+        <button type="button" data-close-modal="label-preview-modal" aria-label="Close label preview" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <div class="border-2 border-dark-navy rounded p-md flex flex-col gap-sm bg-surface">
+        <div class="flex items-center justify-between border-b border-dark-navy pb-xs">
+          <span id="lp-carrier" class="font-headline text-title-md text-dark-navy">DHL EXPRESS</span>
+          <span id="lp-ship-id" class="font-mono text-mono-sm text-dark-navy">SHP-44910</span>
+        </div>
+        <div class="text-body-sm">
+          <p class="font-label text-label-sm text-secondary-text uppercase">Ship To:</p>
+          <p id="lp-recipient" class="font-label text-dark-navy">Elena Rostova</p>
+          <p id="lp-dest" class="text-on-surface">Stockholm, Sweden</p>
+        </div>
+        <div class="bg-background border border-border rounded p-sm text-center">
+          <p class="font-mono text-title-md text-dark-navy tracking-widest" id="lp-tracking">DHL-774920184</p>
+          <p class="font-label text-label-sm text-slate-warm">Carrier-verified tracking reference</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm">
+        <button type="button" data-close-modal="label-preview-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Close</button>
+        <button id="lp-download-btn" type="button" class="px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Download Label PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg items-center gap-sm border border-dark-navy-muted">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (() => {
+      const shipments = [
+        {
+          id: 'SHP-44910', orderId: '#ORD-88413', customer: 'Elena Rostova', email: 'e.rostova@nordictech.eu',
+          dest: 'Stockholm, Sweden', provider: 'DHL Express', tracking: 'DHL-774920184', method: 'Express Worldwide',
+          shipDate: '2026-03-29', eta: 'Apr 2, 2026', etaSort: '2026-04-02', status: 'In Transit', store: 'EU Direct',
+          events: [
+            { title: 'Arrived at Sorting Facility', time: 'Mar 30, 2026 · 06:15', loc: 'Leipzig Hub, DE', source: 'DHL Express' },
+            { title: 'Package Picked Up', time: 'Mar 29, 2026 · 17:40', loc: 'Stockholm Warehouse', source: 'DHL Express' },
+            { title: 'Label Generated', time: 'Mar 29, 2026 · 14:10', loc: 'MATJARIX', source: 'System' }
+          ]
+        },
+        {
+          id: 'SHP-44909', orderId: '#ORD-88408', customer: 'Tariq Al-Mansoor', email: 'tariq.mansoor@gulfretail.ae',
+          dest: 'Dubai, UAE', provider: 'Aramex', tracking: 'ARX-55019283', method: 'Priority Parcel',
+          shipDate: '2026-03-29', eta: 'Mar 31, 2026', etaSort: '2026-03-31', status: 'Out for Delivery', store: 'GCC Online Store',
+          events: [
+            { title: 'Out for Delivery', time: 'Mar 30, 2026 · 08:20', loc: 'Dubai Courier Hub', source: 'Aramex' },
+            { title: 'In Transit', time: 'Mar 29, 2026 · 19:00', loc: 'Dubai Hub', source: 'Aramex' }
+          ]
+        },
+        {
+          id: 'SHP-44908', orderId: '#ORD-88401', customer: 'Marcus Vance', email: 'm.vance@northsidestudio.com',
+          dest: 'San Francisco, US', provider: 'FedEx', tracking: 'FDX-99201442', method: 'Ground Priority',
+          shipDate: '2026-03-29', eta: 'Apr 4, 2026', etaSort: '2026-04-04', status: 'Ready to Ship', store: 'Northside Flagship',
+          events: [
+            { title: 'Shipment Created', time: 'Mar 29, 2026 · 15:05', loc: 'San Francisco Depot', source: 'MATJARIX' }
+          ]
+        },
+        {
+          id: 'SHP-44905', orderId: '#ORD-88390', customer: 'Nadia Khoury', email: 'nadia.k@levantdesign.jo',
+          dest: 'Amman, Jordan', provider: 'Aramex', tracking: 'ARX-55018820', method: 'Priority Parcel',
+          shipDate: '2026-03-26', eta: 'Mar 28, 2026', etaSort: '2026-03-28', status: 'Delivered', store: 'GCC Online Store',
+          events: [
+            { title: 'Delivered', time: 'Mar 28, 2026 · 15:10', loc: 'Amman, JO', source: 'Aramex' },
+            { title: 'Out for Delivery', time: 'Mar 28, 2026 · 09:00', loc: 'Amman Hub', source: 'Aramex' }
+          ]
+        },
+        {
+          id: 'SHP-44902', orderId: '#ORD-88378', customer: 'Henrik Lindqvist', email: 'henrik@lindqvist-home.se',
+          dest: 'Gothenburg, Sweden', provider: 'DHL Express', tracking: 'DHL-774918802', method: 'Express Worldwide',
+          shipDate: '2026-03-25', eta: 'Mar 28, 2026', etaSort: '2026-03-28', status: 'Delivery Failed', store: 'EU Direct',
+          events: [
+            { title: 'Delivery Attempt Failed', time: 'Mar 28, 2026 · 13:45', loc: 'Gothenburg, SE', source: 'DHL Express' },
+            { title: 'Out for Delivery', time: 'Mar 28, 2026 · 08:30', loc: 'Gothenburg Depot', source: 'DHL Express' }
+          ]
+        },
+        {
+          id: 'SHP-44899', orderId: '#ORD-88365', customer: 'Devon Brooks', email: 'd.brooks@metro-logistics.us',
+          dest: 'Chicago, US', provider: 'FedEx', tracking: 'FDX-99188301', method: '2Day Air',
+          shipDate: '2026-03-24', eta: 'Mar 27, 2026', etaSort: '2026-03-27', status: 'In Transit', store: 'Northside Flagship',
+          events: [
+            { title: 'In Transit', time: 'Mar 26, 2026 · 11:20', loc: 'Memphis Hub, US', source: 'FedEx' }
+          ]
+        }
+      ];
+
+      let state = {
+        tab: 'all',
+        search: '',
+        status: 'all',
+        provider: 'all',
+        store: 'all',
+        sort: 'newest',
+        page: 1,
+        pageSize: 6,
+        selectedIds: new Set(),
+        activeShipId: null,
+        viewState: 'default'
+      };
+
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        document.getElementById('toast-message').textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 3200);
+      }
+
+      window.testProvider = (name) => showToast(`${name} connection verified (200 OK)`);
+
+      function statusBadgeClass(s) {
+        if (s === 'Delivered') return 'bg-success-container text-on-success-container';
+        if (s === 'In Transit' || s === 'Out for Delivery') return 'bg-accent text-on-accent';
+        if (s === 'Ready to Ship' || s === 'Label Created') return 'bg-warning-container text-on-warning-container';
+        if (s === 'Delivery Failed' || s === 'Returned') return 'bg-error-container text-on-error-container';
+        return 'bg-background border border-border text-slate-warm';
+      }
+
+      function getFilteredShipments() {
+        let list = shipments.filter(s => {
+          if (state.tab === 'Ready to Ship' && s.status !== 'Ready to Ship') return false;
+          if (state.tab === 'In Transit' && s.status !== 'In Transit' && s.status !== 'Out for Delivery') return false;
+          if (state.tab === 'Delivered' && s.status !== 'Delivered') return false;
+          if (state.tab === 'exceptions' && s.status !== 'Delivery Failed' && s.status !== 'Returned') return false;
+
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            if (!s.id.toLowerCase().includes(q) && !s.orderId.toLowerCase().includes(q) && !s.tracking.toLowerCase().includes(q) && !s.customer.toLowerCase().includes(q) && !s.email.toLowerCase().includes(q)) return false;
+          }
+          if (state.status !== 'all' && s.status !== state.status) return false;
+          if (state.provider !== 'all' && s.provider !== state.provider) return false;
+          if (state.store !== 'all' && s.store !== state.store) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sort === 'newest') return b.shipDate.localeCompare(a.shipDate);
+          if (state.sort === 'oldest') return a.shipDate.localeCompare(b.shipDate);
+          if (state.sort === 'eta') return a.etaSort.localeCompare(b.etaSort);
+          return 0;
+        });
+        return list;
+      }
+
+      function renderStatePanel(mode, count) {
+        const desktopWrap = document.getElementById('desktop-table-wrap');
+        const mobileWrap = document.getElementById('mobile-cards-wrap');
+        const tableSkeleton = document.getElementById('table-skeleton');
+        const statePanel = document.getElementById('state-panel');
+        const paginationBar = document.getElementById('pagination-bar');
+        const kpiGrid = document.getElementById('kpi-grid');
+        const kpiSkeleton = document.getElementById('kpi-skeleton');
+
+        kpiGrid.classList.remove('hidden');
+        kpiSkeleton.classList.add('hidden');
+        kpiSkeleton.classList.remove('grid');
+        tableSkeleton.classList.add('hidden');
+        tableSkeleton.classList.remove('flex');
+        statePanel.classList.add('hidden');
+        statePanel.classList.remove('flex');
+
+        if (mode === 'loading') {
+          kpiGrid.classList.add('hidden');
+          kpiSkeleton.classList.remove('hidden');
+          kpiSkeleton.classList.add('grid');
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          tableSkeleton.classList.remove('hidden');
+          tableSkeleton.classList.add('flex');
+          return false;
+        }
+
+        const icon = document.getElementById('state-icon');
+        const title = document.getElementById('state-title');
+        const desc = document.getElementById('state-desc');
+        const actions = document.getElementById('state-actions');
+        actions.innerHTML = '';
+
+        if (mode === 'empty') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'local_shipping';
+          title.textContent = 'No shipments yet';
+          desc.textContent = 'Shipments will appear here when orders are prepared for delivery.';
+          return false;
+        }
+
+        if (mode === 'error') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'cloud_off';
+          title.textContent = 'Carrier connection error';
+          desc.textContent = 'Unable to retrieve live carrier tracking updates. Local shipment records are preserved.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded bg-primary text-on-primary font-label text-label-md cursor-pointer';
+          btn.textContent = 'Retry Connection';
+          btn.addEventListener('click', () => {
+            document.getElementById('view-state-select').value = 'default';
+            state.viewState = 'default';
+            renderAll();
+          });
+          actions.appendChild(btn);
+          return false;
+        }
+
+        if (mode === 'permission') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'lock';
+          title.textContent = 'Restricted fulfillment access';
+          desc.textContent = 'Your current role does not have permission to create shipments or generate carrier labels.';
+          return false;
+        }
+
+        if (count === 0) {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'search_off';
+          title.textContent = 'No matching shipments';
+          desc.textContent = 'Try changing your search or filters.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer';
+          btn.textContent = 'Clear Filters';
+          btn.addEventListener('click', clearAllFilters);
+          actions.appendChild(btn);
+          return false;
+        }
+
+        desktopWrap.classList.add('hidden', 'md:block');
+        mobileWrap.classList.remove('hidden');
+        paginationBar.classList.remove('hidden');
+        return true;
+      }
+
+      function renderAll() {
+        const bar = document.getElementById('bulk-actions-bar');
+        if (state.selectedIds.size > 0 && state.viewState === 'default') {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          document.getElementById('bulk-selected-count').textContent = `${state.selectedIds.size} selected`;
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('flex');
+        }
+
+        if (state.tab === 'providers') {
+          document.getElementById('shipments-panel').classList.add('hidden');
+          document.getElementById('providers-panel').classList.remove('hidden');
+          document.getElementById('providers-panel').classList.add('grid');
+          return;
+        } else {
+          document.getElementById('shipments-panel').classList.remove('hidden');
+          document.getElementById('providers-panel').classList.add('hidden');
+          document.getElementById('providers-panel').classList.remove('grid');
+        }
+
+        const filtered = getFilteredShipments();
+        if (!renderStatePanel(state.viewState, filtered.length)) return;
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * state.pageSize;
+        const pageItems = filtered.slice(start, start + state.pageSize);
+
+        const tbody = document.getElementById('ship-table-body');
+        tbody.innerHTML = '';
+        pageItems.forEach(s => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/70 transition-colors cursor-pointer';
+          tr.innerHTML = `
+            <td class="px-md py-sm" onclick="event.stopPropagation()">
+              <input type="checkbox" ${state.selectedIds.has(s.id) ? 'checked' : ''} data-select-id="${s.id}" aria-label="Select ${s.id}" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+            </td>
+            <td class="px-sm py-sm font-mono text-mono-sm text-dark-navy whitespace-nowrap">${s.id}</td>
+            <td class="px-sm py-sm" onclick="event.stopPropagation()">
+              <a href="../ui-011/MATJARIXOrderDetails.html" class="font-mono text-mono-sm text-primary hover:underline whitespace-nowrap">${s.orderId}</a>
+            </td>
+            <td class="px-sm py-sm">
+              <p class="font-label text-label-md text-dark-navy">${s.customer}</p>
+            </td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text hidden xl:table-cell">${s.dest}</td>
+            <td class="px-sm py-sm">
+              <p class="font-label text-label-sm text-dark-navy whitespace-nowrap">${s.provider}</p>
+              <p class="font-mono text-mono-sm text-primary whitespace-nowrap">${s.tracking}</p>
+            </td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${s.eta}</td>
+            <td class="px-sm py-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(s.status)}">${s.status}</span>
+            </td>
+            <td class="px-md py-sm text-right" onclick="event.stopPropagation()">
+              <button type="button" data-open-id="${s.id}" aria-label="View details for ${s.id}" class="w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-dark-navy hover:bg-surface-subtle inline-flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </td>
+          `;
+          tr.addEventListener('click', () => openDrawer(s.id));
+          tbody.appendChild(tr);
+        });
+
+        const mobileWrap = document.getElementById('mobile-cards-wrap');
+        mobileWrap.innerHTML = '';
+        pageItems.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'p-md flex flex-col gap-sm cursor-pointer hover:bg-background/60';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <input type="checkbox" ${state.selectedIds.has(s.id) ? 'checked' : ''} data-select-id="${s.id}" aria-label="Select ${s.id}" onclick="event.stopPropagation()" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+                <div class="min-w-0">
+                  <p class="font-mono text-mono-sm text-dark-navy">${s.id} · <span class="text-primary">${s.orderId}</span></p>
+                  <p class="font-label text-label-md text-dark-navy truncate">${s.customer}</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(s.status)}">${s.status}</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-border text-body-sm">
+              <span class="font-mono text-mono-sm text-primary">${s.tracking}</span>
+              <span class="text-secondary-text tabular-nums">${s.dest}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openDrawer(s.id));
+          mobileWrap.appendChild(card);
+        });
+
+        document.querySelectorAll('[data-select-id]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-select-id');
+            if (e.target.checked) state.selectedIds.add(id);
+            else state.selectedIds.delete(id);
+            renderAll();
+          });
+        });
+        document.querySelectorAll('[data-open-id]').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-id')));
+        });
+
+        const end = Math.min(start + state.pageSize, filtered.length);
+        document.getElementById('pagination-summary').textContent = `Showing ${start + 1}–${end} of ${filtered.length} shipments`;
+        document.getElementById('page-indicator').textContent = `Page ${state.page} of ${totalPages}`;
+        document.getElementById('prev-page-btn').disabled = state.page <= 1;
+        document.getElementById('next-page-btn').disabled = state.page >= totalPages;
+      }
+
+      function openDrawer(id) {
+        const s = shipments.find(x => x.id === id);
+        if (!s) return;
+        state.activeShipId = id;
+        document.getElementById('drawer-ship-id').textContent = s.id;
+        document.getElementById('drawer-ship-date').textContent = `Created ${s.shipDate}`;
+        const badge = document.getElementById('drawer-status-badge');
+        badge.textContent = s.status;
+        badge.className = `inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ${statusBadgeClass(s.status)}`;
+        document.getElementById('drawer-order-link').textContent = `${s.orderId} →`;
+        document.getElementById('drawer-customer').textContent = s.customer;
+        document.getElementById('drawer-dest').textContent = s.dest;
+        document.getElementById('drawer-provider').textContent = s.provider;
+        document.getElementById('drawer-tracking').textContent = s.tracking;
+        document.getElementById('drawer-eta').textContent = s.eta;
+
+        document.getElementById('drawer-tracking-timeline').innerHTML = s.events.map((ev, idx) => `
+          <li class="relative pl-sm">
+            <span class="absolute -left-6 top-1 w-3 h-3 rounded-full ${idx === 0 ? 'bg-primary' : 'bg-border-strong'} border-2 border-surface"></span>
+            <p class="font-label text-label-md text-dark-navy">${ev.title}</p>
+            <p class="font-mono text-mono-sm text-secondary-text tabular-nums">${ev.time} · ${ev.loc}</p>
+          </li>
+        `).join('');
+
+        const overlay = document.getElementById('ship-drawer-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', () => {
+        document.getElementById('ship-drawer-overlay').classList.add('hidden');
+        document.getElementById('ship-drawer-overlay').classList.remove('flex');
+      });
+
+      document.getElementById('preview-label-btn').addEventListener('click', () => {
+        const s = shipments.find(x => x.id === state.activeShipId);
+        if (!s) return;
+        document.getElementById('lp-carrier').textContent = s.provider.toUpperCase();
+        document.getElementById('lp-ship-id').textContent = s.id;
+        document.getElementById('lp-recipient').textContent = s.customer;
+        document.getElementById('lp-dest').textContent = s.dest;
+        document.getElementById('lp-tracking').textContent = s.tracking;
+        const m = document.getElementById('label-preview-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+
+      document.getElementById('download-label-btn').addEventListener('click', () => showToast('Downloaded shipping label PDF'));
+      document.getElementById('lp-download-btn').addEventListener('click', () => {
+        document.getElementById('label-preview-modal').classList.add('hidden');
+        document.getElementById('label-preview-modal').classList.remove('flex');
+        showToast('Downloaded shipping label PDF');
+      });
+      document.getElementById('drawer-update-tracking-btn').addEventListener('click', () => showToast('Synced latest tracking events from carrier'));
+
+      document.getElementById('create-shipment-btn').addEventListener('click', () => {
+        const m = document.getElementById('create-shipment-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('add-tracking-header-btn').addEventListener('click', () => {
+        openDrawer(shipments[2].id);
+      });
+      document.getElementById('manage-providers-header-btn').addEventListener('click', () => {
+        document.querySelector('[data-ship-tab="providers"]').click();
+      });
+
+      document.getElementById('create-shipment-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const carrier = document.getElementById('cs-carrier').value;
+        const newId = `SHP-${44911 + shipments.length}`;
+        shipments.unshift({
+          id: newId, orderId: '#ORD-88419', customer: 'Nadia Khoury', email: 'nadia.k@levantdesign.jo',
+          dest: 'Amman, Jordan', provider: carrier, tracking: 'PENDING-LABEL', method: 'Express',
+          shipDate: '2026-03-30', eta: 'Apr 3, 2026', etaSort: '2026-04-03', status: 'Ready to Ship', store: 'GCC Online Store',
+          events: [{ title: 'Shipment Created', time: 'Just now', loc: 'MATJARIX', source: 'System' }]
+        });
+        document.getElementById('create-shipment-modal').classList.add('hidden');
+        document.getElementById('create-shipment-modal').classList.remove('flex');
+        renderAll();
+        showToast(`Created shipment ${newId}`);
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = document.getElementById(btn.getAttribute('data-close-modal'));
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+      });
+
+      document.querySelectorAll('[data-ship-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-ship-tab');
+          state.tab = tab;
+          state.page = 1;
+          document.querySelectorAll('[data-ship-tab]').forEach(b => {
+            const active = b.getAttribute('data-ship-tab') === tab;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'px-md py-sm border-b-2 border-primary font-label text-label-md text-primary whitespace-nowrap cursor-pointer'
+              : 'px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer';
+          });
+          renderAll();
+        });
+      });
+
+      function clearAllFilters() {
+        state.search = '';
+        state.status = 'all';
+        state.provider = 'all';
+        state.page = 1;
+        document.getElementById('ship-search-input').value = '';
+        document.getElementById('filter-status').value = 'all';
+        document.getElementById('filter-provider').value = 'all';
+        renderAll();
+      }
+
+      document.getElementById('ship-search-input').addEventListener('input', (e) => { state.search = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('global-search-input').addEventListener('input', (e) => { state.search = e.target.value; document.getElementById('ship-search-input').value = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-status').addEventListener('change', (e) => { state.status = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-provider').addEventListener('change', (e) => { state.provider = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('top-store-select').addEventListener('change', (e) => { state.store = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderAll(); });
+      document.getElementById('clear-filters-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('view-state-select').addEventListener('change', (e) => { state.viewState = e.target.value; renderAll(); });
+      document.getElementById('page-size-select').addEventListener('change', (e) => { state.pageSize = Number(e.target.value); state.page = 1; renderAll(); });
+      document.getElementById('prev-page-btn').addEventListener('click', () => { if (state.page > 1) { state.page--; renderAll(); } });
+      document.getElementById('next-page-btn').addEventListener('click', () => { state.page++; renderAll(); });
+
+      document.getElementById('select-all-checkbox').addEventListener('change', (e) => {
+        const filtered = getFilteredShipments();
+        const start = (state.page - 1) * state.pageSize;
+        filtered.slice(start, start + state.pageSize).forEach(s => {
+          if (e.target.checked) state.selectedIds.add(s.id);
+          else state.selectedIds.delete(s.id);
+        });
+        renderAll();
+      });
+
+      document.getElementById('bulk-print-labels-btn').addEventListener('click', () => showToast(`Validated & queued ${state.selectedIds.size} shipping labels`));
+      document.getElementById('bulk-export-btn').addEventListener('click', () => showToast(`Exported ${state.selectedIds.size} shipments (CSV)`));
+      document.getElementById('bulk-tracking-btn').addEventListener('click', () => showToast(`Generated tracking report for ${state.selectedIds.size} shipments`));
+
+      // Shared shell controls
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      });
+      function closeMobileNav() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      document.getElementById('mobile-close-btn').addEventListener('click', closeMobileNav);
+      mobileOverlay.addEventListener('click', closeMobileNav);
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', (e) => {
+        const collapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !collapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', collapsed));
+        e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+      });
+      document.getElementById('profile-menu-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('profile-menu').classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        document.getElementById('profile-menu').classList.add('hidden');
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
