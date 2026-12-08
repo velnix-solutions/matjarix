@@ -1,0 +1,1667 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <!-- Active Group: Products -> Categories -->
+        <div class="nav-group">
+          <button type="button" class="nav-group-toggle w-full flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm cursor-pointer" aria-expanded="true">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+            <span class="sidebar-label font-label text-label-md flex-1 text-left truncate" data-design-text-token="label-md">Products</span>
+            <span class="sidebar-label material-symbols-outlined text-title-md nav-chevron" aria-hidden="true">expand_less</span>
+          </button>
+          <div class="nav-group-items sidebar-label pl-8 pt-xs flex flex-col gap-xs">
+            <a href="../ui-006/MATJARIXProducts.html" class="font-body text-body-sm text-muted-text hover:text-on-dark-navy py-xs" data-design-text-token="body-sm">All Products</a>
+            <a href="MATJARIXCategories.html" aria-current="page" class="font-label text-label-md text-accent py-xs" data-design-text-token="label-md">Categories</a>
+            <a href="#variants" class="font-body text-body-sm text-muted-text hover:text-on-dark-navy py-xs" data-design-text-token="body-sm">Variants</a>
+          </div>
+        </div>
+
+        <a href="#inventory" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="#orders" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="#customers" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="#payments" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search products, orders, customers" placeholder="Search products, orders, customers..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="northside">Northside Flagship</option>
+            <option value="gcc">GCC Online Store</option>
+            <option value="eu">EU Direct</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-lg">
+
+        <!-- Toast Notification -->
+        <div id="category-toast" role="status" aria-live="polite" class="hidden rounded-md p-md border border-primary bg-accent text-on-accent items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <p id="category-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Category updated.</p>
+          </div>
+          <button id="category-toast-close" type="button" aria-label="Dismiss notification" class="text-on-accent hover:text-dark-navy cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 5. Main Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs max-w-2xl">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-label text-label-sm text-slate-warm">
+              <a href="../ui-006/MATJARIXProducts.html" class="hover:text-primary" data-design-text-token="label-sm">Products</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-background" data-design-text-token="label-sm">Categories</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-navy text-balance" data-design-text-token="headline-lg">Categories</h1>
+            <p class="font-body text-body-sm sm:text-body-md text-slate-warm text-pretty" data-design-text-token="body-md">
+              Organize your product catalog with structured categories and subcategories to make products easier to manage and discover.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="manage-display-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">Manage Category Display</span>
+            </button>
+            <button id="add-category-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg whitespace-nowrap cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Category</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. Category Overview KPI Cards -->
+        <section aria-label="Category overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Total Categories</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-background text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-total" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">16</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">All registered categories</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Active Categories</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Active</span>
+            </div>
+            <div>
+              <p id="kpi-active" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">14</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Live across storefront navigation</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Subcategories</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-accent text-on-accent shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-subcategories" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">12</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Nested categories</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Uncategorized Products</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Review</span>
+            </div>
+            <div>
+              <p id="kpi-uncategorized" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">7</p>
+              <a href="../ui-006/MATJARIXProducts.html" class="inline-flex items-center gap-xs font-label text-label-sm text-primary hover:text-primary-hover" data-design-text-token="label-sm">
+                <span>Assign in Product Listing</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Category Management Toolbar -->
+        <section class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-col gap-md">
+            <!-- Row 1: Search Input + View Toggle -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="relative flex-1 min-w-0">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="category-search" type="text" aria-label="Search categories by name or description" placeholder="Search categories by name or description" class="w-full pl-10 pr-10 py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                <button id="clear-search-btn" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary-text hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <!-- View Toggle -->
+              <div role="group" aria-label="Category view mode" class="inline-flex items-center self-start sm:self-auto p-xs rounded border border-border bg-background shrink-0">
+                <button id="view-hierarchy-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm whitespace-nowrap cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_tree</span>
+                  <span data-design-text-token="label-sm">Hierarchy</span>
+                </button>
+                <button id="view-table-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs rounded text-slate-warm hover:text-on-background font-label text-label-sm whitespace-nowrap cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">table_rows</span>
+                  <span data-design-text-token="label-sm">Table</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 2: Filters, Sort, Clear -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <select id="filter-status" aria-label="Filter by category status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Draft">Draft</option>
+              </select>
+
+              <select id="filter-parent" aria-label="Filter by parent category" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Parents</option>
+                <option value="root">Root Categories Only</option>
+              </select>
+
+              <select id="filter-type" aria-label="Filter by category type" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Types</option>
+                <option value="parent">Parent Category</option>
+                <option value="subcategory">Subcategory</option>
+              </select>
+
+              <select id="sort-categories" aria-label="Sort categories" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="name">Sort: Category Name</option>
+                <option value="newest">Sort: Newest First</option>
+                <option value="oldest">Sort: Oldest First</option>
+                <option value="products">Sort: Most Products</option>
+              </select>
+
+              <button id="clear-filters-btn" type="button" class="px-sm py-sm rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+                <span data-design-text-token="label-md">Clear Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 15. Contextual Bulk Action Toolbar -->
+          <div id="bulk-action-bar" class="hidden flex-wrap items-center justify-between gap-sm pt-sm border-t border-border">
+            <div class="flex items-center gap-sm">
+              <span id="bulk-selected-count" class="px-sm py-xs rounded bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0 selected</span>
+              <button id="bulk-clear-btn" type="button" class="font-label text-label-sm text-secondary-text hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">Clear selection</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" data-bulk-action="activate" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Activate</button>
+              <button type="button" data-bulk-action="deactivate" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Deactivate</button>
+              <button type="button" data-bulk-action="visibility" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Toggle Visibility</button>
+              <button type="button" data-bulk-action="archive" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Archive</button>
+              <button type="button" data-bulk-action="delete" class="px-sm py-xs rounded border border-error bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label text-label-sm whitespace-nowrap cursor-pointer">Delete Selected</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Category Hierarchy View -->
+        <section id="hierarchy-view-section" class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+          <div class="px-md sm:px-lg py-sm border-b border-border bg-surface-subtle flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <input id="hierarchy-select-all" type="checkbox" aria-label="Select all visible categories" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+              <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Category Hierarchy</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button id="expand-all-btn" type="button" class="font-label text-label-sm text-primary-hover hover:text-dark-navy whitespace-nowrap cursor-pointer" data-design-text-token="label-sm">Expand All</button>
+              <span class="text-border-strong" aria-hidden="true">|</span>
+              <button id="collapse-all-btn" type="button" class="font-label text-label-sm text-on-surface hover:text-primary-hover whitespace-nowrap cursor-pointer" data-design-text-token="label-sm">Collapse All</button>
+            </div>
+          </div>
+          <div id="hierarchy-list" class="divide-y divide-border"></div>
+        </section>
+
+        <!-- 9. Category Table View -->
+        <section id="table-view-section" class="hidden bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-md py-sm w-10">
+                    <input id="table-select-all" type="checkbox" aria-label="Select all categories in table" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+                  </th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Category</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Parent Category</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Products</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Visibility</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Status</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Updated</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categories-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="px-md sm:px-lg py-sm border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <p id="pagination-info" class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Showing 1–10 of 16 categories</p>
+              <select id="page-size-select" aria-label="Rows per page" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="10">10 / page</option>
+                <option value="20">20 / page</option>
+                <option value="50">50 / page</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button id="prev-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle disabled:opacity-50 font-label text-label-sm cursor-pointer">Previous</button>
+              <span id="page-indicator" class="px-sm py-xs font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Page 1 of 2</span>
+              <button id="next-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle disabled:opacity-50 font-label text-label-sm cursor-pointer">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 16. Empty State -->
+        <section id="empty-state-section" class="hidden bg-surface border border-border rounded-md p-2xl text-center flex-col items-center justify-center gap-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">category</span>
+          </span>
+          <div class="flex flex-col gap-xs max-w-md">
+            <h2 id="empty-state-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">No Categories Yet</h2>
+            <p id="empty-state-desc" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+              Create categories to organize your products and make your store catalog easier to navigate.
+            </p>
+          </div>
+          <button id="empty-state-cta" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span id="empty-state-cta-text" data-design-text-token="label-lg">Create Your First Category</span>
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 13. Category Details Slide-Over Panel -->
+  <div id="detail-drawer-backdrop" class="fixed inset-0 z-40 bg-dark-navy/50 hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-lg bg-surface border-l border-border shadow-xl hidden flex-col">
+    <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm min-w-0">
+        <span id="detail-icon-box" class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+          <span id="detail-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">devices</span>
+        </span>
+        <div class="min-w-0">
+          <h2 id="detail-drawer-title" class="font-title text-title-lg text-dark-navy truncate" data-design-text-token="title-lg">Electronics</h2>
+          <p id="detail-path" class="font-mono text-mono-sm text-secondary-text truncate" data-design-text-token="mono-sm">Home / Electronics</p>
+        </div>
+      </div>
+      <button id="detail-close-btn" type="button" aria-label="Close category details" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg">
+      <!-- Status & Visibility -->
+      <div class="flex flex-wrap items-center gap-sm">
+        <span id="detail-status-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+        <span id="detail-visibility-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Visible in Storefront</span>
+        <span id="detail-updated" class="font-body text-body-sm text-secondary-text ml-auto tabular-nums" data-design-text-token="body-sm">Updated Mar 28, 2026</span>
+      </div>
+
+      <p id="detail-description" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+        Consumer electronics, computing hardware, and smart accessories across all storefronts.
+      </p>
+
+      <!-- Hierarchy Info -->
+      <div class="bg-background border border-border rounded-md p-md flex flex-col gap-sm">
+        <h3 class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Hierarchy Information</h3>
+        <div class="grid grid-cols-2 gap-sm">
+          <div>
+            <p class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Parent Category</p>
+            <p id="detail-parent" class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">None (Root Category)</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-slate-warm" data-design-text-token="label-sm">Hierarchy Level</p>
+            <p id="detail-level" class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Level 1 · Root</p>
+          </div>
+        </div>
+        <div id="detail-children-wrap" class="pt-xs border-t border-border">
+          <p class="font-label text-label-sm text-slate-warm mb-xs" data-design-text-token="label-sm">Subcategories</p>
+          <div id="detail-children-list" class="flex flex-wrap gap-xs"></div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h3 class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Assigned Products</h3>
+          <span id="detail-product-count" class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">42 products</span>
+        </div>
+        <div id="detail-sample-products" class="divide-y divide-border"></div>
+        <a href="../ui-006/MATJARIXProducts.html" class="inline-flex items-center justify-center gap-xs px-md py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory_2</span>
+          <span>View Products in Catalog</span>
+        </a>
+      </div>
+
+      <!-- SEO Info -->
+      <div class="bg-background border border-border rounded-md p-md flex flex-col gap-xs">
+        <h3 class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">SEO Metadata</h3>
+        <p id="detail-seo-title" class="font-label text-label-md text-primary" data-design-text-token="label-md">Electronics — Velnix Retail</p>
+        <p id="detail-seo-slug" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">/categories/electronics</p>
+        <p id="detail-seo-meta" class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Explore phones, laptops, and audio gear from Velnix Retail.</p>
+      </div>
+    </div>
+
+    <div class="px-lg py-md border-t border-border bg-surface flex flex-wrap items-center justify-between gap-sm shrink-0">
+      <button id="detail-add-sub-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Add Subcategory</span>
+      </button>
+      <button id="detail-edit-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+        <span data-design-text-token="label-lg">Edit Category</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 10 & 11. Add / Edit Category Slide-Over Form Drawer -->
+  <div id="form-drawer-backdrop" class="fixed inset-0 z-40 bg-dark-navy/50 hidden" aria-hidden="true"></div>
+  <aside id="form-drawer" role="dialog" aria-modal="true" aria-labelledby="form-drawer-title" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-xl bg-surface border-l border-border shadow-xl hidden flex-col">
+    <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm shrink-0">
+      <div>
+        <h2 id="form-drawer-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Add Category</h2>
+        <p id="form-drawer-subtitle" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Create a new parent category or nested subcategory.</p>
+      </div>
+      <button id="form-close-btn" type="button" aria-label="Close category form" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="category-form" novalidate class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg">
+      <input type="hidden" id="form-category-id" value>
+
+      <!-- A. Basic Information -->
+      <div class="flex flex-col gap-md">
+        <h3 class="font-title text-title-md text-dark-navy border-b border-border pb-xs" data-design-text-token="title-md">Basic Information</h3>
+
+        <div class="flex flex-col gap-xs">
+          <label for="cat-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            Category Name <span class="text-error">*</span>
+          </label>
+          <input id="cat-name" type="text" required placeholder="Enter category name" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          <p id="err-cat-name" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Category name is required.</p>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="cat-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Description</label>
+          <textarea id="cat-desc" rows="2" placeholder="Short explanation of the category and the products it contains" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category Image</span>
+            <div class="border border-dashed border-border rounded p-sm bg-background flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <span id="cat-img-preview" class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent text-on-accent shrink-0">
+                  <span id="cat-img-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">image</span>
+                </span>
+                <span id="cat-img-label" class="font-body text-body-sm text-slate-warm truncate" data-design-text-token="body-sm">No image uploaded</span>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <button id="cat-img-upload-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Upload</button>
+                <button id="cat-img-remove-btn" type="button" class="hidden px-sm py-xs rounded border border-border bg-surface text-error hover:bg-error-container font-label text-label-sm cursor-pointer">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="cat-icon-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category Icon</label>
+            <select id="cat-icon-select" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+              <option value="category">Default Category</option>
+              <option value="devices">Electronics &amp; Tech</option>
+              <option value="checkroom">Fashion &amp; Apparel</option>
+              <option value="chair">Home &amp; Living</option>
+              <option value="spa">Beauty &amp; Care</option>
+              <option value="smartphone">Mobile Phones</option>
+              <option value="laptop_mac">Laptops &amp; Computing</option>
+              <option value="headphones">Accessories &amp; Audio</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Category Structure -->
+      <div class="flex flex-col gap-md">
+        <h3 class="font-title text-title-md text-dark-navy border-b border-border pb-xs" data-design-text-token="title-md">Category Structure</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="cat-parent" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Parent Category</label>
+            <select id="cat-parent" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+              <option value>None / Root Category</option>
+            </select>
+            <p id="err-cat-parent" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Invalid parent selection.</p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category Level</span>
+            <div class="px-md py-sm rounded border border-border bg-background flex items-center justify-between">
+              <span id="cat-level-badge" class="font-label text-label-md text-dark-navy" data-design-text-token="label-md">Level 1 — Root Category</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="parent-impact-note" class="hidden rounded p-sm bg-warning-container text-on-warning-container font-body text-body-sm" data-design-text-token="body-sm">
+          This category currently has subcategories. Moving it under another parent is disabled to preserve supported 2-level hierarchy depth.
+        </div>
+      </div>
+
+      <!-- C. Category Visibility & Status -->
+      <div class="flex flex-col gap-md">
+        <h3 class="font-title text-title-md text-dark-navy border-b border-border pb-xs" data-design-text-token="title-md">Status &amp; Visibility</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="cat-status" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category Status</label>
+            <select id="cat-status" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="cat-visibility" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Storefront Visibility</label>
+            <select id="cat-visibility" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+              <option value="Visible">Visible in Navigation</option>
+              <option value="Hidden">Hidden from Storefront</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- D. SEO Settings -->
+      <div class="flex flex-col gap-md">
+        <h3 class="font-title text-title-md text-dark-navy border-b border-border pb-xs" data-design-text-token="title-md">SEO Settings</h3>
+
+        <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Search Result Preview</span>
+          <p id="form-seo-preview-title" class="font-title text-title-md text-primary" data-design-text-token="title-md">Category Name — Velnix Retail</p>
+          <p id="form-seo-preview-url" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">https://northside.matjarix.store/categories/category-slug</p>
+          <p id="form-seo-preview-desc" class="font-body text-body-sm text-slate-warm" data-design-text-token="body-sm">Add a meta description to preview how this category appears in search engines.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="cat-seo-title" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">SEO Page Title</label>
+            <input id="cat-seo-title" type="text" placeholder="Category SEO title" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="cat-seo-slug" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">URL Slug</label>
+            <input id="cat-seo-slug" type="text" placeholder="category-url-slug" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-mono text-mono-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="cat-seo-meta" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Meta Description</label>
+          <textarea id="cat-seo-meta" rows="2" placeholder="Concise summary for search results" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary"></textarea>
+        </div>
+      </div>
+    </form>
+
+    <!-- E. Form Actions -->
+    <div class="px-lg py-md border-t border-border bg-surface flex flex-wrap items-center justify-between gap-sm shrink-0">
+      <button id="form-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+        <span data-design-text-token="label-md">Cancel</span>
+      </button>
+      <div class="flex items-center gap-sm">
+        <button id="form-draft-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Save as Draft</span>
+        </button>
+        <button id="form-submit-btn" type="submit" form="category-form" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer shadow-sm">
+          <span id="form-submit-label" data-design-text-token="label-lg">Create Category</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 12. Safe Delete Confirmation Modal -->
+  <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-container text-on-error-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 id="delete-modal-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Delete Category</h2>
+          <p id="delete-modal-desc" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+            Deleting this category will not delete its products. Choose where to reassign affected products before continuing.
+          </p>
+        </div>
+      </div>
+
+      <div id="delete-reassign-wrap" class="flex flex-col gap-xs">
+        <label for="delete-reassign-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reassign Affected Products To</label>
+        <select id="delete-reassign-select" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+          <option value="uncategorized">Leave Uncategorized</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button id="delete-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="delete-confirm-btn" type="button" class="px-md py-sm rounded bg-error text-on-error hover:opacity-90 font-label text-label-lg cursor-pointer">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contextual Row Actions Popover -->
+  <div id="row-actions-menu" class="hidden fixed z-50 w-48 bg-surface border border-border rounded-md shadow-lg py-xs">
+    <button type="button" data-row-action="view" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">visibility</span>
+      <span>View Category</span>
+    </button>
+    <button type="button" data-row-action="edit" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">edit</span>
+      <span>Edit Category</span>
+    </button>
+    <button id="menu-add-sub-btn" type="button" data-row-action="add-sub" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">subdirectory_arrow_right</span>
+      <span>Add Subcategory</span>
+    </button>
+    <a href="../ui-006/MATJARIXProducts.html" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">inventory_2</span>
+      <span>View Products</span>
+    </a>
+    <button type="button" data-row-action="toggle-visibility" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">visibility_off</span>
+      <span>Change Visibility</span>
+    </button>
+    <button type="button" data-row-action="archive" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">archive</span>
+      <span>Archive Category</span>
+    </button>
+    <div class="border-t border-border my-xs"></div>
+    <button type="button" data-row-action="delete" class="w-full text-left px-md py-xs font-body text-body-sm text-error hover:bg-error-container flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+      <span>Delete Category</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // --- Shared App Shell Interactions ---
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      function openMobileDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        mobileDrawerOverlay.classList.remove('hidden');
+      }
+      function closeMobileDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileDrawerOverlay.classList.add('hidden');
+      }
+      mobileMenuBtn.addEventListener('click', openMobileDrawer);
+      mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      mobileDrawerOverlay.addEventListener('click', closeMobileDrawer);
+
+      let isCollapsed = false;
+      collapseBtn.addEventListener('click', () => {
+        isCollapsed = !isCollapsed;
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        sidebar.classList.toggle('w-20', isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', isCollapsed));
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+      });
+
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+      });
+
+      // --- Initial Category Dataset ---
+      let categories = [
+        { id: 'cat-1', name: 'Electronics', parentId: null, icon: 'devices', description: 'Consumer electronics, computing hardware, and smart accessories.', products: 42, visibility: 'Visible', status: 'Active', updated: 'Mar 28, 2026', updatedTs: 1774656000000, slug: 'electronics', seoTitle: 'Electronics — Velnix Retail', seoMeta: 'Shop phones, laptops, and audio gear at Velnix Retail.', hasImage: true },
+        { id: 'cat-2', name: 'Mobile Phones', parentId: 'cat-1', icon: 'smartphone', description: 'Flagship smartphones and unlocked 5G devices.', products: 18, visibility: 'Visible', status: 'Active', updated: 'Mar 28, 2026', updatedTs: 1774656000000, slug: 'mobile-phones', seoTitle: 'Mobile Phones — Velnix Retail', seoMeta: 'Latest 5G smartphones and accessories.', hasImage: true },
+        { id: 'cat-3', name: 'Laptops', parentId: 'cat-1', icon: 'laptop_mac', description: 'Business ultrabooks and creator workstations.', products: 14, visibility: 'Visible', status: 'Active', updated: 'Mar 27, 2026', updatedTs: 1774569600000, slug: 'laptops', seoTitle: 'Laptops — Velnix Retail', seoMeta: 'High-performance laptops for teams and creators.', hasImage: true },
+        { id: 'cat-4', name: 'Accessories', parentId: 'cat-1', icon: 'headphones', description: 'Audio gear, chargers, docks, and protective cases.', products: 10, visibility: 'Visible', status: 'Active', updated: 'Mar 25, 2026', updatedTs: 1774396800000, slug: 'accessories', seoTitle: 'Electronics Accessories — Velnix Retail', seoMeta: 'Audio and connectivity accessories.', hasImage: false },
+
+        { id: 'cat-5', name: 'Fashion', parentId: null, icon: 'checkroom', description: 'Seasonal apparel, footwear, and everyday essentials.', products: 58, visibility: 'Visible', status: 'Active', updated: 'Mar 26, 2026', updatedTs: 1774483200000, slug: 'fashion', seoTitle: 'Fashion — Velnix Retail', seoMeta: 'Curated apparel and footwear collections.', hasImage: true },
+        { id: 'cat-6', name: "Men's Clothing", parentId: 'cat-5', icon: 'checkroom', description: 'Tailored shirts, outerwear, and casual staples.', products: 22, visibility: 'Visible', status: 'Active', updated: 'Mar 26, 2026', updatedTs: 1774483200000, slug: 'mens-clothing', seoTitle: "Men's Clothing — Velnix Retail", seoMeta: "Modern men's apparel.", hasImage: true },
+        { id: 'cat-7', name: "Women's Clothing", parentId: 'cat-5', icon: 'checkroom', description: 'Dresses, knitwear, and contemporary workwear.', products: 24, visibility: 'Visible', status: 'Active', updated: 'Mar 25, 2026', updatedTs: 1774396800000, slug: 'womens-clothing', seoTitle: "Women's Clothing — Velnix Retail", seoMeta: "Contemporary women's apparel.", hasImage: true },
+        { id: 'cat-8', name: 'Footwear', parentId: 'cat-5', icon: 'category', description: 'Sneakers, leather boots, and athletic shoes.', products: 12, visibility: 'Hidden', status: 'Inactive', updated: 'Mar 21, 2026', updatedTs: 1774051200000, slug: 'footwear', seoTitle: 'Footwear — Velnix Retail', seoMeta: 'Everyday footwear for all seasons.', hasImage: false },
+
+        { id: 'cat-9', name: 'Home & Living', parentId: null, icon: 'chair', description: 'Furniture, kitchenware, and modern home decor.', products: 31, visibility: 'Visible', status: 'Active', updated: 'Mar 24, 2026', updatedTs: 1774310400000, slug: 'home-living', seoTitle: 'Home & Living — Velnix Retail', seoMeta: 'Thoughtfully designed home goods.', hasImage: true },
+        { id: 'cat-10', name: 'Furniture', parentId: 'cat-9', icon: 'chair', description: 'Ergonomic desks, seating, and modular storage.', products: 11, visibility: 'Visible', status: 'Active', updated: 'Mar 24, 2026', updatedTs: 1774310400000, slug: 'furniture', seoTitle: 'Furniture — Velnix Retail', seoMeta: 'Modern home and office furniture.', hasImage: true },
+        { id: 'cat-11', name: 'Kitchen', parentId: 'cat-9', icon: 'category', description: 'Cookware, espresso tools, and dining essentials.', products: 12, visibility: 'Visible', status: 'Active', updated: 'Mar 22, 2026', updatedTs: 1774137600000, slug: 'kitchen', seoTitle: 'Kitchen — Velnix Retail', seoMeta: 'Precision kitchen tools and cookware.', hasImage: false },
+        { id: 'cat-12', name: 'Home Decor', parentId: 'cat-9', icon: 'category', description: 'Lighting, ceramics, and woven textiles.', products: 8, visibility: 'Visible', status: 'Active', updated: 'Mar 19, 2026', updatedTs: 1773878400000, slug: 'home-decor', seoTitle: 'Home Decor — Velnix Retail', seoMeta: 'Minimalist home decor accents.', hasImage: false },
+
+        { id: 'cat-13', name: 'Beauty & Personal Care', parentId: null, icon: 'spa', description: 'Clean skincare, haircare, and daily grooming.', products: 26, visibility: 'Visible', status: 'Active', updated: 'Mar 20, 2026', updatedTs: 1773964800000, slug: 'beauty-personal-care', seoTitle: 'Beauty & Personal Care — Velnix Retail', seoMeta: 'Clean beauty and personal care essentials.', hasImage: true },
+        { id: 'cat-14', name: 'Skincare', parentId: 'cat-13', icon: 'spa', description: 'Cleansers, serums, and daily SPF formulations.', products: 12, visibility: 'Visible', status: 'Active', updated: 'Mar 20, 2026', updatedTs: 1773964800000, slug: 'skincare', seoTitle: 'Skincare — Velnix Retail', seoMeta: 'Dermatologist-tested skincare.', hasImage: true },
+        { id: 'cat-15', name: 'Haircare', parentId: 'cat-13', icon: 'spa', description: 'Botanical shampoos, conditioners, and styling oils.', products: 8, visibility: 'Visible', status: 'Active', updated: 'Mar 18, 2026', updatedTs: 1773792000000, slug: 'haircare', seoTitle: 'Haircare — Velnix Retail', seoMeta: 'Nourishing haircare essentials.', hasImage: false },
+        { id: 'cat-16', name: 'Makeup', parentId: 'cat-13', icon: 'spa', description: 'Seasonal color cosmetics launching next quarter.', products: 6, visibility: 'Hidden', status: 'Draft', updated: 'Mar 15, 2026', updatedTs: 1773532800000, slug: 'makeup', seoTitle: 'Makeup — Velnix Retail', seoMeta: 'Clean color cosmetics.', hasImage: false }
+      ];
+
+      let uncategorizedCount = 7;
+      let expandedIds = new Set(['cat-1', 'cat-5']);
+      let selectedIds = new Set();
+      let currentView = 'hierarchy';
+      let currentPage = 1;
+      let pageSize = 10;
+      let activeMenuCategoryId = null;
+      let pendingDeleteIds = [];
+      let activeDetailId = null;
+
+      // Elements
+      const toastEl = document.getElementById('category-toast');
+      const toastText = document.getElementById('category-toast-text');
+      const searchInput = document.getElementById('category-search');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const filterStatus = document.getElementById('filter-status');
+      const filterParent = document.getElementById('filter-parent');
+      const filterType = document.getElementById('filter-type');
+      const sortSelect = document.getElementById('sort-categories');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const viewHierarchyBtn = document.getElementById('view-hierarchy-btn');
+      const viewTableBtn = document.getElementById('view-table-btn');
+      const hierarchySection = document.getElementById('hierarchy-view-section');
+      const tableSection = document.getElementById('table-view-section');
+      const emptySection = document.getElementById('empty-state-section');
+      const hierarchyList = document.getElementById('hierarchy-list');
+      const tbody = document.getElementById('categories-tbody');
+      const bulkBar = document.getElementById('bulk-action-bar');
+      const bulkCount = document.getElementById('bulk-selected-count');
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+      }
+      document.getElementById('category-toast-close').addEventListener('click', () => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      });
+
+      function getParentName(parentId) {
+        if (!parentId) return 'Root Category';
+        const p = categories.find((c) => c.id === parentId);
+        return p ? p.name : 'Root Category';
+      }
+
+      function statusBadge(status) {
+        if (status === 'Active') {
+          return '<span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Active</span>';
+        }
+        if (status === 'Draft') {
+          return '<span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Draft</span>';
+        }
+        return '<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle text-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Inactive</span>';
+      }
+
+      function visibilityBadge(vis) {
+        if (vis === 'Visible') {
+          return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility</span>Visible</span>';
+        }
+        return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility_off</span>Hidden</span>';
+      }
+
+      function updateKPIs() {
+        document.getElementById('kpi-total').textContent = String(categories.length);
+        document.getElementById('kpi-active').textContent = String(categories.filter((c) => c.status === 'Active').length);
+        document.getElementById('kpi-subcategories').textContent = String(categories.filter((c) => c.parentId !== null).length);
+        document.getElementById('kpi-uncategorized').textContent = String(uncategorizedCount);
+      }
+
+      function populateParentFilter() {
+        const current = filterParent.value;
+        const roots = categories.filter((c) => !c.parentId);
+        filterParent.innerHTML = '<option value="all">All Parents</option><option value="root">Root Categories Only</option>';
+        roots.forEach((r) => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = r.name;
+          filterParent.appendChild(opt);
+        });
+        filterParent.value = current || 'all';
+      }
+
+      function getFilteredCategories() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = filterStatus.value;
+        const par = filterParent.value;
+        const typ = filterType.value;
+        const sort = sortSelect.value;
+
+        let list = categories.filter((c) => {
+          if (q && !c.name.toLowerCase().includes(q) && !c.description.toLowerCase().includes(q)) return false;
+          if (st !== 'all' && c.status !== st) return false;
+          if (par === 'root' && c.parentId !== null) return false;
+          if (par !== 'all' && par !== 'root' && c.parentId !== par && c.id !== par) return false;
+          if (typ === 'parent' && c.parentId !== null) return false;
+          if (typ === 'subcategory' && c.parentId === null) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'name') return a.name.localeCompare(b.name);
+          if (sort === 'newest') return b.updatedTs - a.updatedTs;
+          if (sort === 'oldest') return a.updatedTs - b.updatedTs;
+          if (sort === 'products') return b.products - a.products;
+          return 0;
+        });
+
+        return list;
+      }
+
+      function updateBulkBar() {
+        if (selectedIds.size > 0) {
+          bulkBar.classList.remove('hidden');
+          bulkBar.classList.add('flex');
+          bulkCount.textContent = `${selectedIds.size} ${selectedIds.size === 1 ? 'category' : 'categories'} selected`;
+        } else {
+          bulkBar.classList.add('hidden');
+          bulkBar.classList.remove('flex');
+        }
+      }
+
+      function render() {
+        updateKPIs();
+        populateParentFilter();
+        updateBulkBar();
+
+        const filtered = getFilteredCategories();
+        const isSearchingOrFiltering = searchInput.value.trim() !== '' || filterStatus.value !== 'all' || filterParent.value !== 'all' || filterType.value !== 'all';
+
+        if (categories.length === 0 || filtered.length === 0) {
+          hierarchySection.classList.add('hidden');
+          tableSection.classList.add('hidden');
+          emptySection.classList.remove('hidden');
+          emptySection.classList.add('flex');
+          if (categories.length === 0) {
+            document.getElementById('empty-state-title').textContent = 'No Categories Yet';
+            document.getElementById('empty-state-desc').textContent = 'Create categories to organize your products and make your store catalog easier to navigate.';
+            document.getElementById('empty-state-cta-text').textContent = 'Create Your First Category';
+          } else {
+            document.getElementById('empty-state-title').textContent = 'No categories match your search.';
+            document.getElementById('empty-state-desc').textContent = 'Try adjusting your search query or clearing active filters.';
+            document.getElementById('empty-state-cta-text').textContent = 'Clear Search';
+          }
+          return;
+        }
+
+        emptySection.classList.add('hidden');
+        emptySection.classList.remove('flex');
+
+        if (currentView === 'hierarchy') {
+          hierarchySection.classList.remove('hidden');
+          tableSection.classList.add('hidden');
+          renderHierarchy(filtered, isSearchingOrFiltering);
+        } else {
+          hierarchySection.classList.add('hidden');
+          tableSection.classList.remove('hidden');
+          renderTable(filtered);
+        }
+      }
+
+      function renderHierarchy(filtered, autoExpand) {
+        hierarchyList.innerHTML = '';
+        const filteredIds = new Set(filtered.map((c) => c.id));
+        // Include parent if a child matched
+        const rootsToShow = categories.filter((c) => !c.parentId && (filteredIds.has(c.id) || categories.some((ch) => ch.parentId === c.id && filteredIds.has(ch.id))));
+
+        // Sort roots
+        const sort = sortSelect.value;
+        rootsToShow.sort((a, b) => {
+          if (sort === 'name') return a.name.localeCompare(b.name);
+          if (sort === 'newest') return b.updatedTs - a.updatedTs;
+          if (sort === 'oldest') return a.updatedTs - b.updatedTs;
+          if (sort === 'products') return b.products - a.products;
+          return 0;
+        });
+
+        rootsToShow.forEach((root) => {
+          const children = categories.filter((ch) => ch.parentId === root.id && (!autoExpand || filteredIds.has(ch.id) || filteredIds.has(root.id)));
+          const isExpanded = autoExpand || expandedIds.has(root.id);
+          hierarchyList.appendChild(createHierarchyRow(root, false, children.length, isExpanded));
+          if (isExpanded && children.length > 0) {
+            children.forEach((child) => {
+              hierarchyList.appendChild(createHierarchyRow(child, true, 0, false));
+            });
+          }
+        });
+      }
+
+      function createHierarchyRow(cat, isChild, childCount, isExpanded) {
+        const row = document.createElement('div');
+        row.className = `px-md sm:px-lg py-sm flex flex-col lg:flex-row lg:items-center justify-between gap-sm hover:bg-background/60 transition-colors duration-state-change cursor-pointer ${isChild ? 'pl-8 sm:pl-14 bg-background/30' : ''}`;
+        row.dataset.categoryId = cat.id;
+
+        const checked = selectedIds.has(cat.id) ? 'checked' : '';
+        const expandBtn = !isChild && childCount > 0
+          ? `<button type="button" data-toggle-expand="${cat.id}" aria-label="${isExpanded ? 'Collapse' : 'Expand'} ${cat.name}" class="inline-flex items-center justify-center w-7 h-7 rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+               <span class="material-symbols-outlined text-title-md" aria-hidden="true">${isExpanded ? 'expand_more' : 'chevron_right'}</span>
+             </button>`
+          : `<span class="w-7 h-7 shrink-0 inline-flex items-center justify-center text-border-strong">${isChild ? '<span class="material-symbols-outlined text-body-md" aria-hidden="true">subdirectory_arrow_right</span>' : ''}</span>`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-sm min-w-0 w-full lg:w-auto lg:flex-1">
+            <input type="checkbox" data-select-id="${cat.id}" ${checked} aria-label="Select ${cat.name}" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer shrink-0" />
+            ${expandBtn}
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded ${isChild ? 'bg-surface border border-border text-dark-navy' : 'bg-accent text-on-accent'} shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">${cat.icon}</span>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-xs">
+                <span class="font-label text-label-lg text-dark-navy truncate" data-design-text-token="label-lg">${cat.name}</span>
+                ${!isChild && childCount > 0 ? `<span class="px-xs py-0.5 rounded bg-surface-subtle text-on-surface font-label text-label-sm tabular-nums whitespace-nowrap shrink-0" data-design-text-token="label-sm">${childCount} sub</span>` : ''}
+              </div>
+              <p class="font-body text-body-sm text-secondary-text truncate" data-design-text-token="body-sm">${isChild ? `Parent: ${getParentName(cat.parentId)}` : cat.description}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm sm:gap-md shrink-0 pl-10 lg:pl-0">
+            <span class="font-label text-label-md text-dark-navy tabular-nums whitespace-nowrap" data-design-text-token="label-md">${cat.products} products</span>
+            ${visibilityBadge(cat.visibility)}
+            ${statusBadge(cat.status)}
+            <span class="hidden xl:inline font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${cat.updated}</span>
+            <button type="button" data-open-menu="${cat.id}" aria-label="Actions for ${cat.name}" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+            </button>
+          </div>
+        `;
+
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('input[type="checkbox"]') || e.target.closest('[data-toggle-expand]') || e.target.closest('[data-open-menu]')) return;
+          openDetailDrawer(cat.id);
+        });
+
+        return row;
+      }
+
+      function renderTable(filtered) {
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        document.getElementById('pagination-info').textContent = `Showing ${start + 1}–${Math.min(start + pageSize, total)} of ${total} categories`;
+        document.getElementById('page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+        document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+
+        tbody.innerHTML = '';
+        pageItems.forEach((cat) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/60 transition-colors duration-state-change cursor-pointer';
+          const checked = selectedIds.has(cat.id) ? 'checked' : '';
+          tr.innerHTML = `
+            <td class="px-md py-sm">
+              <input type="checkbox" data-select-id="${cat.id}" ${checked} aria-label="Select ${cat.name}" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+            </td>
+            <td class="px-md py-sm">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded ${cat.parentId ? 'bg-surface border border-border text-dark-navy' : 'bg-accent text-on-accent'} shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">${cat.icon}</span>
+                </span>
+                <span class="font-label text-label-md text-dark-navy whitespace-nowrap" data-design-text-token="label-md">${cat.name}</span>
+              </div>
+            </td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text whitespace-nowrap" data-design-text-token="body-sm">${getParentName(cat.parentId)}</td>
+            <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap" data-design-text-token="label-md">${cat.products}</td>
+            <td class="px-md py-sm">${visibilityBadge(cat.visibility)}</td>
+            <td class="px-md py-sm">${statusBadge(cat.status)}</td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${cat.updated}</td>
+            <td class="px-md py-sm text-right">
+              <button type="button" data-open-menu="${cat.id}" aria-label="Actions for ${cat.name}" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </td>
+          `;
+          tr.addEventListener('click', (e) => {
+            if (e.target.closest('input[type="checkbox"]') || e.target.closest('[data-open-menu]')) return;
+            openDetailDrawer(cat.id);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      // --- Delegated Clicks for Expand, Select, and Row Menu ---
+      const rowMenu = document.getElementById('row-actions-menu');
+      document.addEventListener('click', (e) => {
+        const expandBtn = e.target.closest('[data-toggle-expand]');
+        if (expandBtn) {
+          const id = expandBtn.getAttribute('data-toggle-expand');
+          if (expandedIds.has(id)) expandedIds.delete(id);
+          else expandedIds.add(id);
+          render();
+          return;
+        }
+
+        const menuBtn = e.target.closest('[data-open-menu]');
+        if (menuBtn) {
+          e.stopPropagation();
+          activeMenuCategoryId = menuBtn.getAttribute('data-open-menu');
+          const cat = categories.find((c) => c.id === activeMenuCategoryId);
+          document.getElementById('menu-add-sub-btn').classList.toggle('hidden', Boolean(cat && cat.parentId));
+          const rect = menuBtn.getBoundingClientRect();
+          rowMenu.style.top = `${Math.min(window.innerHeight - 260, rect.bottom + 6)}px`;
+          rowMenu.style.left = `${Math.max(12, rect.right - 192)}px`;
+          rowMenu.classList.remove('hidden');
+          return;
+        }
+
+        if (!e.target.closest('#row-actions-menu')) {
+          rowMenu.classList.add('hidden');
+        }
+        if (!e.target.closest('#profile-menu') && !e.target.closest('#profile-menu-btn')) {
+          profileMenu.classList.add('hidden');
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-select-id]');
+        if (cb) {
+          const id = cb.getAttribute('data-select-id');
+          if (cb.checked) selectedIds.add(id);
+          else selectedIds.delete(id);
+          updateBulkBar();
+        }
+      });
+
+      document.getElementById('hierarchy-select-all').addEventListener('change', (e) => {
+        const filtered = getFilteredCategories();
+        if (e.target.checked) filtered.forEach((c) => selectedIds.add(c.id));
+        else selectedIds.clear();
+        render();
+      });
+      document.getElementById('table-select-all').addEventListener('change', (e) => {
+        const filtered = getFilteredCategories();
+        if (e.target.checked) filtered.forEach((c) => selectedIds.add(c.id));
+        else selectedIds.clear();
+        render();
+      });
+      document.getElementById('bulk-clear-btn').addEventListener('click', () => {
+        selectedIds.clear();
+        document.getElementById('hierarchy-select-all').checked = false;
+        document.getElementById('table-select-all').checked = false;
+        render();
+      });
+
+      // --- Search, Filters, View Switch ---
+      searchInput.addEventListener('input', () => {
+        clearSearchBtn.classList.toggle('hidden', searchInput.value.trim() === '');
+        currentPage = 1;
+        render();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        currentPage = 1;
+        render();
+      });
+      [filterStatus, filterParent, filterType, sortSelect].forEach((el) => {
+        el.addEventListener('change', () => {
+          currentPage = 1;
+          render();
+        });
+      });
+      clearFiltersBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        filterStatus.value = 'all';
+        filterParent.value = 'all';
+        filterType.value = 'all';
+        sortSelect.value = 'name';
+        currentPage = 1;
+        render();
+      });
+      document.getElementById('empty-state-cta').addEventListener('click', () => {
+        if (categories.length === 0) {
+          openFormDrawer('add');
+        } else {
+          clearFiltersBtn.click();
+        }
+      });
+
+      viewHierarchyBtn.addEventListener('click', () => {
+        currentView = 'hierarchy';
+        viewHierarchyBtn.className = 'inline-flex items-center gap-xs px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm whitespace-nowrap cursor-pointer';
+        viewTableBtn.className = 'inline-flex items-center gap-xs px-sm py-xs rounded text-slate-warm hover:text-on-background font-label text-label-sm whitespace-nowrap cursor-pointer';
+        viewHierarchyBtn.setAttribute('aria-pressed', 'true');
+        viewTableBtn.setAttribute('aria-pressed', 'false');
+        render();
+      });
+      viewTableBtn.addEventListener('click', () => {
+        currentView = 'table';
+        viewTableBtn.className = 'inline-flex items-center gap-xs px-sm py-xs rounded bg-dark-navy text-on-dark-navy font-label text-label-sm whitespace-nowrap cursor-pointer';
+        viewHierarchyBtn.className = 'inline-flex items-center gap-xs px-sm py-xs rounded text-slate-warm hover:text-on-background font-label text-label-sm whitespace-nowrap cursor-pointer';
+        viewTableBtn.setAttribute('aria-pressed', 'true');
+        viewHierarchyBtn.setAttribute('aria-pressed', 'false');
+        render();
+      });
+
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        categories.filter((c) => !c.parentId).forEach((c) => expandedIds.add(c.id));
+        render();
+      });
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        expandedIds.clear();
+        render();
+      });
+
+      document.getElementById('page-size-select').addEventListener('change', (e) => {
+        pageSize = Number(e.target.value);
+        currentPage = 1;
+        render();
+      });
+      document.getElementById('prev-page-btn').addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; render(); }
+      });
+      document.getElementById('next-page-btn').addEventListener('click', () => {
+        currentPage++;
+        render();
+      });
+
+      // --- Detail Drawer ---
+      const detailDrawer = document.getElementById('detail-drawer');
+      const detailBackdrop = document.getElementById('detail-drawer-backdrop');
+
+      function openDetailDrawer(id) {
+        const cat = categories.find((c) => c.id === id);
+        if (!cat) return;
+        activeDetailId = id;
+        document.getElementById('detail-icon').textContent = cat.icon;
+        document.getElementById('detail-drawer-title').textContent = cat.name;
+        const parentName = cat.parentId ? getParentName(cat.parentId) : null;
+        document.getElementById('detail-path').textContent = parentName ? `Home / ${parentName} / ${cat.name}` : `Home / ${cat.name}`;
+        document.getElementById('detail-description').textContent = cat.description || 'No description provided.';
+        document.getElementById('detail-updated').textContent = `Updated ${cat.updated}`;
+        document.getElementById('detail-parent').textContent = parentName || 'None (Root Category)';
+        document.getElementById('detail-level').textContent = cat.parentId ? 'Level 2 · Subcategory' : 'Level 1 · Root';
+        document.getElementById('detail-product-count').textContent = `${cat.products} products`;
+        document.getElementById('detail-seo-title').textContent = cat.seoTitle || `${cat.name} — Velnix Retail`;
+        document.getElementById('detail-seo-slug').textContent = `/categories/${cat.slug}`;
+        document.getElementById('detail-seo-meta').textContent = cat.seoMeta || 'No meta description configured.';
+
+        const children = categories.filter((c) => c.parentId === cat.id);
+        const childrenWrap = document.getElementById('detail-children-wrap');
+        const childrenList = document.getElementById('detail-children-list');
+        childrenList.innerHTML = '';
+        if (children.length > 0) {
+          childrenWrap.classList.remove('hidden');
+          children.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-sm py-xs rounded border border-border bg-surface text-on-surface hover:border-primary font-label text-label-sm cursor-pointer';
+            btn.textContent = `${ch.name} (${ch.products})`;
+            btn.addEventListener('click', () => openDetailDrawer(ch.id));
+            childrenList.appendChild(btn);
+          });
+        } else {
+          childrenWrap.classList.add('hidden');
+        }
+
+        const sampleList = document.getElementById('detail-sample-products');
+        sampleList.innerHTML = `
+          <div class="py-xs flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface truncate">AeroPulse Pro ${cat.name} Edition</span>
+            <span class="font-mono text-mono-sm text-secondary-text shrink-0">In Stock</span>
+          </div>
+          <div class="py-xs flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface truncate">Velnix Essential ${cat.name} Kit</span>
+            <span class="font-mono text-mono-sm text-secondary-text shrink-0">In Stock</span>
+          </div>
+        `;
+
+        document.getElementById('detail-add-sub-btn').classList.toggle('hidden', Boolean(cat.parentId));
+        detailBackdrop.classList.remove('hidden');
+        detailDrawer.classList.remove('hidden');
+        detailDrawer.classList.add('flex');
+      }
+
+      function closeDetailDrawer() {
+        detailBackdrop.classList.add('hidden');
+        detailDrawer.classList.add('hidden');
+        detailDrawer.classList.remove('flex');
+      }
+      document.getElementById('detail-close-btn').addEventListener('click', closeDetailDrawer);
+      detailBackdrop.addEventListener('click', closeDetailDrawer);
+      document.getElementById('detail-edit-btn').addEventListener('click', () => {
+        const id = activeDetailId;
+        closeDetailDrawer();
+        openFormDrawer('edit', id);
+      });
+      document.getElementById('detail-add-sub-btn').addEventListener('click', () => {
+        const id = activeDetailId;
+        closeDetailDrawer();
+        openFormDrawer('add-sub', id);
+      });
+
+      // --- Add / Edit Category Form Drawer ---
+      const formDrawer = document.getElementById('form-drawer');
+      const formBackdrop = document.getElementById('form-drawer-backdrop');
+      const catNameInput = document.getElementById('cat-name');
+      const catDescInput = document.getElementById('cat-desc');
+      const catParentSelect = document.getElementById('cat-parent');
+      const catStatusSelect = document.getElementById('cat-status');
+      const catVisibilitySelect = document.getElementById('cat-visibility');
+      const catIconSelect = document.getElementById('cat-icon-select');
+      const catSeoTitle = document.getElementById('cat-seo-title');
+      const catSeoSlug = document.getElementById('cat-seo-slug');
+      const catSeoMeta = document.getElementById('cat-seo-meta');
+      const catIdInput = document.getElementById('form-category-id');
+
+      function slugify(str) {
+        return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'category-slug';
+      }
+
+      function updateFormSeoPreview() {
+        const name = catNameInput.value.trim() || 'Category Name';
+        const title = catSeoTitle.value.trim() || `${name} — Velnix Retail`;
+        const slug = catSeoSlug.value.trim() || slugify(name);
+        const meta = catSeoMeta.value.trim() || 'Add a meta description to preview how this category appears in search engines.';
+        document.getElementById('form-seo-preview-title').textContent = title;
+        document.getElementById('form-seo-preview-url').textContent = `https://northside.matjarix.store/categories/${slug}`;
+        document.getElementById('form-seo-preview-desc').textContent = meta;
+      }
+
+      function updateLevelBadge() {
+        document.getElementById('cat-level-badge').textContent = catParentSelect.value ? 'Level 2 — Subcategory' : 'Level 1 — Root Category';
+      }
+
+      function openFormDrawer(mode, targetId = null) {
+        document.getElementById('err-cat-name').classList.add('hidden');
+        document.getElementById('err-cat-parent').classList.add('hidden');
+        document.getElementById('parent-impact-note').classList.add('hidden');
+
+        // Populate parent options (prevent self-parenting)
+        catParentSelect.innerHTML = '<option value="">None / Root Category</option>';
+        categories.filter((c) => !c.parentId && c.id !== targetId).forEach((r) => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = r.name;
+          catParentSelect.appendChild(opt);
+        });
+
+        if (mode === 'edit' && targetId) {
+          const cat = categories.find((c) => c.id === targetId);
+          if (!cat) return;
+          catIdInput.value = cat.id;
+          document.getElementById('form-drawer-title').textContent = 'Edit Category';
+          document.getElementById('form-drawer-subtitle').textContent = `Updating "${cat.name}" configuration and hierarchy.`;
+          document.getElementById('form-submit-label').textContent = 'Save Changes';
+          catNameInput.value = cat.name;
+          catDescInput.value = cat.description;
+          catParentSelect.value = cat.parentId || '';
+          catStatusSelect.value = cat.status;
+          catVisibilitySelect.value = cat.visibility;
+          catIconSelect.value = cat.icon;
+          catSeoTitle.value = cat.seoTitle;
+          catSeoSlug.value = cat.slug;
+          catSeoMeta.value = cat.seoMeta;
+
+          const hasChildren = categories.some((c) => c.parentId === cat.id);
+          catParentSelect.disabled = hasChildren;
+          if (hasChildren) document.getElementById('parent-impact-note').classList.remove('hidden');
+        } else {
+          catIdInput.value = '';
+          catParentSelect.disabled = false;
+          document.getElementById('form-drawer-title').textContent = mode === 'add-sub' ? 'Add Subcategory' : 'Add Category';
+          document.getElementById('form-drawer-subtitle').textContent = 'Create a new parent category or nested subcategory.';
+          document.getElementById('form-submit-label').textContent = 'Create Category';
+          catNameInput.value = '';
+          catDescInput.value = '';
+          catParentSelect.value = mode === 'add-sub' && targetId ? targetId : '';
+          catStatusSelect.value = 'Active';
+          catVisibilitySelect.value = 'Visible';
+          catIconSelect.value = 'category';
+          catSeoTitle.value = '';
+          catSeoSlug.value = '';
+          catSeoMeta.value = '';
+        }
+
+        updateLevelBadge();
+        updateFormSeoPreview();
+        formBackdrop.classList.remove('hidden');
+        formDrawer.classList.remove('hidden');
+        formDrawer.classList.add('flex');
+      }
+
+      function closeFormDrawer() {
+        formBackdrop.classList.add('hidden');
+        formDrawer.classList.add('hidden');
+        formDrawer.classList.remove('flex');
+      }
+
+      document.getElementById('add-category-btn').addEventListener('click', () => openFormDrawer('add'));
+      document.getElementById('form-close-btn').addEventListener('click', closeFormDrawer);
+      document.getElementById('form-cancel-btn').addEventListener('click', closeFormDrawer);
+      formBackdrop.addEventListener('click', closeFormDrawer);
+      catParentSelect.addEventListener('change', updateLevelBadge);
+
+      [catNameInput, catSeoTitle, catSeoSlug, catSeoMeta].forEach((el) => {
+        el.addEventListener('input', () => {
+          if (el === catNameInput && !catIdInput.value) {
+            catSeoSlug.value = slugify(catNameInput.value);
+          }
+          updateFormSeoPreview();
+        });
+      });
+
+      document.getElementById('cat-img-upload-btn').addEventListener('click', () => {
+        document.getElementById('cat-img-label').textContent = 'category-cover.webp';
+        document.getElementById('cat-img-remove-btn').classList.remove('hidden');
+      });
+      document.getElementById('cat-img-remove-btn').addEventListener('click', () => {
+        document.getElementById('cat-img-label').textContent = 'No image uploaded';
+        document.getElementById('cat-img-remove-btn').classList.add('hidden');
+      });
+
+      function saveCategory(asDraft) {
+        const name = catNameInput.value.trim();
+        if (!name) {
+          document.getElementById('err-cat-name').classList.remove('hidden');
+          catNameInput.focus();
+          return;
+        }
+        document.getElementById('err-cat-name').classList.add('hidden');
+
+        const existingId = catIdInput.value;
+        const payload = {
+          name,
+          description: catDescInput.value.trim(),
+          parentId: catParentSelect.value || null,
+          status: asDraft ? 'Draft' : catStatusSelect.value,
+          visibility: catVisibilitySelect.value,
+          icon: catIconSelect.value,
+          slug: catSeoSlug.value.trim() || slugify(name),
+          seoTitle: catSeoTitle.value.trim() || `${name} — Velnix Retail`,
+          seoMeta: catSeoMeta.value.trim(),
+          updated: 'Apr 2, 2026',
+          updatedTs: Date.now()
+        };
+
+        if (existingId) {
+          const idx = categories.findIndex((c) => c.id === existingId);
+          if (idx !== -1) {
+            categories[idx] = { ...categories[idx], ...payload };
+            showToast(`Updated category "${name}".`);
+          }
+        } else {
+          const newCat = { id: `cat-${Date.now()}`, products: 0, hasImage: false, ...payload };
+          categories.unshift(newCat);
+          if (newCat.parentId) expandedIds.add(newCat.parentId);
+          showToast(`Created ${asDraft ? 'draft ' : ''}category "${name}".`);
+        }
+
+        closeFormDrawer();
+        render();
+      }
+
+      document.getElementById('category-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveCategory(false);
+      });
+      document.getElementById('form-draft-btn').addEventListener('click', () => saveCategory(true));
+
+      // --- Row Actions Menu & Safe Delete ---
+      const deleteModal = document.getElementById('delete-modal');
+      function openDeleteModal(ids) {
+        pendingDeleteIds = ids;
+        const affected = categories.filter((c) => ids.includes(c.id));
+        const prodCount = affected.reduce((s, c) => s + c.products, 0);
+        const childCount = categories.filter((c) => c.parentId && ids.includes(c.parentId) && !ids.includes(c.id)).length;
+        document.getElementById('delete-modal-desc').textContent =
+          `You are about to delete ${affected.length} ${affected.length === 1 ? 'category' : 'categories'} (${prodCount} assigned products${childCount ? `, ${childCount} child categories` : ''}). Products will not be deleted.`;
+
+        const reassignSelect = document.getElementById('delete-reassign-select');
+        reassignSelect.innerHTML = '<option value="uncategorized">Leave Uncategorized</option>';
+        categories.filter((c) => !c.parentId && !ids.includes(c.id)).forEach((r) => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = r.name;
+          reassignSelect.appendChild(opt);
+        });
+
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      }
+
+      document.getElementById('delete-cancel-btn').addEventListener('click', () => {
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+      });
+      document.getElementById('delete-confirm-btn').addEventListener('click', () => {
+        const targetCatId = document.getElementById('delete-reassign-select').value;
+        const prodSum = categories.filter((c) => pendingDeleteIds.includes(c.id)).reduce((s, c) => s + c.products, 0);
+        if (targetCatId === 'uncategorized') {
+          uncategorizedCount += prodSum;
+        } else {
+          const target = categories.find((c) => c.id === targetCatId);
+          if (target) target.products += prodSum;
+        }
+        categories = categories.filter((c) => !pendingDeleteIds.includes(c.id) && !pendingDeleteIds.includes(c.parentId));
+        pendingDeleteIds.forEach((id) => selectedIds.delete(id));
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+        showToast('Selected categories deleted and products safely reassigned.');
+        render();
+      });
+
+      rowMenu.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-row-action]');
+        if (!btn || !activeMenuCategoryId) return;
+        const action = btn.getAttribute('data-row-action');
+        const cat = categories.find((c) => c.id === activeMenuCategoryId);
+        rowMenu.classList.add('hidden');
+        if (!cat) return;
+
+        if (action === 'view') openDetailDrawer(cat.id);
+        else if (action === 'edit') openFormDrawer('edit', cat.id);
+        else if (action === 'add-sub') openFormDrawer('add-sub', cat.id);
+        else if (action === 'toggle-visibility') {
+          cat.visibility = cat.visibility === 'Visible' ? 'Hidden' : 'Visible';
+          showToast(`"${cat.name}" is now ${cat.visibility.toLowerCase()} in storefront navigation.`);
+          render();
+        } else if (action === 'archive') {
+          cat.status = 'Inactive';
+          cat.visibility = 'Hidden';
+          showToast(`"${cat.name}" archived.`);
+          render();
+        } else if (action === 'delete') {
+          openDeleteModal([cat.id]);
+        }
+      });
+
+      // --- Bulk Actions ---
+      document.querySelectorAll('[data-bulk-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-bulk-action');
+          const ids = Array.from(selectedIds);
+          if (ids.length === 0) return;
+
+          if (action === 'delete') {
+            openDeleteModal(ids);
+            return;
+          }
+          categories.forEach((c) => {
+            if (!selectedIds.has(c.id)) return;
+            if (action === 'activate') c.status = 'Active';
+            else if (action === 'deactivate') c.status = 'Inactive';
+            else if (action === 'visibility') c.visibility = c.visibility === 'Visible' ? 'Hidden' : 'Visible';
+            else if (action === 'archive') { c.status = 'Inactive'; c.visibility = 'Hidden'; }
+          });
+          showToast(`Updated ${ids.length} selected ${ids.length === 1 ? 'category' : 'categories'}.`);
+          render();
+        });
+      });
+
+      document.getElementById('manage-display-btn').addEventListener('click', () => {
+        showToast('Storefront category display order is synced with your active hierarchy.');
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
