@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Panel: Brand & Product Presentation (~45% on Desktop) -->
+    <aside class="hidden lg:flex lg:col-span-5 bg-dark-navy text-on-dark-navy p-2xl flex-col justify-between lg:sticky lg:top-0 lg:min-h-[1024px] relative overflow-hidden" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <!-- Subtle Decorative Brand Shapes -->
+      <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-dark-navy-muted opacity-50 -translate-y-1/3 translate-x-1/3 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-dark-navy-muted opacity-40 translate-y-1/3 -translate-x-1/3 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Top Brand Identity -->
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-on-dark-navy tracking-tight" data-design-text-token="title-lg">MATJARIX</span>
+        </a>
+        <span class="px-sm py-xs rounded-full bg-dark-navy-muted border border-secondary-text font-label text-label-sm text-accent" data-design-text-token="label-sm">
+          Workspace Setup
+        </span>
+      </div>
+
+      <!-- Center Headline + Dashboard Preview -->
+      <div class="relative z-10 my-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-md text-on-dark-navy text-balance" data-design-text-token="headline-md">
+            Start Building a Smarter Commerce Business.
+          </h1>
+          <p class="font-body text-body-md text-muted-text text-pretty" data-design-text-token="body-md">
+            Bring your products, stores, inventory, orders, and business operations together in one intelligent workspace.
+          </p>
+        </div>
+
+        <!-- Product Dashboard Visual Preview -->
+        <div class="bg-dark-navy-muted border border-secondary-text rounded-lg p-md shadow-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-secondary-text pb-sm">
+            <span class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">MATJARIX Workspace Preview</span>
+            <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Live Sync</span>
+          </div>
+
+          <!-- Floating Interface Cards: Product Management & Sales Analytics -->
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="bg-dark-navy border border-secondary-text rounded-md p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Product Catalog</span>
+                <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">inventory_2</span>
+              </div>
+              <div class="font-title text-title-lg text-on-dark-navy tabular-nums" data-design-text-token="title-lg">1,248 SKUs</div>
+              <div class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Across 4 stores</div>
+            </div>
+
+            <div class="bg-dark-navy border border-secondary-text rounded-md p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Sales Analytics</span>
+                <span class="font-label text-label-sm text-accent tabular-nums" data-design-text-token="label-sm">+18.4%</span>
+              </div>
+              <div class="font-title text-title-lg text-on-dark-navy tabular-nums" data-design-text-token="title-lg">$148,920</div>
+              <svg viewBox="0 0 140 28" class="w-full h-6" role="img" aria-label="Sales analytics trend">
+                <path d="M 2 24 L 28 20 L 54 21 L 80 14 L 106 10 L 138 3" fill="none" stroke="#087F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="138" cy="3" r="2.5" fill="#DDF3EC"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <!-- AI Assistance Floating Card -->
+          <div class="bg-dark-navy border border-primary rounded-md p-sm flex items-start gap-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            </span>
+            <div>
+              <div class="font-label text-label-md text-on-dark-navy" data-design-text-token="label-md">AI Commerce Assistant</div>
+              <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">
+                Generate product copy and review inventory insights from day one.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-label text-label-md text-accent flex items-center gap-xs" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+          <span>Everything your business needs, in one place.</span>
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <div class="relative z-10 border-t border-dark-navy-muted pt-md flex items-center justify-between">
+        <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">
+          Powered by Velnix Solutions.
+        </p>
+        <span class="font-mono text-mono-sm text-muted-text" data-design-text-token="mono-sm">SOC 2 · TLS 1.3</span>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Registration Form (~55% on Desktop) -->
+    <main class="lg:col-span-7 min-w-0 bg-surface flex flex-col justify-between p-lg sm:p-2xl">
+      <!-- Compact Mobile/Tablet Brand Header -->
+      <div class="lg:hidden flex items-center justify-between pb-lg border-b border-border">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#101C2C"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="font-headline text-title-lg text-dark-navy" data-design-text-token="title-lg">MATJARIX</span>
+        </a>
+        <a href="../ui-001/MATJARIXLogin.html" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Sign In</a>
+      </div>
+
+      <!-- Centered Vertically Structured Registration Form (max-w-md ~ 448px) -->
+      <div class="w-full max-w-md mx-auto py-xl flex flex-col gap-lg">
+        <!-- Toast Banner -->
+        <div id="reg-toast" role="status" aria-live="polite" class="hidden rounded-md p-md border flex items-start gap-sm">
+          <span id="reg-toast-icon" class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p id="reg-toast-text" class="font-body text-body-sm" data-design-text-token="body-sm"></p>
+        </div>
+
+        <!-- Heading & Supporting Text -->
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-dark-navy" data-design-text-token="headline-md">
+            Create Your Account
+          </h2>
+          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">
+            Set up your MATJARIX account and start managing your commerce operations.
+          </p>
+        </div>
+
+        <form id="registration-form" novalidate class="flex flex-col gap-xl">
+
+          <!-- Section A: Personal Information -->
+          <fieldset class="min-w-0 flex flex-col gap-md">
+            <legend class="font-label text-label-sm text-secondary-text uppercase pb-xs border-b border-border w-full mb-xs" data-design-text-token="label-sm">
+              Personal Information
+            </legend>
+
+            <!-- Field 01: Full Name -->
+            <div class="flex flex-col gap-xs">
+              <label for="full-name" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Full Name
+              </label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="Enter your full name" aria-describedby="full-name-error" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+              <p id="full-name-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span>Full name is required.</span>
+              </p>
+            </div>
+
+            <!-- Field 02: Work Email -->
+            <div class="flex flex-col gap-xs">
+              <label for="business-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Business Email Address
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="business-email" name="businessEmail" type="email" autocomplete="email" required placeholder="Enter your business email" aria-describedby="business-email-error" class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+              </div>
+              <p id="business-email-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span id="business-email-error-text">Please enter a valid business email address.</span>
+              </p>
+            </div>
+
+            <!-- Field 03: Phone Number with Country Code Selector -->
+            <div class="flex flex-col gap-xs">
+              <label for="phone-number" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Phone Number
+              </label>
+              <div class="flex items-stretch gap-sm">
+                <select id="country-code" name="countryCode" aria-label="Country code" class="w-28 shrink-0 px-sm py-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change cursor-pointer">
+                  <option value="+1">+1 (US)</option>
+                  <option value="+44">+44 (UK)</option>
+                  <option value="+971">+971 (AE)</option>
+                  <option value="+966">+966 (SA)</option>
+                  <option value="+49">+49 (DE)</option>
+                  <option value="+33">+33 (FR)</option>
+                  <option value="+61">+61 (AU)</option>
+                </select>
+                <input id="phone-number" name="phoneNumber" type="tel" autocomplete="tel" required placeholder="Enter your phone number" aria-describedby="phone-error" class="flex-1 min-w-0 px-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+              </div>
+              <p id="phone-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span>Please enter a valid phone number (7–15 digits).</span>
+              </p>
+            </div>
+          </fieldset>
+
+          <!-- Section B: Account Security -->
+          <fieldset class="min-w-0 flex flex-col gap-md">
+            <legend class="font-label text-label-sm text-secondary-text uppercase pb-xs border-b border-border w-full mb-xs" data-design-text-token="label-sm">
+              Account Security
+            </legend>
+
+            <!-- Field 04: Password -->
+            <div class="flex flex-col gap-xs">
+              <label for="reg-password" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Password
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="reg-password" name="password" type="password" autocomplete="new-password" required placeholder="Create a password" aria-describedby="password-requirements reg-password-error" class="w-full pl-10 pr-11 py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+                <button id="toggle-reg-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+                  <span id="toggle-reg-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+
+              <!-- Password Strength Indicator -->
+              <div class="flex flex-col gap-xs pt-xs">
+                <div class="grid grid-cols-3 gap-xs" aria-hidden="true">
+                  <span id="strength-bar-1" class="h-1.5 rounded-full bg-border transition-colors duration-state-change"></span>
+                  <span id="strength-bar-2" class="h-1.5 rounded-full bg-border transition-colors duration-state-change"></span>
+                  <span id="strength-bar-3" class="h-1.5 rounded-full bg-border transition-colors duration-state-change"></span>
+                </div>
+                <div class="flex items-center justify-between gap-sm">
+                  <span id="password-requirements" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                    Use 8+ chars with uppercase &amp; number.
+                  </span>
+                  <span id="strength-label" class="font-label text-label-sm text-secondary-text shrink-0" data-design-text-token="label-sm">
+                    Strength: —
+                  </span>
+                </div>
+              </div>
+
+              <p id="reg-password-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span>Password must be at least 8 characters.</span>
+              </p>
+            </div>
+
+            <!-- Field 05: Confirm Password -->
+            <div class="flex flex-col gap-xs">
+              <label for="confirm-password" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Confirm Password
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Re-enter your password" aria-describedby="confirm-password-error" class="w-full pl-10 pr-11 py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+                <button id="toggle-confirm-password" type="button" aria-label="Show confirm password" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+                  <span id="toggle-confirm-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="confirm-password-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span>Passwords do not match.</span>
+              </p>
+            </div>
+          </fieldset>
+
+          <!-- Section C: Business Information -->
+          <fieldset class="min-w-0 flex flex-col gap-md">
+            <legend class="font-label text-label-sm text-secondary-text uppercase pb-xs border-b border-border w-full mb-xs" data-design-text-token="label-sm">
+              Business Information
+            </legend>
+
+            <!-- Field 06: Business Name -->
+            <div class="flex flex-col gap-xs">
+              <label for="business-name" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Business Name
+              </label>
+              <input id="business-name" name="businessName" type="text" autocomplete="organization" required placeholder="Enter your business name" aria-describedby="business-name-error" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change">
+              <p id="business-name-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                <span>Business name is required.</span>
+              </p>
+            </div>
+
+            <!-- Field 07 & 08: Business Type & Business Size -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="business-type" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Business Type
+                </label>
+                <select id="business-type" name="businessType" required aria-describedby="business-type-error" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change cursor-pointer">
+                  <option value>Select type</option>
+                  <option value="retail">Retail</option>
+                  <option value="ecommerce">E-Commerce</option>
+                  <option value="wholesale">Wholesale</option>
+                  <option value="marketplace">Marketplace Seller</option>
+                  <option value="other">Other</option>
+                </select>
+                <p id="business-type-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                  <span>Select a business type.</span>
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="business-size" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Business Size
+                </label>
+                <select id="business-size" name="businessSize" required aria-describedby="business-size-error" class="w-full px-md py-sm rounded border border-border bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors duration-state-change cursor-pointer">
+                  <option value>Select size</option>
+                  <option value="starting">Just Starting</option>
+                  <option value="1-5">1–5 Employees</option>
+                  <option value="6-20">6–20 Employees</option>
+                  <option value="21-50">21–50 Employees</option>
+                  <option value="50+">50+ Employees</option>
+                </select>
+                <p id="business-size-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+                  <span>Select a business size.</span>
+                </p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Account Agreement -->
+          <div class="flex flex-col gap-xs">
+            <label for="terms-agree" class="flex items-start gap-sm cursor-pointer select-none">
+              <input id="terms-agree" name="termsAgree" type="checkbox" required aria-describedby="terms-error" class="w-4 h-4 mt-0.5 rounded border-border text-primary focus:ring-primary focus:ring-2 cursor-pointer shrink-0">
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                I agree to the
+                <a href="#terms" class="font-label text-label-md text-primary hover:text-primary-hover underline">Terms of Service</a>
+                and
+                <a href="#privacy" class="font-label text-label-md text-primary hover:text-primary-hover underline">Privacy Policy</a>.
+              </span>
+            </label>
+            <p id="terms-error" role="alert" class="hidden items-center gap-xs font-body text-body-sm text-error" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">error</span>
+              <span>You must agree to the Terms of Service and Privacy Policy.</span>
+            </p>
+          </div>
+
+          <!-- Primary CTA: Create Account -->
+          <button id="reg-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change shadow-sm cursor-pointer">
+            <span id="reg-spinner" class="hidden material-symbols-outlined text-title-md animate-spin-slow" aria-hidden="true">progress_activity</span>
+            <span id="reg-submit-label" class="font-label text-label-lg" data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <!-- OR Divider -->
+        <div class="relative flex items-center py-xs">
+          <div class="flex-grow border-t border-border"></div>
+          <span class="shrink-0 px-md font-label text-label-sm text-secondary-text uppercase" data-design-text-token="label-sm">OR</span>
+          <div class="flex-grow border-t border-border"></div>
+        </div>
+
+        <!-- Alternative Registration: Continue with Google -->
+        <button id="reg-google-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-surface text-on-surface border border-border hover:bg-background hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <!-- Existing Account Link -->
+        <p class="text-center font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+          Already have an account?
+          <a href="../ui-001/MATJARIXLogin.html" class="font-label text-label-lg text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded ml-xs transition-colors duration-state-change">
+            Sign In
+          </a>
+        </p>
+      </div>
+
+      <!-- Mobile Footer Attribution -->
+      <div class="lg:hidden pt-lg border-t border-border text-center">
+        <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+          Powered by Velnix Solutions.
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('registration-form');
+      var fullName = document.getElementById('full-name');
+      var emailInput = document.getElementById('business-email');
+      var phoneInput = document.getElementById('phone-number');
+      var passInput = document.getElementById('reg-password');
+      var confirmInput = document.getElementById('confirm-password');
+      var bizName = document.getElementById('business-name');
+      var bizType = document.getElementById('business-type');
+      var bizSize = document.getElementById('business-size');
+      var termsAgree = document.getElementById('terms-agree');
+
+      var bar1 = document.getElementById('strength-bar-1');
+      var bar2 = document.getElementById('strength-bar-2');
+      var bar3 = document.getElementById('strength-bar-3');
+      var strengthLabel = document.getElementById('strength-label');
+
+      var submitBtn = document.getElementById('reg-submit-btn');
+      var spinner = document.getElementById('reg-spinner');
+      var submitLabel = document.getElementById('reg-submit-label');
+      var toast = document.getElementById('reg-toast');
+      var toastIcon = document.getElementById('reg-toast-icon');
+      var toastText = document.getElementById('reg-toast-text');
+      var googleBtn = document.getElementById('reg-google-btn');
+
+      function showToast(type, message) {
+        if (!toast || !toastIcon || !toastText) return;
+        toast.classList.remove('hidden', 'bg-error-container', 'text-on-error-container', 'border-error', 'bg-success-container', 'text-on-success-container', 'border-success');
+        if (type === 'error') {
+          toast.classList.add('bg-error-container', 'text-on-error-container', 'border-error');
+          toastIcon.textContent = 'error';
+        } else {
+          toast.classList.add('bg-success-container', 'text-on-success-container', 'border-success');
+          toastIcon.textContent = 'check_circle';
+        }
+        toastText.textContent = message;
+      }
+
+      function setError(input, errorId, hasError, customMsg) {
+        var errEl = document.getElementById(errorId);
+        if (!input || !errEl) return;
+        if (hasError) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-border');
+          input.classList.add('border-error');
+          if (customMsg) {
+            var span = errEl.querySelector('span:last-child');
+            if (span) span.textContent = customMsg;
+          }
+          errEl.classList.remove('hidden');
+          errEl.classList.add('flex');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error');
+          input.classList.add('border-border');
+          errEl.classList.add('hidden');
+          errEl.classList.remove('flex');
+        }
+      }
+
+      function bindPasswordToggle(btnId, inputEl, iconId, showLabel, hideLabel) {
+        var btn = document.getElementById(btnId);
+        var icon = document.getElementById(iconId);
+        if (!btn || !inputEl || !icon) return;
+        btn.addEventListener('click', function () {
+          var isPw = inputEl.getAttribute('type') === 'password';
+          inputEl.setAttribute('type', isPw ? 'text' : 'password');
+          btn.setAttribute('aria-pressed', isPw ? 'true' : 'false');
+          btn.setAttribute('aria-label', isPw ? hideLabel : showLabel);
+          icon.textContent = isPw ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      bindPasswordToggle('toggle-reg-password', passInput, 'toggle-reg-password-icon', 'Show password', 'Hide password');
+      bindPasswordToggle('toggle-confirm-password', confirmInput, 'toggle-confirm-password-icon', 'Show confirm password', 'Hide confirm password');
+
+      function updatePasswordStrength(val) {
+        if (!bar1 || !bar2 || !bar3 || !strengthLabel) return;
+        [bar1, bar2, bar3].forEach(function (b) {
+          b.className = 'h-1.5 rounded-full bg-border transition-colors duration-state-change';
+        });
+        strengthLabel.className = 'font-label text-label-sm text-secondary-text shrink-0';
+
+        if (!val) {
+          strengthLabel.textContent = 'Strength: —';
+          return;
+        }
+
+        var score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val) || val.length >= 12) score++;
+
+        if (score <= 1) {
+          bar1.classList.remove('bg-border');
+          bar1.classList.add('bg-error');
+          strengthLabel.textContent = 'Strength: Weak';
+          strengthLabel.classList.remove('text-secondary-text');
+          strengthLabel.classList.add('text-error');
+        } else if (score === 2) {
+          bar1.classList.remove('bg-border');
+          bar2.classList.remove('bg-border');
+          bar1.classList.add('bg-warning');
+          bar2.classList.add('bg-warning');
+          strengthLabel.textContent = 'Strength: Fair';
+          strengthLabel.classList.remove('text-secondary-text');
+          strengthLabel.classList.add('text-warning');
+        } else {
+          bar1.classList.remove('bg-border');
+          bar2.classList.remove('bg-border');
+          bar3.classList.remove('bg-border');
+          bar1.classList.add('bg-success');
+          bar2.classList.add('bg-success');
+          bar3.classList.add('bg-success');
+          strengthLabel.textContent = 'Strength: Strong';
+          strengthLabel.classList.remove('text-secondary-text');
+          strengthLabel.classList.add('text-success');
+        }
+      }
+
+      if (passInput) {
+        passInput.addEventListener('input', function () {
+          updatePasswordStrength(passInput.value);
+          setError(passInput, 'reg-password-error', false);
+        });
+      }
+      if (confirmInput) {
+        confirmInput.addEventListener('input', function () {
+          setError(confirmInput, 'confirm-password-error', false);
+        });
+      }
+      if (fullName) fullName.addEventListener('input', function () { setError(fullName, 'full-name-error', false); });
+      if (emailInput) emailInput.addEventListener('input', function () { setError(emailInput, 'business-email-error', false); });
+      if (phoneInput) phoneInput.addEventListener('input', function () { setError(phoneInput, 'phone-error', false); });
+      if (bizName) bizName.addEventListener('input', function () { setError(bizName, 'business-name-error', false); });
+      if (bizType) bizType.addEventListener('change', function () { setError(bizType, 'business-type-error', false); });
+      if (bizSize) bizSize.addEventListener('change', function () { setError(bizSize, 'business-size-error', false); });
+      if (termsAgree) termsAgree.addEventListener('change', function () { setError(termsAgree, 'terms-error', false); });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var valid = true;
+
+          if (!fullName || !fullName.value.trim()) {
+            setError(fullName, 'full-name-error', true);
+            valid = false;
+          }
+          var emailVal = emailInput ? emailInput.value.trim() : '';
+          if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            setError(emailInput, 'business-email-error', true, !emailVal ? 'Business email address is required.' : 'Please enter a valid business email address.');
+            valid = false;
+          }
+          var digits = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+          if (digits.length < 7 || digits.length > 15) {
+            setError(phoneInput, 'phone-error', true);
+            valid = false;
+          }
+          if (!passInput || passInput.value.length < 8) {
+            setError(passInput, 'reg-password-error', true);
+            valid = false;
+          }
+          if (!confirmInput || confirmInput.value !== (passInput ? passInput.value : '')) {
+            setError(confirmInput, 'confirm-password-error', true);
+            valid = false;
+          }
+          if (!bizName || !bizName.value.trim()) {
+            setError(bizName, 'business-name-error', true);
+            valid = false;
+          }
+          if (!bizType || !bizType.value) {
+            setError(bizType, 'business-type-error', true);
+            valid = false;
+          }
+          if (!bizSize || !bizSize.value) {
+            setError(bizSize, 'business-size-error', true);
+            valid = false;
+          }
+          if (!termsAgree || !termsAgree.checked) {
+            setError(termsAgree, 'terms-error', true);
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          if (submitBtn && spinner && submitLabel) {
+            submitBtn.disabled = true;
+            spinner.classList.remove('hidden');
+            submitLabel.textContent = 'Creating account...';
+          }
+
+          setTimeout(function () {
+            if (submitBtn && spinner && submitLabel) {
+              submitBtn.disabled = false;
+              spinner.classList.add('hidden');
+              submitLabel.textContent = 'Create Account';
+            }
+            if (emailVal.toLowerCase() === 'existing@matjarix.com') {
+              showToast('error', 'An account with this email already exists. Try signing in instead.');
+            } else if (emailVal.toLowerCase() === 'server@error.com') {
+              showToast('error', 'Unable to reach registration service. Please try again shortly.');
+            } else {
+              showToast('success', 'Workspace created! Check your email to verify and start onboarding.');
+            }
+          }, 850);
+        });
+      }
+
+      if (googleBtn) {
+        googleBtn.addEventListener('click', function () {
+          showToast('success', 'Continuing registration with Google Workspace...');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
