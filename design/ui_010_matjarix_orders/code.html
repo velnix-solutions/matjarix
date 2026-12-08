@@ -1,0 +1,1009 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <!-- Active: Orders -->
+        <a href="MATJARIXOrders.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="#customers" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <a href="#payments" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search products, orders, customers" placeholder="Search products, orders, customers..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <select id="top-date-select" aria-label="Select date range" class="hidden xl:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="30d">Last 30 Days</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="today">Today</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-lg">
+
+        <!-- Toast Notification -->
+        <div id="order-toast" role="status" aria-live="polite" class="hidden rounded-md p-md border border-primary bg-accent text-on-accent items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <p id="order-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Order updated.</p>
+          </div>
+          <button id="order-toast-close" type="button" aria-label="Dismiss notification" class="text-on-accent hover:text-dark-navy cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs max-w-2xl">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-label text-label-sm text-slate-warm">
+              <span>Workspace</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-background" data-design-text-token="label-sm">Orders</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-dark-navy text-balance" data-design-text-token="headline-lg">Orders</h1>
+            <p class="font-body text-body-sm sm:text-body-md text-slate-warm text-pretty" data-design-text-token="body-md">
+              Manage customer orders, track fulfillment, and monitor payment status from one place.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="more-actions-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+              <span data-design-text-token="label-md">More Actions</span>
+            </button>
+            <button id="export-orders-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Orders</span>
+            </button>
+            <button id="create-order-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg whitespace-nowrap cursor-pointer shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Order</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Order Summary KPI Cards -->
+        <section aria-label="Order overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Total Orders</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-background text-dark-navy shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-total-orders" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">12</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Sample dataset · +12.4% vs prior</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Pending Orders</span>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pending</span>
+            </div>
+            <div>
+              <p id="kpi-pending-orders" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">3</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Awaiting confirmation</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Processing Orders</span>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Active</span>
+            </div>
+            <div>
+              <p id="kpi-processing-orders" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">3</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Currently being prepared</p>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md p-md sm:p-lg shadow-sm flex flex-col justify-between gap-sm h-full">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-secondary-text truncate" data-design-text-token="label-sm">Completed Orders</span>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Done</span>
+            </div>
+            <div>
+              <p id="kpi-completed-orders" class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">4</p>
+              <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Delivered &amp; completed</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Order Search & Filters Toolbar -->
+        <section class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-col gap-md">
+            <div class="relative w-full">
+              <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="ord-search" type="text" aria-label="Search by order ID, customer name, or email" placeholder="Search by order ID, customer name, or email" class="w-full pl-10 pr-10 py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+              <button id="ord-clear-search" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-secondary-text hover:text-on-surface cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <select id="ord-filter-status" aria-label="Filter by order status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Order Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+
+              <select id="ord-filter-payment" aria-label="Filter by payment status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Payment Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+                <option value="Failed">Failed</option>
+                <option value="Partially Refunded">Partially Refunded</option>
+                <option value="Refunded">Refunded</option>
+              </select>
+
+              <select id="ord-filter-fulfillment" aria-label="Filter by fulfillment status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Fulfillment</option>
+                <option value="Unfulfilled">Unfulfilled</option>
+                <option value="Partially Fulfilled">Partially Fulfilled</option>
+                <option value="Fulfilled">Fulfilled</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+
+              <select id="ord-filter-store" aria-label="Filter by store" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="all">All Stores</option>
+                <option value="Northside Flagship">Northside Flagship</option>
+                <option value="GCC Online Store">GCC Online Store</option>
+                <option value="EU Direct">EU Direct</option>
+              </select>
+
+              <select id="ord-sort" aria-label="Sort orders" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="newest">Sort: Newest First</option>
+                <option value="oldest">Sort: Oldest First</option>
+                <option value="total-desc">Sort: Highest Total</option>
+                <option value="total-asc">Sort: Lowest Total</option>
+              </select>
+
+              <button id="ord-clear-filters" type="button" class="px-sm py-sm rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md whitespace-nowrap cursor-pointer">
+                <span data-design-text-token="label-md">Clear Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 9. Contextual Bulk Order Action Toolbar -->
+          <div id="ord-bulk-bar" class="hidden flex-wrap items-center justify-between gap-sm pt-sm border-t border-border">
+            <div class="flex items-center gap-sm">
+              <span id="ord-bulk-count" class="px-sm py-xs rounded bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0 selected</span>
+              <button id="ord-bulk-clear" type="button" class="font-label text-label-sm text-secondary-text hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">Clear selection</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" data-bulk-ord="processing" class="px-sm py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm whitespace-nowrap cursor-pointer">Mark as Processing</button>
+              <button type="button" data-bulk-ord="export" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Export Selected</button>
+              <button type="button" data-bulk-ord="invoices" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm whitespace-nowrap cursor-pointer">Print Selected Invoices</button>
+              <button type="button" data-bulk-ord="cancel" class="px-sm py-xs rounded border border-error bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label text-label-sm whitespace-nowrap cursor-pointer">Cancel Selected</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="ord-list-wrapper" class="flex flex-col gap-md">
+          <!-- 7. Desktop/Tablet Orders Data Table -->
+          <section id="ord-table-section" class="hidden md:block bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm w-10">
+                      <input id="ord-select-all" type="checkbox" aria-label="Select all orders" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+                    </th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Order ID</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Customer</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Order Date</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Items</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Total</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Payment Status</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Order Status</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap" data-design-text-token="label-sm">Fulfillment</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface uppercase whitespace-nowrap text-right" data-design-text-token="label-sm">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ord-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 12. Mobile Responsive Order Cards -->
+          <section id="ord-mobile-cards" class="md:hidden flex flex-col gap-sm" aria-label="Orders list"></section>
+
+          <!-- Pagination Footer -->
+          <section id="ord-pagination" class="bg-surface border border-border rounded-md px-md sm:px-lg py-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <p id="ord-pagination-info" class="font-body text-body-sm text-secondary-text tabular-nums" data-design-text-token="body-sm">Showing 1–10 of 12 orders</p>
+              <select id="ord-page-size" aria-label="Orders per page" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary cursor-pointer">
+                <option value="10">10 / page</option>
+                <option value="20">20 / page</option>
+                <option value="50">50 / page</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button id="ord-prev-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle disabled:bg-background disabled:text-slate-warm disabled:cursor-not-allowed font-label text-label-sm cursor-pointer">Previous</button>
+              <span id="ord-page-indicator" class="px-sm py-xs font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Page 1 of 2</span>
+              <button id="ord-next-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle disabled:bg-background disabled:text-slate-warm disabled:cursor-not-allowed font-label text-label-sm cursor-pointer">Next</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 11. Empty / No Matching Orders State -->
+        <section id="ord-empty-section" class="hidden bg-surface border border-border rounded-md p-2xl text-center flex-col items-center justify-center gap-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">shopping_bag</span>
+          </span>
+          <div class="flex flex-col gap-xs max-w-md">
+            <h2 class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">No matching orders</h2>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Try changing your search or filters.</p>
+          </div>
+          <button id="ord-empty-clear-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">Clear Filters</button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Contextual Order Actions Menu -->
+  <div id="ord-actions-menu" class="hidden fixed z-50 w-52 bg-surface border border-border rounded-md shadow-lg py-xs">
+    <button type="button" data-ord-action="details" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">visibility</span>
+      <span>View Order Details</span>
+    </button>
+    <button type="button" data-ord-action="advance-status" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">sync</span>
+      <span>Update Order Status</span>
+    </button>
+    <button type="button" data-ord-action="advance-fulfillment" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">local_shipping</span>
+      <span>Update Fulfillment</span>
+    </button>
+    <button type="button" data-ord-action="invoice" class="w-full text-left px-md py-xs font-body text-body-sm text-on-surface hover:bg-surface-subtle flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md text-secondary-text" aria-hidden="true">receipt_long</span>
+      <span>Print Invoice</span>
+    </button>
+    <div class="border-t border-border my-xs"></div>
+    <button type="button" data-ord-action="refund" class="w-full text-left px-md py-xs font-body text-body-sm text-warning hover:bg-warning-container flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">currency_exchange</span>
+      <span>Process Refund</span>
+    </button>
+    <button type="button" data-ord-action="cancel" class="w-full text-left px-md py-xs font-body text-body-sm text-error hover:bg-error-container flex items-center gap-sm cursor-pointer">
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">cancel</span>
+      <span>Cancel Order</span>
+    </button>
+  </div>
+
+  <!-- Confirmation Dialog for Cancel / Refund / Bulk -->
+  <div id="ord-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="ord-confirm-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-container text-on-error-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 id="ord-confirm-title" class="font-title text-title-lg text-dark-navy" data-design-text-token="title-lg">Confirm Action</h2>
+          <p id="ord-confirm-desc" class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Review the affected order details before proceeding.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-xs">
+        <button id="ord-confirm-cancel" type="button" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Keep Order</button>
+        <button id="ord-confirm-ok" type="button" class="px-md py-sm rounded bg-error text-on-error hover:opacity-90 font-label text-label-lg cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- Shared App Shell ---
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileDrawerOverlay.classList.remove('hidden');
+      });
+      function closeMobileDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileDrawerOverlay.classList.add('hidden');
+      }
+      mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      mobileDrawerOverlay.addEventListener('click', closeMobileDrawer);
+
+      let isCollapsed = false;
+      collapseBtn.addEventListener('click', () => {
+        isCollapsed = !isCollapsed;
+        sidebar.classList.toggle('w-64', !isCollapsed);
+        sidebar.classList.toggle('w-20', isCollapsed);
+        document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', isCollapsed));
+        collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        collapseIcon.textContent = isCollapsed ? 'dock_to_left' : 'dock_to_right';
+      });
+
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+      });
+
+      // --- Orders Dataset ---
+      const orders = [
+        { id: 'ORD-88415', customer: 'Nadia Al-Mansoor', email: 'nadia.m@atelier.sa', store: 'Northside Flagship', date: 'Mar 29, 2026 · 15:10', ts: 1774797000000, items: 3, total: 428.00, payment: 'Paid', status: 'Pending', fulfillment: 'Unfulfilled' },
+        { id: 'ORD-88414', customer: 'Tariq Al-Zahrani', email: 'tariq.z@velnixclient.ae', store: 'GCC Online Store', date: 'Mar 29, 2026 · 14:42', ts: 1774795320000, items: 1, total: 249.00, payment: 'Paid', status: 'Confirmed', fulfillment: 'Unfulfilled' },
+        { id: 'ORD-88413', customer: 'Elena Rostova', email: 'e.rostova@nordictech.eu', store: 'EU Direct', date: 'Mar 29, 2026 · 12:18', ts: 1774786680000, items: 2, total: 318.50, payment: 'Paid', status: 'Processing', fulfillment: 'Partially Fulfilled' },
+        { id: 'ORD-88412', customer: 'Faisal Al-Qahtani', email: 'faisal.q@horizon.sa', store: 'Northside Flagship', date: 'Mar 29, 2026 · 10:05', ts: 1774778700000, items: 4, total: 684.00, payment: 'Paid', status: 'Processing', fulfillment: 'Fulfilled' },
+        { id: 'ORD-88411', customer: 'Maya Haddad', email: 'maya.haddad@studio.lb', store: 'GCC Online Store', date: 'Mar 28, 2026 · 19:30', ts: 1774726200000, items: 1, total: 129.00, payment: 'Pending', status: 'Pending', fulfillment: 'Unfulfilled' },
+        { id: 'ORD-88410', customer: 'Liam O’Connor', email: 'liam.oc@dublinretail.ie', store: 'EU Direct', date: 'Mar 28, 2026 · 16:50', ts: 1774716600000, items: 2, total: 194.00, payment: 'Failed', status: 'Pending', fulfillment: 'Unfulfilled' },
+        { id: 'ORD-88409', customer: 'Sara Al-Suwaidi', email: 'sara.s@emiratesbiz.ae', store: 'GCC Online Store', date: 'Mar 28, 2026 · 11:20', ts: 1774696800000, items: 5, total: 890.00, payment: 'Paid', status: 'Processing', fulfillment: 'Shipped' },
+        { id: 'ORD-88408', customer: 'Daniel Weber', email: 'd.weber@berlinops.de', store: 'EU Direct', date: 'Mar 27, 2026 · 17:15', ts: 1774631700000, items: 2, total: 276.00, payment: 'Paid', status: 'Completed', fulfillment: 'Delivered' },
+        { id: 'ORD-88407', customer: 'Reem Al-Dosari', email: 'reem.d@riyadhco.sa', store: 'Northside Flagship', date: 'Mar 27, 2026 · 09:40', ts: 1774604400000, items: 1, total: 158.00, payment: 'Paid', status: 'Completed', fulfillment: 'Delivered' },
+        { id: 'ORD-88406', customer: 'Karim Benali', email: 'karim.b@atlas.ma', store: 'GCC Online Store', date: 'Mar 26, 2026 · 14:12', ts: 1774534320000, items: 3, total: 342.00, payment: 'Partially Refunded', status: 'Completed', fulfillment: 'Delivered' },
+        { id: 'ORD-88405', customer: 'Hannah Lindqvist', email: 'hannah@stockholm.se', store: 'EU Direct', date: 'Mar 25, 2026 · 13:05', ts: 1774443900000, items: 2, total: 210.00, payment: 'Refunded', status: 'Cancelled', fulfillment: 'Unfulfilled' },
+        { id: 'ORD-88404', customer: 'Omar Al-Harbi', email: 'omar.h@jeddahgroup.sa', store: 'Northside Flagship', date: 'Mar 24, 2026 · 16:30', ts: 1774369800000, items: 6, total: 1120.00, payment: 'Paid', status: 'Completed', fulfillment: 'Delivered' }
+      ];
+
+      let selectedIds = new Set();
+      let currentPage = 1;
+      let pageSize = 10;
+      let activeMenuOrderId = null;
+      let pendingConfirmAction = null;
+
+      function showToast(msg) {
+        document.getElementById('order-toast-text').textContent = msg;
+        const t = document.getElementById('order-toast');
+        t.classList.remove('hidden');
+        t.classList.add('flex');
+      }
+      document.getElementById('order-toast-close').addEventListener('click', () => {
+        const t = document.getElementById('order-toast');
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      });
+
+      // Distinct Status Badges (Icon + Label, never color alone)
+      function paymentBadge(val) {
+        if (val === 'Paid') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>Paid</span>';
+        if (val === 'Pending') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>Pending</span>';
+        if (val === 'Failed') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">error</span>Failed</span>';
+        if (val === 'Partially Refunded') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">replay</span>Part. Refunded</span>';
+        return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-on-surface font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">undo</span>Refunded</span>';
+      }
+
+      function orderStatusBadge(val) {
+        if (val === 'Completed') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">task_alt</span>Completed</span>';
+        if (val === 'Processing') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">autorenew</span>Processing</span>';
+        if (val === 'Confirmed') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>Confirmed</span>';
+        if (val === 'Pending') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">hourglass_top</span>Pending</span>';
+        return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">cancel</span>Cancelled</span>';
+      }
+
+      function fulfillmentBadge(val) {
+        if (val === 'Delivered') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">inventory</span>Delivered</span>';
+        if (val === 'Shipped') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_shipping</span>Shipped</span>';
+        if (val === 'Fulfilled') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">package_2</span>Fulfilled</span>';
+        if (val === 'Partially Fulfilled') return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">pending_actions</span>Part. Fulfilled</span>';
+        return '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-on-surface font-label text-label-sm whitespace-nowrap"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">inbox</span>Unfulfilled</span>';
+      }
+
+      function updateKPIs() {
+        document.getElementById('kpi-total-orders').textContent = String(orders.length);
+        document.getElementById('kpi-pending-orders').textContent = String(orders.filter((o) => o.status === 'Pending').length);
+        document.getElementById('kpi-processing-orders').textContent = String(orders.filter((o) => o.status === 'Processing').length);
+        document.getElementById('kpi-completed-orders').textContent = String(orders.filter((o) => o.status === 'Completed').length);
+      }
+
+      const searchEl = document.getElementById('ord-search');
+      const clearSearchEl = document.getElementById('ord-clear-search');
+      const filterStatusEl = document.getElementById('ord-filter-status');
+      const filterPaymentEl = document.getElementById('ord-filter-payment');
+      const filterFulfillEl = document.getElementById('ord-filter-fulfillment');
+      const filterStoreEl = document.getElementById('ord-filter-store');
+      const sortEl = document.getElementById('ord-sort');
+
+      function getFilteredOrders() {
+        const q = searchEl.value.trim().toLowerCase();
+        const st = filterStatusEl.value;
+        const pay = filterPaymentEl.value;
+        const ful = filterFulfillEl.value;
+        const sto = filterStoreEl.value;
+        const sort = sortEl.value;
+
+        const list = orders.filter((o) => {
+          if (q && !o.id.toLowerCase().includes(q) && !o.customer.toLowerCase().includes(q) && !o.email.toLowerCase().includes(q)) return false;
+          if (st !== 'all' && o.status !== st) return false;
+          if (pay !== 'all' && o.payment !== pay) return false;
+          if (ful !== 'all' && o.fulfillment !== ful) return false;
+          if (sto !== 'all' && o.store !== sto) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'newest') return b.ts - a.ts;
+          if (sort === 'oldest') return a.ts - b.ts;
+          if (sort === 'total-desc') return b.total - a.total;
+          return a.total - b.total;
+        });
+        return list;
+      }
+
+      function updateBulkBar() {
+        const bar = document.getElementById('ord-bulk-bar');
+        if (selectedIds.size > 0) {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          document.getElementById('ord-bulk-count').textContent = `${selectedIds.size} selected`;
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('flex');
+        }
+      }
+
+      function render() {
+        updateKPIs();
+        updateBulkBar();
+        const filtered = getFilteredOrders();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        const listWrapper = document.getElementById('ord-list-wrapper');
+        const mobileCards = document.getElementById('ord-mobile-cards');
+        const emptySec = document.getElementById('ord-empty-section');
+
+        if (total === 0) {
+          listWrapper.classList.add('hidden');
+          emptySec.classList.remove('hidden');
+          emptySec.classList.add('flex');
+          return;
+        }
+
+        listWrapper.classList.remove('hidden');
+        emptySec.classList.add('hidden');
+        emptySec.classList.remove('flex');
+
+        document.getElementById('ord-pagination-info').textContent = `Showing ${start + 1}–${Math.min(start + pageSize, total)} of ${total} orders`;
+        document.getElementById('ord-page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('ord-prev-btn').disabled = currentPage <= 1;
+        document.getElementById('ord-next-btn').disabled = currentPage >= totalPages;
+
+        const tbody = document.getElementById('ord-tbody');
+        tbody.innerHTML = '';
+        mobileCards.innerHTML = '';
+
+        pageItems.forEach((o) => {
+          const checked = selectedIds.has(o.id) ? 'checked' : '';
+
+          // Desktop/Tablet Row
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/60 transition-colors duration-state-change cursor-pointer';
+          tr.innerHTML = `
+            <td class="px-md py-sm">
+              <input type="checkbox" data-ord-select="${o.id}" ${checked} aria-label="Select ${o.id}" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+            </td>
+            <td class="px-md py-sm">
+              <a href="#order-${o.id}" data-open-details="${o.id}" class="font-mono text-mono-sm text-primary hover:underline font-semibold whitespace-nowrap" data-design-text-token="mono-sm">#${o.id}</a>
+            </td>
+            <td class="px-md py-sm">
+              <p class="font-label text-label-md text-dark-navy whitespace-nowrap" data-design-text-token="label-md">${o.customer}</p>
+              <p class="font-body text-body-sm text-secondary-text whitespace-nowrap" data-design-text-token="body-sm">${o.email}</p>
+            </td>
+            <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${o.date}</td>
+            <td class="px-md py-sm font-body text-body-sm text-on-surface text-right tabular-nums whitespace-nowrap" data-design-text-token="body-sm">${o.items}</td>
+            <td class="px-md py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap" data-design-text-token="label-md">$${o.total.toFixed(2)}</td>
+            <td class="px-md py-sm">${paymentBadge(o.payment)}</td>
+            <td class="px-md py-sm">${orderStatusBadge(o.status)}</td>
+            <td class="px-md py-sm">${fulfillmentBadge(o.fulfillment)}</td>
+            <td class="px-md py-sm text-right">
+              <button type="button" data-ord-menu="${o.id}" aria-label="Actions for ${o.id}" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </td>
+          `;
+          tr.addEventListener('click', (e) => {
+            if (e.target.closest('input[type="checkbox"]') || e.target.closest('[data-ord-menu]')) return;
+            e.preventDefault();
+            showToast(`Opening UI-011 Order Details for #${o.id} (${o.customer}).`);
+          });
+          tbody.appendChild(tr);
+
+          // Mobile Card
+          const card = document.createElement('div');
+          card.className = 'bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-sm';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <input type="checkbox" data-ord-select="${o.id}" ${checked} aria-label="Select ${o.id}" class="w-4 h-4 rounded border-border-strong text-primary focus:ring-primary cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <a href="#order-${o.id}" data-open-details="${o.id}" class="font-mono text-mono-sm text-primary font-semibold" data-design-text-token="mono-sm">#${o.id}</a>
+                  <p class="font-label text-label-md text-dark-navy truncate" data-design-text-token="label-md">${o.customer}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <span class="font-label text-label-lg text-dark-navy tabular-nums" data-design-text-token="label-lg">$${o.total.toFixed(2)}</span>
+                <button type="button" data-ord-menu="${o.id}" aria-label="Actions for ${o.id}" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              ${orderStatusBadge(o.status)}
+              ${paymentBadge(o.payment)}
+              ${fulfillmentBadge(o.fulfillment)}
+            </div>
+            <div class="flex items-center justify-between text-body-sm text-secondary-text pt-xs border-t border-border">
+              <span>${o.items} items</span>
+              <span class="tabular-nums">${o.date}</span>
+            </div>
+          `;
+          mobileCards.appendChild(card);
+        });
+      }
+
+      // --- Contextual Menu & Confirmation Modal ---
+      const ordMenu = document.getElementById('ord-actions-menu');
+      const confirmModal = document.getElementById('ord-confirm-modal');
+
+      document.addEventListener('click', (e) => {
+        const menuBtn = e.target.closest('[data-ord-menu]');
+        if (menuBtn) {
+          e.stopPropagation();
+          activeMenuOrderId = menuBtn.getAttribute('data-ord-menu');
+          const rect = menuBtn.getBoundingClientRect();
+          ordMenu.style.top = `${Math.min(window.innerHeight - 260, rect.bottom + 6)}px`;
+          ordMenu.style.left = `${Math.max(12, rect.right - 208)}px`;
+          ordMenu.classList.remove('hidden');
+          return;
+        }
+        if (!e.target.closest('#ord-actions-menu')) ordMenu.classList.add('hidden');
+        if (!e.target.closest('#profile-menu') && !e.target.closest('#profile-menu-btn')) profileMenu.classList.add('hidden');
+      });
+
+      ordMenu.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ord-action]');
+        if (!btn || !activeMenuOrderId) return;
+        const action = btn.getAttribute('data-ord-action');
+        const o = orders.find((x) => x.id === activeMenuOrderId);
+        ordMenu.classList.add('hidden');
+        if (!o) return;
+
+        if (action === 'details') {
+          showToast(`Opening UI-011 Order Details for #${o.id}.`);
+        } else if (action === 'advance-status') {
+          const next = { Pending: 'Confirmed', Confirmed: 'Processing', Processing: 'Completed' };
+          if (next[o.status]) {
+            o.status = next[o.status];
+            showToast(`Order #${o.id} status updated to ${o.status}.`);
+            render();
+          } else {
+            showToast(`Order #${o.id} is already ${o.status}.`);
+          }
+        } else if (action === 'advance-fulfillment') {
+          const next = { Unfulfilled: 'Fulfilled', 'Partially Fulfilled': 'Fulfilled', Fulfilled: 'Shipped', Shipped: 'Delivered' };
+          if (next[o.fulfillment]) {
+            o.fulfillment = next[o.fulfillment];
+            showToast(`Order #${o.id} fulfillment updated to ${o.fulfillment}.`);
+            render();
+          } else {
+            showToast(`Order #${o.id} is already ${o.fulfillment}.`);
+          }
+        } else if (action === 'invoice') {
+          showToast(`Prepared invoice for #${o.id} (${o.customer}).`);
+        } else if (action === 'cancel' || action === 'refund') {
+          document.getElementById('ord-confirm-title').textContent = action === 'cancel' ? `Cancel #${o.id}` : `Refund #${o.id}`;
+          document.getElementById('ord-confirm-desc').textContent =
+            action === 'cancel'
+              ? `Cancel order #${o.id} for ${o.customer} ($${o.total.toFixed(2)})? Cancellation is separate from payment refund.`
+              : `Process refund for #${o.id} ($${o.total.toFixed(2)} to ${o.customer})?`;
+          pendingConfirmAction = () => {
+            if (action === 'cancel') o.status = 'Cancelled';
+            else o.payment = 'Refunded';
+            showToast(action === 'cancel' ? `Order #${o.id} cancelled.` : `Refund processed for #${o.id}.`);
+            render();
+          };
+          confirmModal.classList.remove('hidden');
+          confirmModal.classList.add('flex');
+        }
+      });
+
+      document.getElementById('ord-confirm-cancel').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        pendingConfirmAction = null;
+      });
+      document.getElementById('ord-confirm-ok').addEventListener('click', () => {
+        if (pendingConfirmAction) pendingConfirmAction();
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        pendingConfirmAction = null;
+      });
+
+      // --- Selection, Filters, Pagination, Header Buttons ---
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-ord-select]');
+        if (cb) {
+          const id = cb.getAttribute('data-ord-select');
+          if (cb.checked) selectedIds.add(id);
+          else selectedIds.delete(id);
+          updateBulkBar();
+        }
+      });
+
+      document.getElementById('ord-select-all').addEventListener('change', (e) => {
+        const list = getFilteredOrders();
+        if (e.target.checked) list.forEach((o) => selectedIds.add(o.id));
+        else selectedIds.clear();
+        render();
+      });
+      document.getElementById('ord-bulk-clear').addEventListener('click', () => {
+        selectedIds.clear();
+        document.getElementById('ord-select-all').checked = false;
+        render();
+      });
+
+      document.querySelectorAll('[data-bulk-ord]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.getAttribute('data-bulk-ord');
+          if (selectedIds.size === 0) return;
+          if (act === 'processing') {
+            let updated = 0;
+            orders.forEach((o) => {
+              if (selectedIds.has(o.id) && ['Pending', 'Confirmed'].includes(o.status)) {
+                o.status = 'Processing';
+                updated++;
+              }
+            });
+            showToast(`Marked ${updated} eligible orders as Processing.`);
+            render();
+          } else if (act === 'export') {
+            showToast(`Exported ${selectedIds.size} selected orders.`);
+          } else if (act === 'invoices') {
+            showToast(`Prepared invoices for ${selectedIds.size} selected orders.`);
+          } else if (act === 'cancel') {
+            document.getElementById('ord-confirm-title').textContent = `Cancel ${selectedIds.size} Selected Orders`;
+            document.getElementById('ord-confirm-desc').textContent = `Completed or already cancelled orders will be skipped. Proceed with cancelling eligible selected orders?`;
+            pendingConfirmAction = () => {
+              let count = 0;
+              orders.forEach((o) => {
+                if (selectedIds.has(o.id) && !['Completed', 'Cancelled'].includes(o.status)) {
+                  o.status = 'Cancelled';
+                  count++;
+                }
+              });
+              showToast(`Cancelled ${count} eligible orders.`);
+              render();
+            };
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+          }
+        });
+      });
+
+      searchEl.addEventListener('input', () => {
+        clearSearchEl.classList.toggle('hidden', searchEl.value.trim() === '');
+        currentPage = 1;
+        render();
+      });
+      clearSearchEl.addEventListener('click', () => {
+        searchEl.value = '';
+        clearSearchEl.classList.add('hidden');
+        currentPage = 1;
+        render();
+      });
+      [filterStatusEl, filterPaymentEl, filterFulfillEl, filterStoreEl, sortEl].forEach((el) => el.addEventListener('change', () => {
+        currentPage = 1;
+        render();
+      }));
+      document.getElementById('top-store-select').addEventListener('change', (e) => {
+        filterStoreEl.value = e.target.value;
+        currentPage = 1;
+        render();
+      });
+
+      function clearAllOrdFilters() {
+        searchEl.value = '';
+        clearSearchEl.classList.add('hidden');
+        filterStatusEl.value = 'all';
+        filterPaymentEl.value = 'all';
+        filterFulfillEl.value = 'all';
+        filterStoreEl.value = 'all';
+        sortEl.value = 'newest';
+        currentPage = 1;
+        render();
+      }
+      document.getElementById('ord-clear-filters').addEventListener('click', clearAllOrdFilters);
+      document.getElementById('ord-empty-clear-btn').addEventListener('click', clearAllOrdFilters);
+
+      document.getElementById('ord-page-size').addEventListener('change', (e) => {
+        pageSize = Number(e.target.value);
+        currentPage = 1;
+        render();
+      });
+      document.getElementById('ord-prev-btn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+      document.getElementById('ord-next-btn').addEventListener('click', () => { currentPage++; render(); });
+
+      document.getElementById('export-orders-btn').addEventListener('click', () => showToast('Filtered orders dataset prepared for export.'));
+      document.getElementById('create-order-btn').addEventListener('click', () => showToast('Manual order creation drawer ready.'));
+      document.getElementById('more-actions-btn').addEventListener('click', () => showToast('Batch fulfillment and carrier sync available in More Actions.'));
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
