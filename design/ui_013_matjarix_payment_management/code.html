@@ -1,0 +1,1321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments — MATJARIX | Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F6A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#066653',
+        'primary-deep': '#044E40',
+        'dark-navy': '#101C2C',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-muted': '#172A3D',
+        'background': '#F5F5F0',
+        'on-background': '#101C2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C2C',
+        'surface-subtle': '#ECECE6',
+        'secondary-text': '#64748B',
+        'slate-warm': '#5A687A',
+        'muted-text': '#CBD5E1',
+        'border': '#E5E9E7',
+        'border-strong': '#CBD5D1',
+        'accent': '#DDF3EC',
+        'on-accent': '#066653',
+        'accent-subtle': '#EEF9F5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer-overlay" class="fixed inset-0 z-40 bg-dark-navy/60 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-dark-navy-muted text-on-dark-navy flex flex-col border-r border-dark-navy transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="h-16 px-md bg-dark-navy border-b border-dark-navy-muted flex items-center justify-between gap-sm shrink-0">
+        <a href="../web-001/MATJARIXPublicLandingPage.html" class="inline-flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#087F6A"></rect>
+            <path d="M8.5 22V11.5L13.25 16.5L16 13.5L18.75 16.5L23.5 11.5V22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="9.5" r="1.5" fill="#DDF3EC"></circle>
+          </svg>
+          <span class="sidebar-label font-headline text-title-md text-on-dark-navy tracking-tight truncate" data-design-text-token="title-md">MATJARIX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-muted-text hover:text-on-dark-navy cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="sidebar-label px-md py-sm border-b border-dark-navy flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">Workspace</p>
+          <p class="font-label text-label-md text-on-dark-navy truncate" data-design-text-token="label-md">Velnix Retail Group</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-dark-navy text-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pro</span>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-xs" aria-label="Workspace modules">
+        <a href="../ui-004/MATJARIXDashboard.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Dashboard</span>
+        </a>
+
+        <a href="../ui-005/MATJARIXStoreManagement.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">storefront</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Store Management</span>
+        </a>
+
+        <a href="../ui-006/MATJARIXProducts.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">inventory_2</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Products</span>
+        </a>
+
+        <a href="../ui-009/MATJARIXInventory.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warehouse</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Inventory</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+
+        <a href="../ui-010/MATJARIXOrders.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shopping_bag</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Orders</span>
+          <span class="sidebar-label px-xs py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+        </a>
+
+        <a href="../ui-012/MATJARIXCustomers.html" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Customers</span>
+        </a>
+
+        <!-- Active: Payments -->
+        <a href="MATJARIXPayments.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">payments</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Payments</span>
+        </a>
+
+        <a href="#shipping" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Shipping</span>
+        </a>
+
+        <a href="#marketing" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Marketing</span>
+        </a>
+
+        <a href="#ai-assistant" class="flex items-center gap-sm px-sm py-sm rounded text-accent hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">AI Assistant</span>
+        </a>
+
+        <a href="#analytics" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Analytics</span>
+        </a>
+
+        <a href="#notifications" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Notifications</span>
+        </a>
+
+        <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded text-muted-text hover:text-on-dark-navy hover:bg-dark-navy">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-md flex-1 truncate" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar (64px) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-md sm:px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="relative flex-1 max-w-md min-w-0">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search products, orders, transactions" placeholder="Search products, orders, transactions..." class="w-full pl-10 pr-md py-xs rounded border border-border bg-background text-on-surface placeholder:text-slate-warm font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <select id="top-store-select" aria-label="Select store" class="hidden md:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="all">All Stores (4)</option>
+            <option value="Northside Flagship">Northside Flagship</option>
+            <option value="GCC Online Store">GCC Online Store</option>
+            <option value="EU Direct">EU Direct</option>
+          </select>
+
+          <select id="top-date-select" aria-label="Select date range" class="hidden xl:block px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="30d">Last 30 Days</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="today">Today</option>
+          </select>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Help and documentation" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          </button>
+
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-label="Open user profile menu" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-border bg-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy font-label text-label-sm" data-design-text-token="label-sm">LA</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-50">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Layla Al-Rashid</p>
+                <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Owner · Velnix Retail</p>
+              </div>
+              <a href="#settings" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle" data-design-text-token="body-sm">Workspace Settings</a>
+              <a href="../ui-001/MATJARIXLogin.html" class="block px-md py-sm font-body text-body-sm text-error hover:bg-error-container" data-design-text-token="body-sm">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 px-md sm:px-lg py-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-dark-navy" data-design-text-token="headline-md">Payments</h1>
+            <p class="font-body text-body-sm text-slate-warm text-pretty" data-design-text-token="body-sm">Monitor transactions, track payment performance, and manage refunds across your stores.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button id="reconcile-header-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-md">Reconcile Payments</span>
+            </button>
+            <div class="relative">
+              <button id="more-actions-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <span data-design-text-token="label-md">More Actions</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="more-actions-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-border rounded-md shadow-lg py-xs z-40">
+                <button type="button" id="download-settlement-btn" class="w-full text-left px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle cursor-pointer">Download Settlement CSV</button>
+                <a href="#settings-gateways" class="block px-md py-sm font-body text-body-sm text-on-surface hover:bg-surface-subtle">Gateway Settings</a>
+              </div>
+            </div>
+            <button id="export-txns-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Transactions</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Five Payment Summary Cards -->
+        <section aria-label="Payment Financial Summary" class="flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-slate-warm uppercase" data-design-text-token="label-sm">Financial Summary · Last 30 Days (Illustrative Preview · UTC)</span>
+            <div class="flex items-center gap-xs">
+              <span class="font-label text-label-sm text-slate-warm hidden sm:inline" data-design-text-token="label-sm">View State:</span>
+              <select id="view-state-select" aria-label="Switch preview state" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                <option value="default">Active Data</option>
+                <option value="loading">Loading Skeleton</option>
+                <option value="empty">Empty State</option>
+                <option value="error">Provider Error</option>
+                <option value="permission">Restricted Access</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-sm items-stretch">
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+11.2%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Total Payments</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$42,890</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Captured revenue (excludes pending)</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+9.4%</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Successful Transactions</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">362</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">96.8% capture rate vs. prev. 30d</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                </span>
+                <span class="font-label text-label-md text-warning tabular-nums whitespace-nowrap" data-design-text-token="label-md">$1,640.00</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pending Payments</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">14</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Awaiting gateway confirmation</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+                </span>
+                <span class="font-label text-label-md text-error tabular-nums whitespace-nowrap" data-design-text-token="label-md">$892.00</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Failed Payments</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">8</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Declined or 3DS failed attempts</p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-7 h-7 rounded bg-background border border-border text-dark-navy inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-background border border-border text-slate-warm font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">6 txns</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Refunded Amount</span>
+                <span class="font-headline text-headline-sm text-dark-navy tabular-nums" data-design-text-token="headline-sm">$1,124.50</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text text-balance" data-design-text-token="body-sm">Completed provider refunds</p>
+            </article>
+          </div>
+
+          <!-- Loading Skeleton KPI Grid -->
+          <div id="kpi-skeleton" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-md">
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+            <div class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm animate-pulse"><div class="h-4 w-24 bg-surface-subtle rounded"></div><div class="h-7 w-20 bg-surface-subtle rounded"></div><div class="h-3 w-32 bg-surface-subtle rounded"></div></div>
+          </div>
+        </section>
+
+        <!-- 14. Payment Analytics & 9. Payment Methods Overview -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-md items-stretch">
+          <!-- Payment Analytics (7 cols) -->
+          <div class="xl:col-span-7 bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-wrap items-baseline gap-x-sm gap-y-xs">
+                <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Payment Analytics</h2>
+                <span class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">· 30d settled attempts</span>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">96.8% Success Rate</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between font-label text-label-sm text-secondary-text">
+                  <span>Status Distribution</span>
+                  <span class="tabular-nums">384 total</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden flex" aria-label="Transaction status distribution">
+                  <div class="h-2.5 bg-success" style="width: 92.8%"></div>
+                  <div class="h-2.5 bg-warning" style="width: 3.6%"></div>
+                  <div class="h-2.5 bg-error" style="width: 2.1%"></div>
+                  <div class="h-2.5 bg-slate-warm" style="width: 1.5%"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-sm font-label text-label-sm text-secondary-text">
+                  <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-success"></span> Successful (92.8%)</span>
+                  <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-warning"></span> Pending (3.6%)</span>
+                  <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-error"></span> Failed (2.1%)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between font-label text-label-sm text-secondary-text">
+                  <span>Payment Method Mix</span>
+                  <span class="tabular-nums">$42,890</span>
+                </div>
+                <div class="flex flex-col gap-xs font-body text-body-sm text-on-surface">
+                  <div class="flex items-center justify-between"><span>Credit &amp; Debit Cards</span><span class="font-label tabular-nums">70%</span></div>
+                  <div class="flex items-center justify-between"><span>Digital Wallets (Apple Pay)</span><span class="font-label tabular-nums">24%</span></div>
+                  <div class="flex items-center justify-between"><span>Bank Transfer (SEPA)</span><span class="font-label tabular-nums">6%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configured Payment Providers (5 cols) -->
+          <div class="xl:col-span-5 bg-surface border border-border rounded-md p-md shadow-sm flex flex-col justify-between gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-title text-title-md text-dark-navy" data-design-text-token="title-md">Payment Providers</h2>
+              <a href="#settings-gateways" class="font-label text-label-sm text-primary hover:underline whitespace-nowrap">Configure in Settings</a>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="bg-background border border-border rounded p-sm flex items-center justify-between gap-sm">
+                <div class="min-w-0">
+                  <p class="font-label text-label-md text-dark-navy">Stripe Payments</p>
+                  <p class="font-body text-body-sm text-slate-warm truncate">Cards, Apple Pay · Last txn 12m ago</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Connected</span>
+              </div>
+              <div class="bg-background border border-border rounded p-sm flex items-center justify-between gap-sm">
+                <div class="min-w-0">
+                  <p class="font-label text-label-md text-dark-navy">PayTabs GCC</p>
+                  <p class="font-body text-body-sm text-slate-warm truncate">Mada, Visa/MC · Last txn 1h ago</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Connected</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Module Tabs (Transactions | Refund Management | Failed Payments | Reconciliation) -->
+        <section class="flex flex-col gap-md">
+          <div class="border-b border-border flex items-center gap-xs overflow-x-auto" role="tablist" aria-label="Payment operations views">
+            <button type="button" data-main-tab="transactions" role="tab" aria-selected="true" class="px-md py-sm border-b-2 border-primary font-label text-label-md text-primary whitespace-nowrap cursor-pointer">Transactions</button>
+            <button type="button" data-main-tab="refunds" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Refund Management</button>
+            <button type="button" data-main-tab="failed" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Failed Payments (8)</button>
+            <button type="button" data-main-tab="reconciliation" role="tab" aria-selected="false" class="px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer">Reconciliation</button>
+          </div>
+
+          <!-- TAB 1: Transactions -->
+          <div id="panel-transactions" class="flex flex-col gap-md">
+            <!-- Search, Filters & Bulk Actions -->
+            <div class="bg-surface border border-border rounded-md p-md shadow-sm flex flex-col gap-md">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-sm">
+                <div class="relative flex-1 min-w-0">
+                  <span class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="txn-search-input" type="search" aria-label="Search by Transaction ID, Order ID, customer name, email, or reference" placeholder="Search Transaction ID, Order ID, customer, or reference..." class="w-full pl-10 pr-md py-sm rounded border border-border bg-surface text-on-surface placeholder:text-secondary-text font-body text-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="flex flex-wrap items-center gap-sm shrink-0">
+                  <select id="filter-status" aria-label="Filter by payment status" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Statuses</option>
+                    <option value="Successful">Successful</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Failed">Failed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                  <select id="filter-method" aria-label="Filter by payment method" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Methods</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Digital Wallet">Digital Wallet</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                  </select>
+                  <select id="filter-provider" aria-label="Filter by payment provider" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="all">All Providers</option>
+                    <option value="Stripe">Stripe</option>
+                    <option value="PayTabs GCC">PayTabs GCC</option>
+                  </select>
+                  <select id="sort-select" aria-label="Sort transactions" class="px-sm py-sm rounded border border-border bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="highest">Highest Amount</option>
+                    <option value="lowest">Lowest Amount</option>
+                  </select>
+                  <button id="clear-filters-btn" type="button" class="px-sm py-sm rounded text-secondary-text hover:text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">Clear</button>
+                </div>
+              </div>
+
+              <!-- Bulk Actions Bar -->
+              <div id="bulk-actions-bar" class="hidden bg-accent-subtle border border-primary/30 rounded p-sm flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span id="bulk-selected-count" class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm tabular-nums">0 selected</span>
+                  <span class="font-body text-body-sm text-dark-navy">Bulk refunds are disabled for safety; use individual transaction review.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <button type="button" id="bulk-export-btn" class="px-sm py-xs rounded bg-dark-navy text-on-dark-navy hover:bg-dark-navy-muted font-label text-label-sm cursor-pointer">Export Selected</button>
+                  <button type="button" id="bulk-report-btn" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Download Report</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transactions Table / Mobile Cards + States -->
+            <div class="bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+              <div id="desktop-table-wrap" class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse" data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable">
+                  <thead class="bg-background border-b border-border sticky top-0 z-10">
+                    <tr>
+                      <th scope="col" class="w-10 px-md py-sm">
+                        <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible transactions" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer">
+                      </th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Transaction ID</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Order ID</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Customer</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Date (UTC)</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase hidden xl:table-cell">Method</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase hidden xl:table-cell">Provider</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Amount</th>
+                      <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                      <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="txn-table-body" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+
+              <div id="mobile-cards-wrap" class="md:hidden divide-y divide-border"></div>
+
+              <div id="table-skeleton" class="hidden p-lg flex-col gap-md">
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+                <div class="h-10 bg-surface-subtle rounded animate-pulse"></div>
+              </div>
+
+              <div id="state-panel" class="hidden p-xl flex-col items-center justify-center text-center gap-md">
+                <span class="w-12 h-12 rounded-full bg-background border border-border inline-flex items-center justify-center text-slate-warm">
+                  <span id="state-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">receipt_long</span>
+                </span>
+                <div class="flex flex-col gap-xs max-w-md">
+                  <h3 id="state-title" class="font-title text-title-lg text-dark-navy">No transactions yet</h3>
+                  <p id="state-desc" class="font-body text-body-sm text-secondary-text text-pretty">Payment transactions will appear here when your store begins processing payments.</p>
+                </div>
+                <div id="state-actions" class="flex flex-wrap items-center justify-center gap-sm"></div>
+              </div>
+
+              <div id="pagination-bar" class="px-md py-sm bg-background border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span id="pagination-summary" class="font-body text-body-sm text-slate-warm tabular-nums">Showing 1–6 of 6 transactions</span>
+                  <select id="page-size-select" aria-label="Rows per page" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-label text-label-sm cursor-pointer">
+                    <option value="6">6 / page</option>
+                    <option value="10">10 / page</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <button id="prev-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Previous</button>
+                  <span id="page-indicator" class="px-sm py-xs font-label text-label-sm text-dark-navy tabular-nums">Page 1 of 1</span>
+                  <button id="next-page-btn" type="button" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Refund Management -->
+          <div id="panel-refunds" class="hidden bg-surface border border-border rounded-md shadow-sm overflow-hidden flex-col">
+            <div class="p-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-md text-dark-navy">Refund Management</h2>
+                <p class="font-body text-body-sm text-secondary-text">Provider-confirmed and pending refund requests across orders.</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase">Refund ID</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Original Txn</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Order</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Customer</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Date</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Amount</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Reason</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="refunds-table-body" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: Failed Payments -->
+          <div id="panel-failed" class="hidden bg-surface border border-border rounded-md shadow-sm overflow-hidden flex-col">
+            <div class="p-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-md text-dark-navy">Failed Payments</h2>
+                <p class="font-body text-body-sm text-secondary-text">Declined or incomplete payment attempts (distinct from cancelled orders).</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase">Transaction ID</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Order ID</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Customer</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Amount</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Failure Date</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Failure Reason</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="failed-table-body" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: Reconciliation -->
+          <div id="panel-reconciliation" class="hidden bg-surface border border-border rounded-md shadow-sm overflow-hidden flex-col">
+            <div class="p-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-md text-dark-navy">Payment Reconciliation</h2>
+                <p class="font-body text-body-sm text-secondary-text">Compare internal captured amounts against gateway settlement payouts. Discrepancies require authorized review.</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase">Internal Txn</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Provider Ref</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Txn Amount</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase text-right">Settled</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Settlement Date</th>
+                    <th scope="col" class="px-sm py-sm font-label text-label-sm text-slate-warm uppercase">Status</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-sm text-slate-warm uppercase text-right">Review</th>
+                  </tr>
+                </thead>
+                <tbody id="reconcile-table-body" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 8. Transaction Details Side Drawer -->
+  <div id="txn-drawer-overlay" class="hidden fixed inset-0 z-50 bg-dark-navy/60 justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-txn-id">
+    <div class="bg-surface w-full max-w-md min-h-[1024px] border-l border-border shadow-xl flex flex-col overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm sticky top-0 bg-surface z-10">
+        <div class="min-w-0">
+          <h2 id="drawer-txn-id" class="font-mono text-title-md text-dark-navy truncate">TXN-9948210</h2>
+          <p id="drawer-txn-date" class="font-body text-body-sm text-secondary-text tabular-nums">Mar 29, 2026 · 12:19 UTC</p>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close transaction details" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy hover:bg-surface-subtle inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-lg flex-1 flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="drawer-status-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Successful</span>
+          <a id="drawer-order-link" href="../ui-011/MATJARIXOrderDetails.html" class="font-mono text-mono-sm text-primary hover:underline">#ORD-88413 →</a>
+        </div>
+
+        <div class="border border-border rounded-md p-md flex flex-col gap-xs text-body-sm">
+          <h3 class="font-label text-label-md text-dark-navy pb-xs border-b border-border">Financial Breakdown</h3>
+          <div class="flex justify-between"><span class="text-secondary-text">Gross Amount</span><span id="drawer-gross" class="font-label text-dark-navy tabular-nums">$357.50 USD</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Gateway Fees</span><span id="drawer-fees" class="text-on-surface tabular-nums">-$10.67</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Net Settlement</span><span id="drawer-net" class="font-label text-dark-navy tabular-nums">$346.83</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Refunded</span><span id="drawer-refunded" class="text-error tabular-nums">$0.00</span></div>
+          <div class="flex justify-between pt-xs border-t border-border"><span class="font-label text-dark-navy">Remaining Refundable</span><span id="drawer-refundable" class="font-label text-primary tabular-nums">$357.50</span></div>
+        </div>
+
+        <div class="border border-border rounded-md p-md flex flex-col gap-xs text-body-sm">
+          <h3 class="font-label text-label-md text-dark-navy pb-xs border-b border-border">Customer &amp; Gateway</h3>
+          <div class="flex justify-between"><span class="text-secondary-text">Customer</span><span id="drawer-customer" class="font-label text-on-surface">Elena Rostova</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Email</span><span id="drawer-email" class="text-on-surface truncate">e.rostova@nordictech.eu</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Method</span><span id="drawer-method" class="text-on-surface">Visa •••• 4821</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Provider</span><span id="drawer-provider" class="text-on-surface">Stripe</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Provider Ref</span><span id="drawer-ref" class="font-mono text-mono-sm text-on-surface">ch_3P9xK2L8a</span></div>
+          <div class="flex justify-between"><span class="text-secondary-text">Response Code</span><span id="drawer-code" class="font-mono text-mono-sm text-success">200 · Approved</span></div>
+        </div>
+      </div>
+
+      <div class="px-lg py-md border-t border-border bg-background flex items-center justify-between gap-sm sticky bottom-0">
+        <a href="../ui-011/MATJARIXOrderDetails.html" class="px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">View Order</a>
+        <button id="drawer-refund-btn" type="button" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md disabled:bg-surface-subtle disabled:text-slate-warm disabled:cursor-not-allowed cursor-pointer">Initiate Refund</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Refund Confirmation Modal -->
+  <div id="refund-modal" role="dialog" aria-modal="true" aria-labelledby="refund-modal-title" class="hidden fixed inset-0 z-50 bg-dark-navy/60 items-center justify-center p-md">
+    <div class="bg-surface border border-border rounded-md shadow-xl max-w-md w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="refund-modal-title" class="font-title text-title-lg text-dark-navy">Initiate Refund</h2>
+        <button type="button" data-close-modal="refund-modal" aria-label="Close refund dialog" class="w-8 h-8 rounded border border-border text-secondary-text hover:text-dark-navy inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+      <form id="refund-form" class="flex flex-col gap-sm">
+        <div class="bg-background border border-border rounded p-sm flex flex-col gap-xs text-body-sm">
+          <div class="flex justify-between"><span class="text-slate-warm">Original Transaction</span><span id="refund-orig-id" class="font-mono text-dark-navy">TXN-9948210</span></div>
+          <div class="flex justify-between"><span class="text-slate-warm">Refundable Balance</span><span id="refund-max-amt" class="font-label text-dark-navy tabular-nums">$357.50</span></div>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="refund-amount-input" class="font-label text-label-sm text-dark-navy">Refund Amount (USD)</label>
+          <input id="refund-amount-input" type="number" step="0.01" min="0.01" required class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm tabular-nums">
+          <span id="refund-remaining-preview" class="font-body text-body-sm text-secondary-text tabular-nums">Remaining refundable balance: $0.00</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="refund-reason-select" class="font-label text-label-sm text-dark-navy">Refund Reason</label>
+          <select id="refund-reason-select" class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+            <option value="Customer requested return">Customer requested return</option>
+            <option value="Damaged or defective item">Damaged or defective item</option>
+            <option value="Order cancelled before shipment">Order cancelled before shipment</option>
+            <option value="Duplicate charge">Duplicate charge</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="refund-note-input" class="font-label text-label-sm text-dark-navy">Internal Note (Optional)</label>
+          <input id="refund-note-input" type="text" placeholder="Add audit trail note..." class="px-sm py-xs rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button type="button" data-close-modal="refund-modal" class="px-md py-xs rounded border border-border bg-surface text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="confirm-refund-submit-btn" type="submit" class="px-md py-xs rounded bg-error text-on-error hover:opacity-90 font-label text-label-md cursor-pointer">Confirm &amp; Submit Refund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-dark-navy text-on-dark-navy px-md py-sm rounded-md shadow-lg items-center gap-sm border border-dark-navy-muted">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (() => {
+      const transactions = [
+        { id: 'TXN-9948210', orderId: '#ORD-88413', customer: 'Elena Rostova', email: 'e.rostova@nordictech.eu', date: '2026-03-29', dateLabel: 'Mar 29, 2026 · 12:19', methodType: 'Credit Card', methodDisplay: 'Visa •••• 4821', provider: 'Stripe', amount: 357.50, fees: 10.67, refunded: 0, currency: 'USD', status: 'Successful', ref: 'ch_3P9xK2L8a', code: '200 · Approved', store: 'EU Direct' },
+        { id: 'TXN-9948195', orderId: '#ORD-88408', customer: 'Tariq Al-Mansoor', email: 'tariq.mansoor@gulfretail.ae', date: '2026-03-29', dateLabel: 'Mar 29, 2026 · 10:05', methodType: 'Digital Wallet', methodDisplay: 'Apple Pay •••• 9012', provider: 'PayTabs GCC', amount: 410.00, fees: 11.48, refunded: 0, currency: 'USD', status: 'Successful', ref: 'pt_8841029a', code: '200 · Approved', store: 'GCC Online Store' },
+        { id: 'TXN-9948182', orderId: '#ORD-88401', customer: 'Marcus Vance', email: 'm.vance@northsidestudio.com', date: '2026-03-28', dateLabel: 'Mar 28, 2026 · 18:40', methodType: 'Bank Transfer', methodDisplay: 'SEPA •••• 3319', provider: 'Stripe', amount: 640.00, fees: 4.50, refunded: 0, currency: 'USD', status: 'Pending', ref: 'pi_9182736x', code: '102 · Awaiting Settlement', store: 'Northside Flagship' },
+        { id: 'TXN-9948160', orderId: '#ORD-88394', customer: 'Nadia Khoury', email: 'nadia.k@levantdesign.jo', date: '2026-03-28', dateLabel: 'Mar 28, 2026 · 14:12', methodType: 'Debit Card', methodDisplay: 'Mada •••• 7710', provider: 'PayTabs GCC', amount: 162.75, fees: 4.88, refunded: 0, currency: 'USD', status: 'Failed', ref: 'pt_8839912f', code: '402 · Insufficient Funds', store: 'GCC Online Store' },
+        { id: 'TXN-9948144', orderId: '#ORD-88380', customer: 'Henrik Lindqvist', email: 'henrik@lindqvist-home.se', date: '2026-03-27', dateLabel: 'Mar 27, 2026 · 09:30', methodType: 'Credit Card', methodDisplay: 'MC •••• 1104', provider: 'Stripe', amount: 195.00, fees: 5.95, refunded: 195.00, currency: 'USD', status: 'Successful', ref: 'ch_3P9vM1K2b', code: '200 · Refunded', store: 'EU Direct' },
+        { id: 'TXN-9948120', orderId: '#ORD-88371', customer: 'Devon Brooks', email: 'd.brooks@metro-logistics.us', date: '2026-03-26', dateLabel: 'Mar 26, 2026 · 16:05', methodType: 'Credit Card', methodDisplay: 'Visa •••• 6620', provider: 'Stripe', amount: 89.00, fees: 0, refunded: 0, currency: 'USD', status: 'Cancelled', ref: 'pi_8837100c', code: '499 · Cancelled by User', store: 'Northside Flagship' }
+      ];
+
+      const refunds = [
+        { id: 'REF-1042', txnId: 'TXN-9948144', orderId: '#ORD-88380', customer: 'Henrik Lindqvist', date: 'Mar 28, 2026', amount: 195.00, reason: 'Customer requested return', status: 'Refunded' },
+        { id: 'REF-1041', txnId: 'TXN-9947901', orderId: '#ORD-88290', customer: 'Elena Rostova', date: 'Mar 24, 2026', amount: 45.00, reason: 'Partial item adjustment', status: 'Refunded' }
+      ];
+
+      const reconciliations = [
+        { txnId: 'TXN-9948210', ref: 'ch_3P9xK2L8a', amount: 357.50, settled: 357.50, date: 'Mar 30, 2026', status: 'Matched' },
+        { txnId: 'TXN-9948195', ref: 'pt_8841029a', amount: 410.00, settled: 410.00, date: 'Mar 30, 2026', status: 'Matched' },
+        { txnId: 'TXN-9948182', ref: 'pi_9182736x', amount: 640.00, settled: 0.00, date: 'Pending', status: 'Pending' },
+        { txnId: 'TXN-9947880', ref: 'pt_8820014d', amount: 220.00, settled: 214.00, date: 'Mar 26, 2026', status: 'Discrepancy Detected' }
+      ];
+
+      let state = {
+        mainTab: 'transactions',
+        search: '',
+        status: 'all',
+        method: 'all',
+        provider: 'all',
+        store: 'all',
+        sort: 'newest',
+        page: 1,
+        pageSize: 6,
+        selectedIds: new Set(),
+        activeTxnId: null,
+        viewState: 'default',
+        refundSubmitting: false
+      };
+
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        document.getElementById('toast-message').textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 3200);
+      }
+
+      function statusBadgeClass(s) {
+        if (s === 'Successful' || s === 'Refunded' || s === 'Matched') return 'bg-success-container text-on-success-container';
+        if (s === 'Pending' || s === 'Processing' || s === 'Refund Pending') return 'bg-warning-container text-on-warning-container';
+        if (s === 'Failed' || s === 'Discrepancy Detected' || s === 'Refund Failed') return 'bg-error-container text-on-error-container';
+        return 'bg-background border border-border text-slate-warm';
+      }
+
+      function getFilteredTxns() {
+        let list = transactions.filter(t => {
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            if (!t.id.toLowerCase().includes(q) && !t.orderId.toLowerCase().includes(q) && !t.customer.toLowerCase().includes(q) && !t.email.toLowerCase().includes(q) && !t.ref.toLowerCase().includes(q)) return false;
+          }
+          if (state.status !== 'all' && t.status !== state.status) return false;
+          if (state.method !== 'all' && t.methodType !== state.method) return false;
+          if (state.provider !== 'all' && t.provider !== state.provider) return false;
+          if (state.store !== 'all' && t.store !== state.store) return false;
+          return true;
+        });
+        list.sort((a, b) => {
+          if (state.sort === 'newest') return b.date.localeCompare(a.date);
+          if (state.sort === 'oldest') return a.date.localeCompare(b.date);
+          if (state.sort === 'highest') return b.amount - a.amount;
+          if (state.sort === 'lowest') return a.amount - b.amount;
+          return 0;
+        });
+        return list;
+      }
+
+      function renderStatePanel(mode, count) {
+        const desktopWrap = document.getElementById('desktop-table-wrap');
+        const mobileWrap = document.getElementById('mobile-cards-wrap');
+        const tableSkeleton = document.getElementById('table-skeleton');
+        const statePanel = document.getElementById('state-panel');
+        const paginationBar = document.getElementById('pagination-bar');
+        const kpiGrid = document.getElementById('kpi-grid');
+        const kpiSkeleton = document.getElementById('kpi-skeleton');
+
+        kpiGrid.classList.remove('hidden');
+        kpiSkeleton.classList.add('hidden');
+        kpiSkeleton.classList.remove('grid');
+        tableSkeleton.classList.add('hidden');
+        tableSkeleton.classList.remove('flex');
+        statePanel.classList.add('hidden');
+        statePanel.classList.remove('flex');
+
+        if (mode === 'loading') {
+          kpiGrid.classList.add('hidden');
+          kpiSkeleton.classList.remove('hidden');
+          kpiSkeleton.classList.add('grid');
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          tableSkeleton.classList.remove('hidden');
+          tableSkeleton.classList.add('flex');
+          return false;
+        }
+
+        const icon = document.getElementById('state-icon');
+        const title = document.getElementById('state-title');
+        const desc = document.getElementById('state-desc');
+        const actions = document.getElementById('state-actions');
+        actions.innerHTML = '';
+
+        if (mode === 'empty') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'receipt_long';
+          title.textContent = 'No transactions yet';
+          desc.textContent = 'Payment transactions will appear here when your store begins processing payments.';
+          return false;
+        }
+
+        if (mode === 'error') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'cloud_off';
+          title.textContent = 'Payment provider connection error';
+          desc.textContent = 'Unable to sync latest gateway statuses. Existing confirmed transactions remain preserved.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded bg-primary text-on-primary font-label text-label-md cursor-pointer';
+          btn.textContent = 'Retry Sync';
+          btn.addEventListener('click', () => {
+            document.getElementById('view-state-select').value = 'default';
+            state.viewState = 'default';
+            renderAll();
+          });
+          actions.appendChild(btn);
+          return false;
+        }
+
+        if (mode === 'permission') {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'lock';
+          title.textContent = 'Restricted financial access';
+          desc.textContent = 'Your current role does not have permission to view settlement details or issue refunds.';
+          return false;
+        }
+
+        if (count === 0) {
+          desktopWrap.classList.add('hidden');
+          desktopWrap.classList.remove('md:block');
+          mobileWrap.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          statePanel.classList.remove('hidden');
+          statePanel.classList.add('flex');
+          icon.textContent = 'search_off';
+          title.textContent = 'No matching transactions';
+          desc.textContent = 'Try changing your search or filters.';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-md py-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer';
+          btn.textContent = 'Clear Filters';
+          btn.addEventListener('click', clearAllFilters);
+          actions.appendChild(btn);
+          return false;
+        }
+
+        desktopWrap.classList.add('hidden', 'md:block');
+        mobileWrap.classList.remove('hidden');
+        paginationBar.classList.remove('hidden');
+        return true;
+      }
+
+      function renderAll() {
+        const filtered = getFilteredTxns();
+        const bar = document.getElementById('bulk-actions-bar');
+        if (state.selectedIds.size > 0 && state.viewState === 'default') {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          document.getElementById('bulk-selected-count').textContent = `${state.selectedIds.size} selected`;
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('flex');
+        }
+
+        renderSubTables();
+        if (!renderStatePanel(state.viewState, filtered.length)) return;
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * state.pageSize;
+        const pageItems = filtered.slice(start, start + state.pageSize);
+
+        const tbody = document.getElementById('txn-table-body');
+        tbody.innerHTML = '';
+        pageItems.forEach(t => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-background/70 transition-colors cursor-pointer';
+          tr.innerHTML = `
+            <td class="px-md py-sm" onclick="event.stopPropagation()">
+              <input type="checkbox" ${state.selectedIds.has(t.id) ? 'checked' : ''} data-select-id="${t.id}" aria-label="Select ${t.id}" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+            </td>
+            <td class="px-sm py-sm font-mono text-mono-sm text-dark-navy whitespace-nowrap">${t.id}</td>
+            <td class="px-sm py-sm" onclick="event.stopPropagation()">
+              <a href="../ui-011/MATJARIXOrderDetails.html" class="font-mono text-mono-sm text-primary hover:underline whitespace-nowrap">${t.orderId}</a>
+            </td>
+            <td class="px-sm py-sm">
+              <p class="font-label text-label-md text-dark-navy">${t.customer}</p>
+              <p class="font-body text-body-sm text-secondary-text">${t.email}</p>
+            </td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${t.dateLabel}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-on-surface whitespace-nowrap hidden xl:table-cell">${t.methodDisplay}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text whitespace-nowrap hidden xl:table-cell">${t.provider}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">$${t.amount.toFixed(2)} ${t.currency}</td>
+            <td class="px-sm py-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(t.status)}">${t.status}</span>
+            </td>
+            <td class="px-md py-sm text-right" onclick="event.stopPropagation()">
+              <button type="button" data-open-id="${t.id}" aria-label="View details for ${t.id}" class="w-8 h-8 rounded border border-border bg-surface text-secondary-text hover:text-dark-navy hover:bg-surface-subtle inline-flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </td>
+          `;
+          tr.addEventListener('click', () => openDrawer(t.id));
+          tbody.appendChild(tr);
+        });
+
+        const mobileWrap = document.getElementById('mobile-cards-wrap');
+        mobileWrap.innerHTML = '';
+        pageItems.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'p-md flex flex-col gap-sm cursor-pointer hover:bg-background/60';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <input type="checkbox" ${state.selectedIds.has(t.id) ? 'checked' : ''} data-select-id="${t.id}" aria-label="Select ${t.id}" onclick="event.stopPropagation()" class="rounded border-border-strong text-primary focus:ring-primary cursor-pointer" />
+                <div class="min-w-0">
+                  <p class="font-mono text-mono-sm text-dark-navy">${t.id} · <span class="text-primary">${t.orderId}</span></p>
+                  <p class="font-label text-label-md text-dark-navy truncate">${t.customer}</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-dark-navy tabular-nums whitespace-nowrap">$${t.amount.toFixed(2)}</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-border text-body-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ${statusBadgeClass(t.status)}">${t.status}</span>
+              <span class="text-secondary-text tabular-nums">${t.methodDisplay}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openDrawer(t.id));
+          mobileWrap.appendChild(card);
+        });
+
+        document.querySelectorAll('[data-select-id]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-select-id');
+            if (e.target.checked) state.selectedIds.add(id);
+            else state.selectedIds.delete(id);
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('[data-open-id]').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-id')));
+        });
+
+        const end = Math.min(start + state.pageSize, filtered.length);
+        document.getElementById('pagination-summary').textContent = `Showing ${start + 1}–${end} of ${filtered.length} transactions`;
+        document.getElementById('page-indicator').textContent = `Page ${state.page} of ${totalPages}`;
+        document.getElementById('prev-page-btn').disabled = state.page <= 1;
+        document.getElementById('next-page-btn').disabled = state.page >= totalPages;
+      }
+
+      function renderSubTables() {
+        document.getElementById('refunds-table-body').innerHTML = refunds.map(r => `
+          <tr>
+            <td class="px-md py-sm font-mono text-mono-sm text-dark-navy whitespace-nowrap">${r.id}</td>
+            <td class="px-sm py-sm font-mono text-mono-sm text-primary whitespace-nowrap">${r.txnId}</td>
+            <td class="px-sm py-sm font-mono text-mono-sm text-primary whitespace-nowrap"><a href="../ui-011/MATJARIXOrderDetails.html" class="hover:underline">${r.orderId}</a></td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy">${r.customer}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${r.date}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">$${r.amount.toFixed(2)}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text">${r.reason}</td>
+            <td class="px-sm py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(r.status)}">${r.status}</span></td>
+          </tr>
+        `).join('');
+
+        const failedList = transactions.filter(t => t.status === 'Failed');
+        document.getElementById('failed-table-body').innerHTML = failedList.map(t => `
+          <tr>
+            <td class="px-md py-sm font-mono text-mono-sm text-dark-navy whitespace-nowrap">${t.id}</td>
+            <td class="px-sm py-sm font-mono text-mono-sm text-primary whitespace-nowrap"><a href="../ui-011/MATJARIXOrderDetails.html" class="hover:underline">${t.orderId}</a></td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy">${t.customer}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">$${t.amount.toFixed(2)}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${t.dateLabel}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-error">${t.code}</td>
+            <td class="px-md py-sm text-right whitespace-nowrap">
+              <button type="button" onclick="alert('Customer payment retry link copied for ${t.customer}')" class="px-sm py-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm cursor-pointer">Send Retry Link</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.getElementById('reconcile-table-body').innerHTML = reconciliations.map(rec => `
+          <tr>
+            <td class="px-md py-sm font-mono text-mono-sm text-dark-navy whitespace-nowrap">${rec.txnId}</td>
+            <td class="px-sm py-sm font-mono text-mono-sm text-secondary-text whitespace-nowrap">${rec.ref}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">$${rec.amount.toFixed(2)}</td>
+            <td class="px-sm py-sm font-label text-label-md text-dark-navy text-right tabular-nums whitespace-nowrap">$${rec.settled.toFixed(2)}</td>
+            <td class="px-sm py-sm font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${rec.date}</td>
+            <td class="px-sm py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm whitespace-nowrap ${statusBadgeClass(rec.status)}">${rec.status}</span></td>
+            <td class="px-md py-sm text-right whitespace-nowrap">
+              ${rec.status === 'Discrepancy Detected' ? '<button type="button" class="px-sm py-xs rounded bg-warning-container text-on-warning-container font-label text-label-sm cursor-pointer">Review</button>' : '<span class="font-body text-body-sm text-secondary-text">—</span>'}
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function openDrawer(id) {
+        const t = transactions.find(x => x.id === id);
+        if (!t) return;
+        state.activeTxnId = id;
+        const remaining = Math.max(0, t.amount - t.refunded);
+        document.getElementById('drawer-txn-id').textContent = t.id;
+        document.getElementById('drawer-txn-date').textContent = `${t.dateLabel} UTC`;
+        const badge = document.getElementById('drawer-status-badge');
+        badge.textContent = t.status;
+        badge.className = `inline-flex items-center px-sm py-xs rounded-full font-label text-label-sm ${statusBadgeClass(t.status)}`;
+        document.getElementById('drawer-order-link').textContent = `${t.orderId} →`;
+        document.getElementById('drawer-gross').textContent = `$${t.amount.toFixed(2)} ${t.currency}`;
+        document.getElementById('drawer-fees').textContent = `-$${t.fees.toFixed(2)}`;
+        document.getElementById('drawer-net').textContent = `$${(t.amount - t.fees).toFixed(2)}`;
+        document.getElementById('drawer-refunded').textContent = `$${t.refunded.toFixed(2)}`;
+        document.getElementById('drawer-refundable').textContent = `$${remaining.toFixed(2)}`;
+        document.getElementById('drawer-customer').textContent = t.customer;
+        document.getElementById('drawer-email').textContent = t.email;
+        document.getElementById('drawer-method').textContent = t.methodDisplay;
+        document.getElementById('drawer-provider').textContent = t.provider;
+        document.getElementById('drawer-ref').textContent = t.ref;
+        document.getElementById('drawer-code').textContent = t.code;
+
+        const refundBtn = document.getElementById('drawer-refund-btn');
+        refundBtn.disabled = !(t.status === 'Successful' && remaining > 0);
+
+        const overlay = document.getElementById('txn-drawer-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', () => {
+        document.getElementById('txn-drawer-overlay').classList.add('hidden');
+        document.getElementById('txn-drawer-overlay').classList.remove('flex');
+      });
+
+      document.getElementById('drawer-refund-btn').addEventListener('click', () => {
+        const t = transactions.find(x => x.id === state.activeTxnId);
+        if (!t) return;
+        const max = Math.max(0, t.amount - t.refunded);
+        document.getElementById('refund-orig-id').textContent = t.id;
+        document.getElementById('refund-max-amt').textContent = `$${max.toFixed(2)}`;
+        const amtInput = document.getElementById('refund-amount-input');
+        amtInput.max = max.toFixed(2);
+        amtInput.value = max.toFixed(2);
+        document.getElementById('refund-remaining-preview').textContent = 'Remaining refundable balance: $0.00';
+        const modal = document.getElementById('refund-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('refund-amount-input').addEventListener('input', (e) => {
+        const t = transactions.find(x => x.id === state.activeTxnId);
+        if (!t) return;
+        const max = Math.max(0, t.amount - t.refunded);
+        const val = Math.min(max, Math.max(0, Number(e.target.value || 0)));
+        document.getElementById('refund-remaining-preview').textContent = `Remaining refundable balance: $${(max - val).toFixed(2)}`;
+      });
+
+      document.getElementById('refund-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (state.refundSubmitting) return;
+        const t = transactions.find(x => x.id === state.activeTxnId);
+        if (!t) return;
+        const amt = Number(document.getElementById('refund-amount-input').value || 0);
+        if (amt <= 0 || amt > t.amount - t.refunded) return;
+        state.refundSubmitting = true;
+        t.refunded += amt;
+        refunds.unshift({
+          id: `REF-${1043 + refunds.length}`,
+          txnId: t.id,
+          orderId: t.orderId,
+          customer: t.customer,
+          date: 'Mar 30, 2026',
+          amount: amt,
+          reason: document.getElementById('refund-reason-select').value,
+          status: 'Refund Pending'
+        });
+        document.getElementById('refund-modal').classList.add('hidden');
+        document.getElementById('refund-modal').classList.remove('flex');
+        state.refundSubmitting = false;
+        openDrawer(t.id);
+        renderAll();
+        showToast(`Refund of $${amt.toFixed(2)} submitted to ${t.provider}`);
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = document.getElementById(btn.getAttribute('data-close-modal'));
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+      });
+
+      // Tabs
+      document.querySelectorAll('[data-main-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-main-tab');
+          state.mainTab = tab;
+          document.querySelectorAll('[data-main-tab]').forEach(b => {
+            const active = b.getAttribute('data-main-tab') === tab;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'px-md py-sm border-b-2 border-primary font-label text-label-md text-primary whitespace-nowrap cursor-pointer'
+              : 'px-md py-sm border-b-2 border-transparent font-label text-label-md text-slate-warm hover:text-dark-navy whitespace-nowrap cursor-pointer';
+          });
+          ['transactions', 'refunds', 'failed', 'reconciliation'].forEach(p => {
+            const el = document.getElementById(`panel-${p}`);
+            if (p === tab) {
+              el.classList.remove('hidden');
+              el.classList.add('flex');
+            } else {
+              el.classList.add('hidden');
+              el.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      document.getElementById('reconcile-header-btn').addEventListener('click', () => {
+        document.querySelector('[data-main-tab="reconciliation"]').click();
+      });
+
+      function clearAllFilters() {
+        state.search = '';
+        state.status = 'all';
+        state.method = 'all';
+        state.provider = 'all';
+        state.page = 1;
+        document.getElementById('txn-search-input').value = '';
+        document.getElementById('filter-status').value = 'all';
+        document.getElementById('filter-method').value = 'all';
+        document.getElementById('filter-provider').value = 'all';
+        renderAll();
+      }
+
+      document.getElementById('txn-search-input').addEventListener('input', (e) => { state.search = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('global-search-input').addEventListener('input', (e) => { state.search = e.target.value; document.getElementById('txn-search-input').value = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-status').addEventListener('change', (e) => { state.status = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-method').addEventListener('change', (e) => { state.method = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('filter-provider').addEventListener('change', (e) => { state.provider = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('top-store-select').addEventListener('change', (e) => { state.store = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderAll(); });
+      document.getElementById('clear-filters-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('view-state-select').addEventListener('change', (e) => { state.viewState = e.target.value; renderAll(); });
+      document.getElementById('page-size-select').addEventListener('change', (e) => { state.pageSize = Number(e.target.value); state.page = 1; renderAll(); });
+      document.getElementById('prev-page-btn').addEventListener('click', () => { if (state.page > 1) { state.page--; renderAll(); } });
+      document.getElementById('next-page-btn').addEventListener('click', () => { state.page++; renderAll(); });
+
+      document.getElementById('select-all-checkbox').addEventListener('change', (e) => {
+        const filtered = getFilteredTxns();
+        const start = (state.page - 1) * state.pageSize;
+        filtered.slice(start, start + state.pageSize).forEach(t => {
+          if (e.target.checked) state.selectedIds.add(t.id);
+          else state.selectedIds.delete(t.id);
+        });
+        renderAll();
+      });
+
+      document.getElementById('export-txns-btn').addEventListener('click', () => showToast('Exported filtered transactions (CSV)'));
+      document.getElementById('bulk-export-btn').addEventListener('click', () => showToast(`Exported ${state.selectedIds.size} selected transactions (CSV)`));
+      document.getElementById('bulk-report-btn').addEventListener('click', () => showToast(`Generated report for ${state.selectedIds.size} transactions`));
+      document.getElementById('download-settlement-btn').addEventListener('click', () => {
+        document.getElementById('more-actions-menu').classList.add('hidden');
+        showToast('Settlement report (CSV) downloaded');
+      });
+
+      document.getElementById('more-actions-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('more-actions-menu').classList.toggle('hidden');
+      });
+
+      // Shared shell controls
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        mobileOverlay.classList.remove('hidden');
+      });
+      function closeMobileNav() {
+        sidebar.classList.add('-translate-x-full');
+        mobileOverlay.classList.add('hidden');
+      }
+      document.getElementById('mobile-close-btn').addEventListener('click', closeMobileNav);
+      mobileOverlay.addEventListener('click', closeMobileNav);
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', (e) => {
+        const collapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !collapsed);
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', collapsed));
+        e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+      });
+      document.getElementById('profile-menu-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('profile-menu').classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        document.getElementById('profile-menu').classList.add('hidden');
+        document.getElementById('more-actions-menu').classList.add('hidden');
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
